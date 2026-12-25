@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>HungryBox food truck</title>
+<meta name="description" content="HungryBox is a burger truck. Pick a main, a side and a sauce, see where we’re parked this week, or book the truck for an event.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HungryBox">
+<meta property="og:title" content="HungryBox food truck">
+<meta property="og:description" content="Pick a main, a side and a sauce. See where the truck is parked this week.">
+<!-- Before launch: add the full web address to og:image, then add og:url and a canonical link. -->
+<meta property="og:image" content="og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A red HungryBox food truck with its hatch open, on a yellow background.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/bowlby-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script src="main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="header">
+  <div class="wrap bar">
+    <a class="logo" href="#top"><svg viewBox="0 0 64 64" width="36" height="36" aria-hidden="true"><use href="#box-mark"/></svg>HungryBox</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav"><span class="menu-word">Menu</span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path class="line-a" d="M4 8h16"/><path class="line-b" d="M4 16h16"/></svg></button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#burger">The burger</a>
+      <a href="#build">Build your box</a>
+      <a href="#events">Book the truck</a>
+      <a class="nav-action" href="#stops">Find the truck</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero-copy">
+    <h1 id="hero-title">Burger, fries, sauce. One&nbsp;hot&nbsp;box.</h1>
+    <p class="lead">HungryBox is a food truck. Pick a main, a side and a sauce, and take it away in one box.</p>
+    <div class="actions">
+      <a class="button button-hero" href="#stops">Find the truck</a>
+      <a class="text-link" href="#build">Build your box</a>
+    </div>
+    <p class="today" data-today>Five stops a week, Tuesday to Saturday.</p>
+  </div>
+  <div class="scene" aria-hidden="true">
+    <svg class="city" viewBox="0 0 1200 340" preserveAspectRatio="xMidYMax slice"><path id="skyline" d="M-10 360 V250 H70 V205 H150 V262 H205 V170 H232 L246 146 L260 170 H285 V240 H372 V190 H455 V270 H560 V225 H640 V160 H730 V250 H800 V205 H880 V275 H965 V185 H1050 V235 H1120 V210 H1210 V360Z"/></svg>
+    <svg class="truck truck-day" viewBox="0 0 800 480">
+      <defs>
+        <g id="box-mark"><g stroke="#2a1410" stroke-width="5" stroke-linejoin="round"><path d="M12 34Q12 8 32 8T52 34Z" fill="#eda43c"/><path d="M6 32h52l-6 25H12z" fill="#c8231b"/></g><path d="M24 40v11M40 40v11M24 45.5h16" stroke="#fff" stroke-width="5" fill="none"/></g>
+      </defs>
+      <g id="truck" stroke-linejoin="round" stroke-linecap="round">
+        <g stroke="var(--line-c)" stroke-width="8">
+          <!-- roof: vent and the big burger sign -->
+          <path d="M300 122V84h44v38M288 84h68" fill="var(--metal)"/>
+          <path d="M540 122v-22M640 122v-22" fill="none"/>
+          <path d="M506 52Q508 2 590 2t84 50z" fill="var(--bun)"/>
+          <path d="M494 54h192v12q-16 14-32 0q-16 14-32 0q-16 14-32 0q-16 14-32 0q-16 14-32 0q-16 14-32 0z" fill="var(--leaf)" stroke-width="6"/>
+          <path d="M496 74h188l-14 30H510z" fill="var(--paper-c)"/>
+          <!-- cab -->
+          <path d="M214 190h-62q-22 0-32 22l-34 76-38 16q-20 8-20 32v84h186z" fill="var(--body)"/>
+          <path d="M194 214h-34q-11 0-16 11l-28 63h78z" fill="var(--glass)"/>
+          <path d="M104 306v44M176 312h18" fill="none"/>
+          <!-- body -->
+          <rect x="212" y="122" width="562" height="298" rx="18" fill="var(--body)"/>
+        </g>
+        <path d="M552 20q26-9 54-4M534 38l6-3M626 32l7 3M584 34l8-1M650 42l4 2" stroke="var(--seed)" stroke-width="6" fill="none"/>
+        <path d="M226 142h300" stroke="#fff" stroke-opacity=".28" stroke-width="7" fill="none"/>
+        <!-- inside the hatch -->
+        <rect x="290" y="172" width="402" height="138" fill="var(--inside)"/>
+        <path d="M306 236h104M306 236v-22h26v22M340 236v-30h24v30M372 236v-20h28v20" fill="var(--inside-2)" stroke="var(--line-c)" stroke-width="4"/>
+        <g stroke="var(--line-c)" stroke-width="6">
+          <path d="M438 312q2-44 52-44t52 44z" fill="var(--paper-c)"/>
+          <path d="M474 268v44h32v-44" fill="var(--body)"/>
+          <circle cx="490" cy="240" r="27" fill="#c98a5c"/>
+          <path d="M461 232q-2-24 29-24t29 24z" fill="var(--body)"/>
+        </g>
+        <path d="M481 243v2M500 243v2M483 254q8 6 15 0" stroke="var(--line-c)" stroke-width="5" fill="none"/>
+        <g class="shutter"><rect x="290" y="172" width="402" height="138" fill="var(--metal)"/><path d="M290 196h402M290 220h402M290 244h402M290 268h402M290 292h402" stroke="var(--line-c)" stroke-opacity=".35" stroke-width="4"/></g>
+        <rect x="290" y="172" width="402" height="138" fill="none" stroke="var(--line-c)" stroke-width="8"/>
+        <!-- counter -->
+        <g stroke="var(--line-c)" stroke-width="6">
+          <path d="M322 306v-32l8-16 8 16v32z" fill="#d8322a"/>
+          <path d="M350 306v-32l8-16 8 16v32z" fill="#ffc527"/>
+          <path d="M592 280q0-28 34-28t34 28z" fill="var(--bun)"/>
+          <path d="M582 278h88l-9 28h-70z" fill="var(--paper-c)"/>
+          <rect x="272" y="304" width="438" height="20" rx="6" fill="var(--paper-c)"/>
+        </g>
+        <!-- awning -->
+        <g class="awning" stroke="var(--line-c)" stroke-width="6">
+          <path d="M271 146h40v40a20 15 0 0 1-40 0zm80 0h40v40a20 15 0 0 1-40 0zm80 0h40v40a20 15 0 0 1-40 0zm80 0h40v40a20 15 0 0 1-40 0zm80 0h40v40a20 15 0 0 1-40 0zm80 0h40v40a20 15 0 0 1-40 0z" fill="var(--stripe)"/>
+          <path d="M311 146h40v40a20 15 0 0 1-40 0zm80 0h40v40a20 15 0 0 1-40 0zm80 0h40v40a20 15 0 0 1-40 0zm80 0h40v40a20 15 0 0 1-40 0zm80 0h40v40a20 15 0 0 1-40 0z" fill="var(--paper-c)"/>
+        </g>
+        <text class="truck-name" x="400" y="390" text-anchor="middle" font-size="47" fill="var(--name)">HungryBox</text>
+        <!-- lights and bumpers -->
+        <g stroke="var(--line-c)" stroke-width="7">
+          <circle cx="50" cy="346" r="15" fill="var(--lamp)"/>
+          <rect x="16" y="394" width="58" height="26" rx="8" fill="var(--metal)"/>
+          <rect x="744" y="394" width="42" height="26" rx="8" fill="var(--metal)"/>
+          <path d="M756 330v26" stroke="var(--lamp)" stroke-width="10"/>
+        </g>
+        <!-- wheels -->
+        <path d="M80 424a60 60 0 0 1 120 0zM590 424a60 60 0 0 1 120 0z" fill="var(--line-c)"/>
+        <g class="wheel"><circle cx="140" cy="424" r="47" fill="var(--tyre)" stroke="var(--line-c)" stroke-width="6"/><circle cx="140" cy="424" r="23" fill="var(--metal)"/><path d="M140 405v38M121 424h38" stroke="var(--line-c)" stroke-width="6"/></g>
+        <g class="wheel"><circle cx="650" cy="424" r="47" fill="var(--tyre)" stroke="var(--line-c)" stroke-width="6"/><circle cx="650" cy="424" r="23" fill="var(--metal)"/><path d="M650 405v38M631 424h38" stroke="var(--line-c)" stroke-width="6"/></g>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section class="burger" id="burger" aria-labelledby="burger-title">
+  <div class="burger-pin">
+    <div class="wrap burger-grid">
+      <div class="burger-copy">
+        <h2 id="burger-title">Seven layers, bun to bun</h2>
+        <p>This is the smash burger, taken apart so you can see what you’re getting.</p>
+      </div>
+      <ol class="layers">
+        <li><svg viewBox="0 0 320 90" aria-hidden="true"><path class="o" d="M16 74Q18 8 160 8t144 66q0 9-10 9H26q-10 0-10-9z" fill="#eda43c"/><path d="M54 44q20-20 62-24" stroke="#ffd07a" stroke-width="8" fill="none"/><path d="M140 32l10-3M178 28l10 2M212 40l9 4M112 48l9-4M160 50h10M248 56l8 5M196 58l9 2" stroke="#fff3d6" stroke-width="7"/></svg><p><b>Top bun</b> <span>Toasted</span></p></li>
+        <li><svg viewBox="0 0 320 90" aria-hidden="true"><path class="o" d="M34 44q0-12 14-12h226q14 0 14 12t-14 12h-22q-8 0-8 9t-9 9-9-9-9-9H128q-7 0-7 7t-8 7-8-7-8-7H48q-14 0-14-12z" fill="#f08a4b"/></svg><p><b>Burger sauce</b> <span>Tangy, a bit sweet</span></p></li>
+        <li><svg viewBox="0 0 320 90" aria-hidden="true"><path class="o" d="M12 42q18-14 38-6 20-12 42 0 22-12 46 0 24-12 46 0 22-12 44 0 22-10 42 0 20-8 38 6 2 10-8 12q-20 20-40 0q-20 20-40 0q-20 20-40 0q-20 20-40 0q-20 20-40 0q-20 20-40 0q-20 20-40 0q-10-2-8-12z" fill="#7dbb3c"/></svg><p><b>Lettuce</b> <span>Shredded</span></p></li>
+        <li><svg viewBox="0 0 320 90" aria-hidden="true"><rect class="o" x="26" y="33" width="130" height="24" rx="12" fill="#e2432f"/><rect class="o" x="164" y="33" width="130" height="24" rx="12" fill="#e2432f"/><path d="M50 45h20M84 45h20M118 45h16M188 45h20M222 45h20M256 45h16" stroke="#ff9c80" stroke-width="7"/></svg><p><b>Tomato</b> <span>Two slices</span></p></li>
+        <li><svg viewBox="0 0 320 90" aria-hidden="true"><path class="o" d="M22 32h276l-34 12-28 28-34-28h-78l-26 20-26-20H56z" fill="#ffc527"/></svg><p><b>Cheese</b> <span>Melted</span></p></li>
+        <li><svg viewBox="0 0 320 90" aria-hidden="true"><path class="o" d="M22 44q-2-14 14-17 14-6 30-1 20-5 44 0 26-5 50 0 24-5 48 0 24-5 46 0 20-4 32 4 14 4 12 18 0 16-18 18-20 5-40 1-24 5-48 0-24 5-50 0-26 5-48 0-22 4-42-1-28 0-30-22z" fill="#74402a"/><path d="M62 42h12M108 52h14M150 40h10M190 52h14M232 42h12M262 50h8" stroke="#a5663f" stroke-width="7"/></svg><p><b>Smashed patty</b> <span>Thin, crisp edges</span></p></li>
+        <li><svg viewBox="0 0 320 90" aria-hidden="true"><path class="o" d="M18 30q0-6 8-6h268q8 0 8 6 0 38-40 38H58q-40 0-40-38z" fill="#eda43c"/><path d="M44 36h70" stroke="#ffd07a" stroke-width="7"/></svg><p><b>Bottom bun</b> <span>Toasted too</span></p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="build" id="build" aria-labelledby="build-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="build-title">Build your box</h2>
+      <p>Pick one of each. The sauce is included in the price.</p>
+    </div>
+    <form class="builder" id="builder">
+      <div class="choices">
+        <!-- To change the menu, edit the names, the prices and the matching data-price values. -->
+        <fieldset class="group group-main"><legend>Main</legend>
+          <div class="options">
+            <label class="option"><input type="radio" name="main" id="main-smash" value="Smash burger" data-art="smash" data-price="7.50" checked><svg viewBox="0 0 120 84" aria-hidden="true"><use href="#f-smash"/></svg><span class="option-text"><b>Smash burger</b><small>Cheese, lettuce, tomato, burger sauce</small></span><span class="price">£7.50</span></label>
+            <label class="option"><input type="radio" name="main" id="main-chicken" value="Crispy chicken" data-art="chicken" data-price="7.50"><svg viewBox="0 0 120 84" aria-hidden="true"><use href="#f-chicken"/></svg><span class="option-text"><b>Crispy chicken</b><small>Fried chicken, slaw, pickles</small></span><span class="price">£7.50</span></label>
+            <label class="option"><input type="radio" name="main" id="main-halloumi" value="Halloumi stack" data-art="halloumi" data-price="7.00"><svg viewBox="0 0 120 84" aria-hidden="true"><use href="#f-halloumi"/></svg><span class="option-text"><b>Halloumi stack</b><small>Grilled halloumi, tomato, lettuce</small></span><span class="price">£7.00</span></label>
+            <label class="option"><input type="radio" name="main" id="main-double" value="Double smash" data-art="double" data-price="9.50"><svg viewBox="0 0 120 84" aria-hidden="true"><use href="#f-double"/></svg><span class="option-text"><b>Double smash</b><small>Two patties, two slices of cheese</small></span><span class="price">£9.50</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="group group-side"><legend>Side</legend>
+          <div class="options">
+            <label class="option"><input type="radio" name="side" id="side-fries" value="Fries" data-art="fries" data-price="3.00" checked><span class="option-text"><b>Fries</b><small>Skin on</small></span><span class="price">£3.00</span></label>
+            <label class="option"><input type="radio" name="side" id="side-loaded" value="Loaded fries" data-art="loaded" data-price="4.50"><span class="option-text"><b>Loaded fries</b><small>Cheese and onions</small></span><span class="price">£4.50</span></label>
+            <label class="option"><input type="radio" name="side" id="side-rings" value="Onion rings" data-art="rings" data-price="3.50"><span class="option-text"><b>Onion rings</b><small>Battered</small></span><span class="price">£3.50</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="group group-sauce"><legend>Sauce</legend>
+          <div class="options">
+            <label class="option"><input type="radio" name="sauce" id="sauce-ketchup" value="Ketchup" data-art="ketchup" data-price="0" checked><i class="dot dot-ketchup"></i><b>Ketchup</b></label>
+            <label class="option"><input type="radio" name="sauce" id="sauce-mustard" value="Mustard" data-art="mustard" data-price="0"><i class="dot dot-mustard"></i><b>Mustard</b></label>
+            <label class="option"><input type="radio" name="sauce" id="sauce-garlic" value="Garlic mayo" data-art="garlic" data-price="0"><i class="dot dot-garlic"></i><b>Garlic mayo</b></label>
+            <label class="option"><input type="radio" name="sauce" id="sauce-hot" value="Hot sauce" data-art="hot" data-price="0"><i class="dot dot-hot"></i><b>Hot sauce</b></label>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="summary">
+        <div class="box-card">
+          <svg class="box" id="box" viewBox="0 0 440 330" data-main="smash" data-side="fries" data-sauce="ketchup" aria-hidden="true">
+            <defs>
+              <g id="bun-top"><path class="o" d="M10 34Q12 6 60 6t50 28z" fill="#eda43c"/><path d="M44 17l5-1M64 15l5 1M82 23l4 2M30 26l4-2M58 25h5" stroke="#fff3d6" stroke-width="3.5"/></g>
+              <path id="bun-low" class="o" d="M10 64h100q0 14-14 14H24q-14 0-14-14z" fill="#eda43c"/>
+              <path id="leaf" class="o" d="M6 36q9 8 18 0 9 8 18 0 9 8 18 0 9 8 18 0 9 8 18 0 9 8 18 0v8H6z" fill="#7dbb3c"/>
+              <g id="f-smash"><use href="#bun-low"/><rect class="o" x="8" y="52" width="104" height="12" rx="6" fill="#74402a"/><path class="o" d="M10 45h100l-16 5-9 9-10-9H40l-8 7-8-7z" fill="#ffc527"/><use href="#leaf"/><use href="#bun-top"/></g>
+              <g id="f-chicken"><use href="#bun-low"/><path class="o" d="M6 56q2-10 12-8 6-6 14-1 8-6 16 0 8-5 16 0 8-6 16 0 8-5 14 1 12-2 16 8 2 9-10 9H18Q5 65 6 56z" fill="#d9822b"/><path d="M26 56h4M46 58h4M66 55h4M88 58h4" stroke="#f7c06f" stroke-width="4"/><path class="o" d="M8 37q13 7 26 0 13 7 26 0 13 7 26 0 13 7 26 0v7H8z" fill="#efe6f4"/><path d="M24 43h6M52 43h6M84 43h6" stroke="#8a4f9a" stroke-width="3"/><use href="#bun-top"/></g>
+              <g id="f-halloumi"><use href="#bun-low"/><rect class="o" x="8" y="50" width="104" height="15" rx="4" fill="#fff1c9"/><path d="M28 52l-5 11M46 52l-5 11M64 52l-5 11M82 52l-5 11M100 52l-5 11" stroke="#a5663f" stroke-width="3.5"/><rect class="o" x="12" y="42" width="96" height="8" rx="4" fill="#e2432f"/><use href="#leaf"/><use href="#bun-top"/></g>
+              <g id="f-double"><use href="#bun-low" y="2"/><rect class="o" x="8" y="56" width="104" height="11" rx="5.5" fill="#74402a"/><path class="o" d="M12 51h96l-14 4-8 7-9-7H12z" fill="#ffc527"/><rect class="o" x="8" y="41" width="104" height="11" rx="5.5" fill="#74402a"/><path class="o" d="M10 35h100l-16 4-9 8-10-8H40l-8 6-8-6z" fill="#ffc527"/><use href="#bun-top" y="-2"/></g>
+            </defs>
+            <!-- lid -->
+            <path class="O" d="M58 34q0-14 14-14h256q14 0 14 14l20 122H38z" fill="#fff"/><path d="M80 42h240l12 84H68z" fill="#ffe9ad"/>
+            <!-- mains -->
+            <g transform="translate(46 62) scale(1.55)"><use class="pick m-smash" href="#f-smash"/><use class="pick m-chicken" href="#f-chicken"/><use class="pick m-halloumi" href="#f-halloumi"/><use class="pick m-double" href="#f-double"/></g>
+            <!-- sides -->
+            <g class="pick s-fries s-loaded"><g class="o" fill="#ffd257"><path d="M246 190l-14-96 15-3 14 99zM270 190l-8-122h16l6 122zM292 190l2-108h16l-2 108zM314 190l12-116 15 2-12 114zM336 190l22-92 15 4-20 88z"/><path d="M258 190l-2-84h15l3 84zM304 190l4-90 15 1-4 89zM328 190l10-76 14 2-9 74z"/></g></g>
+            <g class="pick s-loaded"><g transform="translate(0 56) scale(1 .7)"><path class="o" d="M240 134q8-20 28-16 12-18 34-12 20-10 34 8 22 0 24 22-4 14-16 8 0 22-13 20-12-2-10-18-10 10-22 4-2 24-15 22-13-3-8-26-14 6-20-2-16 4-16-10z" fill="#ffb21c"/><path d="M272 128l12 4M306 122l10-6M334 132l10 6M290 140l10 2" stroke="#7a3b8c" stroke-width="6"/></g></g>
+            <g class="pick s-rings"><g fill="none" stroke-linecap="round"><circle cx="296" cy="92" r="31" stroke="#2a1410" stroke-width="29"/><circle cx="296" cy="92" r="31" stroke="#e59a35" stroke-width="18"/><path d="M267 83l3-6M318 71l4 4M288 61l6-1" stroke="#ffe0a0" stroke-width="6"/><circle cx="268" cy="150" r="33" stroke="#2a1410" stroke-width="29"/><circle cx="268" cy="150" r="33" stroke="#e59a35" stroke-width="18"/><path d="M237 141l3-6M292 127l4 4M260 117l6-1" stroke="#ffe0a0" stroke-width="6"/><circle cx="334" cy="146" r="34" stroke="#2a1410" stroke-width="29"/><circle cx="334" cy="146" r="34" stroke="#e59a35" stroke-width="18"/><path d="M302 137l3-6M359 122l4 4M326 112l6-1" stroke="#ffe0a0" stroke-width="6"/></g></g>
+            <!-- front of the box -->
+            <path class="O" d="M20 164h360q8 0 6 8l-26 122q-2 10-12 10H52q-10 0-12-10L14 172q-2-8 6-8z" fill="#c8231b"/>
+            <path d="M34 182h332" stroke="#fff" stroke-opacity=".28" stroke-width="6"/>
+            <text class="truck-name" x="184" y="246" text-anchor="middle" font-size="37" fill="#fff">HungryBox</text>
+            <!-- sauce pot -->
+            <path class="O" d="M334 246h92l-10 58q-2 10-12 10h-48q-10 0-12-10z" fill="#fff"/><ellipse class="O" cx="380" cy="246" rx="48" ry="17" fill="#fff"/><ellipse class="sauce-fill" cx="380" cy="246" rx="37" ry="10"/>
+          </svg>
+          <ul class="lines">
+            <li><span data-line="main">Smash burger</span><span class="price" data-cost="main">£7.50</span></li>
+            <li><span data-line="side">Fries</span><span class="price" data-cost="side">£3.00</span></li>
+            <li><span data-line="sauce">Ketchup</span><span>Included</span></li>
+          </ul>
+        </div>
+        <div class="order-bar">
+          <p class="total"><span>Total</span> <strong class="roll" data-total>£10.50</strong></p>
+          <button class="button" type="submit">Show my order</button>
+        </div>
+      </div>
+    </form>
+    <p class="note">Tell us about any allergies before you order. This is a sample menu with sample prices and stops.</p>
+  </div>
+</section>
+
+<section class="stops" id="stops" aria-labelledby="stops-title">
+  <div class="wrap stops-grid">
+    <div class="stops-now">
+      <h2 id="stops-title">Find the truck</h2>
+      <p class="now" data-now>Tuesday to Saturday</p>
+      <p class="now-detail" data-now-detail>Five stops a week. Sunday and Monday are days off.</p>
+    </div>
+    <!-- One row per stop. data-day: 0 is Sunday, 6 is Saturday. Change data-open and data-close with the printed hours. -->
+    <table data-timezone="Europe/London">
+      <caption class="hidden">Weekly stops and opening hours</caption>
+      <thead><tr><th scope="col">Day</th><th scope="col">Where</th><th scope="col" class="num">Hours</th></tr></thead>
+      <tbody>
+        <tr data-day="2" data-open="11:30" data-close="14:30"><th scope="row">Tuesday</th><td>Market Square</td><td class="num">11:30 to 14:30</td></tr>
+        <tr data-day="3" data-open="11:30" data-close="14:30"><th scope="row">Wednesday</th><td>Station Road</td><td class="num">11:30 to 14:30</td></tr>
+        <tr data-day="4" data-open="11:30" data-close="14:30"><th scope="row">Thursday</th><td>College Gate</td><td class="num">11:30 to 14:30</td></tr>
+        <tr data-day="5" data-open="17:00" data-close="22:00"><th scope="row">Friday</th><td>Brewery Yard</td><td class="num">17:00 to 22:00</td></tr>
+        <tr data-day="6" data-open="12:00" data-close="22:00"><th scope="row">Saturday</th><td>Riverside Car Park</td><td class="num">12:00 to 22:00</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="events" id="events" aria-labelledby="events-title">
+  <div class="wrap events-grid">
+    <div class="events-copy">
+      <h2 id="events-title">Book the truck for your event</h2>
+      <p>Weddings, work parties, school fairs. Tell us when, where and roughly how many people, and we’ll reply with a price.</p>
+      <svg class="stack" viewBox="0 0 444 296" aria-hidden="true"><defs><g id="shut-box"><path class="O" d="M8 40h128l-11 62q-1 6-8 6H27q-7 0-8-6z" fill="#c8231b"/><path class="O" d="M4 28q0-8 8-8h120q8 0 8 8v12H4z" fill="#fff"/><text x="72" y="80" text-anchor="middle" font-size="16.5" fill="#fff" font-family="Bowlby One, Arial Black, sans-serif">HungryBox</text></g></defs><use href="#shut-box" x="0" y="184"/><use href="#shut-box" x="150" y="184"/><use href="#shut-box" x="300" y="184"/><use href="#shut-box" x="75" y="92"/><use href="#shut-box" x="225" y="92"/><use href="#shut-box" x="150" y="0"/></svg>
+    </div>
+    <!-- Put the address that receives bookings in data-endpoint. Until then the form says that it isn't connected. -->
+    <form class="booking" id="booking" data-endpoint="" novalidate>
+      <div class="field"><label for="b-name">Your name</label><input id="b-name" name="name" autocomplete="name" required data-missing="Enter your name."></div>
+      <div class="field"><label for="b-email">Email</label><input id="b-email" name="email" type="email" autocomplete="email" required data-missing="Enter your email address." data-wrong="Enter an email address like sam@example.com."></div>
+      <div class="field"><label for="b-date">Event date</label><input id="b-date" name="date" type="date" required data-missing="Choose the date of your event." data-wrong="Choose a date from today onwards."></div>
+      <div class="field"><label for="b-guests">Number of people</label><input id="b-guests" name="guests" type="number" inputmode="numeric" min="1" step="1" required data-missing="Enter a rough number of people." data-wrong="Enter a whole number, 1 or more."></div>
+      <div class="field wide"><label for="b-place">Town or postcode</label><input id="b-place" name="place" autocomplete="postal-code" required data-missing="Enter the town or postcode."></div>
+      <div class="field wide"><label for="b-note">Anything else? <span>Optional</span></label><textarea id="b-note" name="note" rows="3"></textarea></div>
+      <div class="wide send"><button class="button button-hero" type="submit"><span data-label>Ask for a price</span></button><p class="form-status" role="status" tabindex="-1"></p></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-top">
+    <p class="footer-title">Hungry later?</p>
+    <nav aria-label="Footer"><a href="#stops">Find the truck</a><a href="#build">Build your box</a><a href="#events">Book the truck</a><a href="#top">Back to top</a></nav>
+    <p class="legal">© 2026 HungryBox</p>
+  </div>
+  <div class="scene scene-night" aria-hidden="true">
+    <svg class="city" viewBox="0 0 1200 340" preserveAspectRatio="xMidYMax slice">
+      <defs><pattern id="windows" width="22" height="26" patternUnits="userSpaceOnUse"><rect x="4" y="5" width="5" height="8" fill="#ffd38a"/><rect x="14" y="17" width="5" height="7" fill="#ffd38a" opacity=".55"/></pattern></defs>
+      <path d="M-10 360V215H60V180H130V225H190V150H300V205H350V165H430V220H520V140H560V120H590V140H615V210H700V175H780V130H850V200H930V160H1010V215H1080V170H1160V195H1210V360Z" fill="#3d4f86" opacity=".75"/>
+      <use href="#skyline" fill="#131a38"/><use href="#skyline" fill="url(#windows)"/><use href="#skyline" fill="none" stroke="#131a38" stroke-width="16"/>
+    </svg>
+    <svg class="truck truck-night" viewBox="0 0 800 480">
+      <defs><linearGradient id="spill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a" stop-opacity=".6"/><stop offset=".5" stop-color="#ffd27a" stop-opacity=".2"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></linearGradient><linearGradient id="beam" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#ffe6a8" stop-opacity=".7"/><stop offset=".45" stop-color="#ffe6a8" stop-opacity=".22"/><stop offset="1" stop-color="#ffe6a8" stop-opacity="0"/></linearGradient></defs>
+      <path d="M44 334L-260 400v80L44 362z" fill="url(#beam)"/>
+      <use href="#truck"/>
+      <path d="M290 326h402l60 146H230z" fill="url(#spill)"/>
+    </svg>
+  </div>
+</footer>
+
+<dialog class="ticket" id="ticket" aria-labelledby="ticket-title">
+  <h2 id="ticket-title">Show this at the hatch</h2>
+  <ul data-ticket-lines></ul>
+  <p class="ticket-total"><span>Total</span> <strong data-ticket-total></strong></p>
+  <p class="ticket-note">This order hasn’t been sent. You order and pay at the truck.</p>
+  <form method="dialog"><button class="button" type="submit">Back to my box</button></form>
+</dialog>
+</body>
+</html>
