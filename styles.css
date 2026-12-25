@@ -264,6 +264,7 @@ details p { padding-bottom: 22px; }
 .foot .wrap { padding-block: 64px 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px 64px; }
 .foot nav { display: flex; flex-wrap: wrap; align-content: start; gap: 0 28px; }
 .foot nav a { padding-block: 10px; font-weight: 700; }
+.by { margin-bottom: 12px; padding-top: 6px; font: 800 1.375rem/1.35 var(--display); }
 .wall { display: grid; gap: .22vw; padding: 0 2.5vw 3vw; grid-template-columns: repeat(var(--cols, 53), 1fr); }
 .wall i { aspect-ratio: 5 / 9; border-radius: 99px; background: radial-gradient(circle at 50% 72%, #2f5a4a 34%, transparent 36%) #0b261d; }
 .wall .on { background: radial-gradient(circle at 50% 28%, var(--lamp) 34%, transparent 36%) #2c5546; }
