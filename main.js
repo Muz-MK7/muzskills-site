@@ -64,16 +64,16 @@ $$('.copy').forEach((button) => {
   });
 });
 
-/* The real HungryBox site, loaded only when asked for */
-const run = $('.run'), frame = $('.frame');
-run.addEventListener('click', () => {
+/* The finished example sites, each loaded only when asked for */
+document.querySelectorAll('.run').forEach((run) => run.addEventListener('click', () => {
+  const foot = run.parentElement, frame = foot.previousElementSibling;
   if (frame.classList.toggle('live')) {
     const view = document.createElement('iframe');
-    view.src = 'examples/hungrybox/index.html'; view.title = 'HungryBox, a finished example site';
+    view.src = $('a', foot).getAttribute('href'); view.title = `${view.src.includes('brinebox') ? 'Brinebox' : 'HungryBox'}, a finished example site`;
     $('img', frame).hidden = true; frame.append(view); run.textContent = 'Close it';
     if (lenis) lenis.scrollTo(frame, { offset: -8 }); else frame.scrollIntoView({ block: 'start' });
   } else { $('iframe', frame).remove(); $('img', frame).hidden = false; run.textContent = 'Try it here'; }
-});
+}));
 
 /* Picture viewer */
 const shot = $('#shot'), ask = $('#ask');

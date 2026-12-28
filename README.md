@@ -11,13 +11,13 @@ The website for [Muzskills](https://github.com/Muz-MK7/muzskills). Plain HTML, C
 | `index.html` | All the words |
 | `styles.css` | Colours and type are at the top |
 | `main.js` | Switches, picture viewer and motion |
-| `img/` | Pictures of the skills' own code, and of HungryBox |
-| `examples/hungrybox/` | A copy of the HungryBox site, hidden from search engines |
+| `img/` | Pictures of the skills' own code, and of the example sites |
+| `examples/hungrybox/`, `examples/brinebox/` | Copies of the finished example sites, hidden from search engines |
 | `fonts/`, `vendor/` | Fonts (SIL Open Font License) and Lenis (MIT), with their licences |
 
 ## When something changes
 
-- **Skills:** update the list of 16 and the counts in `index.html`.
+- **Skills:** update the list and the counts in `index.html`.
 - **Web address:** update the canonical link, `og:url` and `og:image` in `index.html`, and the address in `sitemap.xml`.
 
 GitHub Pages serves this folder from the `main` branch, so a push updates the site.
