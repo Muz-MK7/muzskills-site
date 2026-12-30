@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Flowery | Sculptural bouquets for every season</title>
+<meta name="description" content="Flowery is a flower studio concept. Walk through a plaster ring, build a bunch petal by petal, and see one pond planted for four seasons.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#d9ccbd">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Flowery | Sculptural bouquets for every season">
+<meta property="og:description" content="Walk through the ring, build your own bunch, and see one pond in four seasons.">
+<meta property="og:image" content="https://muz-mk7.github.io/muzskills-site/examples/flowery/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Flame lilies and orchids in front of a round plaster window onto the sky">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg">
+<link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js');if(matchMedia('(prefers-reduced-motion: no-preference)').matches)document.documentElement.classList.add('motion')</script>
+<script src="scenes.js" defer></script>
+<script src="vendor/lenis.min.js" defer></script>
+<script src="main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" class="defs" aria-hidden="true" focusable="false">
+  <defs>
+    <clipPath id="petal" clipPathUnits="objectBoundingBox"><path d="M.5 1C.455.87.015.63.015.335.015.115.23 0 .5 0S.985.115.985.335C.985.63.545.87.5 1Z"/></clipPath>
+    <clipPath id="blob-a" clipPathUnits="objectBoundingBox"><path data-blob="a" d="M.42.0C.62-.01.68.14.76.3.86.48 1 .5 1 .7 1 .9.8 1 .52 1 .2 1 0 .82 0 .56 0 .28.18.01.42 0Z"/></clipPath>
+    <clipPath id="blob-b" clipPathUnits="objectBoundingBox"><path data-blob="b" d="M.3.03C.5-.03.86.02.96.2 1.05.4.98.72.84.9.7 1.05.46.98.32.86.18.74.0.66.0.42.0.22.12.08.3.03Z"/></clipPath>
+    <clipPath id="blob-c" clipPathUnits="objectBoundingBox"><path data-blob="c" d="M.2.0C.42-.03.62.12.8.24.98.36 1.03.6.96.8.88.98.6 1.02.38.99.12.96-.02.86.0.66.02.5.14.44.13.28.12.14.08.02.2.0Z"/></clipPath>
+    <symbol id="i-arrow" viewBox="0 0 24 12"><path d="M0 6h22M17 1.5 22 6l-5 4.5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 2v12M2 8h12"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M4 8h16v13H4zM8.5 8V6.5a3.5 3.5 0 0 1 7 0V8"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 16 16"><path d="M5.5 3v10M10.5 3v10"/></symbol>
+    <symbol id="i-play" viewBox="0 0 16 16"><path d="M5 3l8 5-8 5z"/></symbol>
+    <symbol id="i-close" viewBox="0 0 16 16"><path d="m3 3 10 10M13 3 3 13"/></symbol>
+    <symbol id="i-style" viewBox="0 0 24 24"><path d="M12 21V11M12 14C7 14 3.5 11.5 3 7c4 0 7.5 2 9 7 1.5-5 5-7 9-7-.5 4.5-4 7-9 7ZM12 11c-2-2-2.5-5 0-8 2.5 3 2 6 0 8Z"/></symbol>
+    <symbol id="i-color" viewBox="0 0 24 24"><path d="M12 21C6 18 4 13.5 5 8c3 .5 6 3 7 7 1-4 4-6.5 7-7 1 5.5-1 10-7 13ZM8 8.5C9 6 10.5 4 12 3c1.5 1 3 3 4 5.5"/></symbol>
+    <symbol id="i-mood" viewBox="0 0 24 24"><path d="M12 3c2 1.5 3 3 3 5 2-1 4-.5 6 1-1 2-2 3-3.5 3.5C18.5 15 18 17.5 17 20c-2-.5-4-1.5-5-3-1 1.5-3 2.5-5 3-1-2.5-1.5-5-.5-7.5C5 12 4 11 3 9c2-1.5 4-2 6-1 0-2 1-3.5 3-5Z"/></symbol>
+    <symbol id="i-occasion" viewBox="0 0 24 24"><circle cx="12" cy="10" r="2.5"/><path d="M12 7.5C10 5 11 3 12 2.5 13 3 14 5 12 7.5ZM14.300 9c1-3 3-3.5 4-3 .3 1.200-1 3.200-4 3ZM13.5 12c3 0 4 1.800 3.700 2.900-1.200.2-3.200-.4-3.700-2.900ZM10.5 12c-3 0-4 1.800-3.700 2.900 1.200.2 3.200-.4 3.700-2.900ZM9.700 9c-1-3-3-3.5-4-3-.3 1.200 1 3.200 4 3ZM12 13v9"/></symbol>
+  </defs>
+</svg>
+
+<header class="site-header" data-header>
+  <a class="logo" href="#top">FLOWERY</a>
+  <nav id="site-nav" aria-label="Main">
+    <ul>
+      <li><a href="#signature">Signature</a></li>
+      <li><a href="#seasons">Seasons</a></li>
+      <li><a href="#custom">Custom</a></li>
+      <li><a href="#studio">Studio</a></li>
+    </ul>
+  </nav>
+  <div class="header-tools">
+    <button class="icon-btn js-only" type="button" data-open="search" aria-label="Search"><svg aria-hidden="true"><use href="#i-search"/></svg></button>
+    <button class="icon-btn js-only" type="button" data-open="bag" aria-label="Bag, empty" data-bag-button><svg aria-hidden="true"><use href="#i-bag"/></svg><span class="badge" data-bag-count hidden aria-hidden="true">0</span></button>
+    <button class="menu-btn js-only" type="button" aria-expanded="false" aria-controls="site-nav" data-menu>Menu</button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <!-- 1. The ring -->
+  <section class="hero" data-hero aria-labelledby="hero-title">
+    <div class="view">
+      <picture class="poster">
+        <source media="(max-aspect-ratio: 4/5)" srcset="img/hero-m/000.webp" width="720" height="1200">
+        <img src="img/hero-d/000.webp" width="1600" height="1000" fetchpriority="high" alt="Red flame lilies, spotted purple orchids and green budding branches in front of a round plaster window that opens onto a blue sky">
+      </picture>
+      <canvas data-canvas aria-hidden="true"></canvas>
+      <div class="hero-copy" data-hero-copy>
+        <p class="caps">Sculptural<br>flower studio</p>
+        <h1 id="hero-title">FLOWERY</h1>
+        <p class="lede">Bouquets built like small landscapes.<br>Seasonal, loose and a little wild.</p>
+        <a class="btn" href="#seasons">Shop the seasons <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <nav class="rail" aria-label="On this page" data-hero-copy>
+        <ol>
+          <li><a href="#top" aria-current="true"><i></i>The ring</a></li>
+          <li><a href="#custom"><i></i>Custom</a></li>
+          <li><a href="#signature"><i></i>Signature</a></li>
+          <li><a href="#seasons"><i></i>Seasons</a></li>
+        </ol>
+      </nav>
+      <p class="sky-line" data-sky-line aria-hidden="true">Pick a flower.</p>
+    </div>
+  </section>
+
+  <!-- 2. Build a bunch -->
+  <section class="custom" id="custom" aria-labelledby="custom-title" data-custom>
+    <div class="custom-grid">
+      <div class="custom-head">
+        <p class="eyebrow">Made by you</p>
+        <h2 id="custom-title" class="display stagger"><span>Build</span> <span>Your Own</span> <span>Bunch</span></h2>
+        <p class="note">Tap a petal to add that flower.<br>Tap it again to put it back.<br>The price follows along.</p>
+      </div>
+
+      <div class="ideas js-only" role="group" aria-label="Start from an idea">
+        <details name="idea"><summary><svg aria-hidden="true"><use href="#i-style"/></svg><span>Style</span><svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></summary><p><button type="button" data-pick="poppy,allium,hydrangea">Loose</button><button type="button" data-pick="lily,orchid">Sleek</button><button type="button" data-pick="hydrangea,lily,iris,allium">Full</button></p></details>
+        <details name="idea"><summary><svg aria-hidden="true"><use href="#i-color"/></svg><span>Colour</span><svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></summary><p><button type="button" data-pick="poppy,hydrangea">Warm</button><button type="button" data-pick="iris,allium,orchid">Violet</button><button type="button" data-pick="lily,hydrangea">Pale</button></p></details>
+        <details name="idea"><summary><svg aria-hidden="true"><use href="#i-mood"/></svg><span>Mood</span><svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></summary><p><button type="button" data-pick="poppy,iris">Bright</button><button type="button" data-pick="lily,allium">Calm</button><button type="button" data-pick="orchid,iris,poppy">Dramatic</button></p></details>
+        <details name="idea"><summary><svg aria-hidden="true"><use href="#i-occasion"/></svg><span>Occasion</span><svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></summary><p><button type="button" data-pick="poppy,iris,hydrangea">Birthday</button><button type="button" data-pick="lily,hydrangea,orchid">Wedding</button><button type="button" data-pick="lily">Thinking of you</button></p></details>
+      </div>
+
+      <div class="flower" data-flower role="group" aria-label="Choose your flowers">
+        <button class="petal" type="button" style="--a:-4deg;--i:0;--s:1.03" data-flower-id="poppy" aria-pressed="true"><span class="petal-lift"><span class="petal-skin"><img src="img/petals/poppy.webp" alt="" width="760" height="760" loading="lazy"></span><span class="petal-label"><b>Poppy</b><i><svg aria-hidden="true"><use href="#i-plus"/></svg></i></span></span></button>
+        <button class="petal" type="button" style="--a:55deg;--i:1;--s:1.07" data-flower-id="iris" aria-pressed="true"><span class="petal-lift"><span class="petal-skin"><img src="img/petals/iris.webp" alt="" width="760" height="760" loading="lazy"></span><span class="petal-label"><b>Iris</b><i><svg aria-hidden="true"><use href="#i-plus"/></svg></i></span></span></button>
+        <button class="petal" type="button" style="--a:115deg;--i:2;--s:1" data-flower-id="hydrangea" aria-pressed="true"><span class="petal-lift"><span class="petal-skin"><img src="img/petals/hydrangea.webp" alt="" width="760" height="760" loading="lazy"></span><span class="petal-label"><b>Hydrangea</b><i><svg aria-hidden="true"><use href="#i-plus"/></svg></i></span></span></button>
+        <button class="petal" type="button" style="--a:177deg;--i:3;--s:.92" data-flower-id="orchid" aria-pressed="false"><span class="petal-lift"><span class="petal-skin"><img src="img/petals/orchid.webp" alt="" width="760" height="760" loading="lazy"></span><span class="petal-label"><b>Orchid</b><i><svg aria-hidden="true"><use href="#i-plus"/></svg></i></span></span></button>
+        <button class="petal" type="button" style="--a:237deg;--i:4;--s:.98" data-flower-id="lily" aria-pressed="false"><span class="petal-lift"><span class="petal-skin"><img src="img/petals/lily.webp" alt="" width="760" height="760" loading="lazy"></span><span class="petal-label"><b>Lily</b><i><svg aria-hidden="true"><use href="#i-plus"/></svg></i></span></span></button>
+        <button class="petal" type="button" style="--a:296deg;--i:5;--s:.96" data-flower-id="allium" aria-pressed="false"><span class="petal-lift"><span class="petal-skin"><img src="img/petals/allium.webp" alt="" width="760" height="760" loading="lazy"></span><span class="petal-label"><b>Allium</b><i><svg aria-hidden="true"><use href="#i-plus"/></svg></i></span></span></button>
+        <button class="hub js-only" type="button" data-hub aria-label="Add one of each"><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
+      </div>
+
+      <div class="chosen">
+        <h3>Your bunch <span data-chosen-count>(3)</span></h3>
+        <ul data-chosen></ul>
+      </div>
+      <div class="total">
+        <p>Bunch price<strong>$<span data-total>89</span></strong></p>
+        <button class="btn js-only" type="button" data-create>Add bunch to bag <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      </div>
+      <p class="sr" role="status" data-bunch-status></p>
+    </div>
+  </section>
+
+  <!-- 3. The spiral -->
+  <section class="living" id="signature" aria-labelledby="living-title" data-living>
+    <div class="view">
+      <picture class="poster">
+        <source media="(max-aspect-ratio: 4/5)" srcset="img/living-m/012.webp" width="720" height="1200">
+        <img src="img/living-d/018.webp" width="1600" height="1000" loading="lazy" alt="A white plaster ribbon spirals down past three arrangements: purple clematis in a dish, coral anthuriums around a banksia, and white callas over a nest of roots">
+      </picture>
+      <canvas data-canvas aria-hidden="true"></canvas>
+      <div class="living-head" data-living-head>
+        <p class="eyebrow">Signature pieces</p>
+        <h2 id="living-title" class="display stagger"><span>The</span> <span>Spiral</span> <span>Room</span></h2>
+        <p class="note">Three arrangements on <br>one long ramp. Scroll to <br>walk down it.</p>
+        <a class="btn" href="#seasons">See the seasons <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <ol class="stops">
+        <li data-stop="drift">
+          <div class="tag"><h3><span>01 /</span> Tendril</h3><p>$110</p><button class="plus js-only" type="button" data-add="Tendril|110" aria-label="Add Tendril to bag, $110"><svg aria-hidden="true"><use href="#i-plus"/></svg></button></div>
+          <p class="stop-text">Clematis left to climb out of a shallow white dish. No two vines go the same way.</p>
+        </li>
+        <li data-stop="terra">
+          <div class="tag"><h3><span>02 /</span> Kiln</h3><p>$98</p><button class="plus js-only" type="button" data-add="Kiln|98" aria-label="Add Kiln to bag, $98"><svg aria-hidden="true"><use href="#i-plus"/></svg></button></div>
+          <p class="stop-text">One banksia cone, two waxy anthuriums and a skirt of rust-coloured leaves.</p>
+        </li>
+        <li data-stop="mirage">
+          <div class="tag"><h3><span>03 /</span> Nest</h3><p>$135</p><button class="plus js-only" type="button" data-add="Nest|135" aria-label="Add Nest to bag, $135"><svg aria-hidden="true"><use href="#i-plus"/></svg></button></div>
+          <p class="stop-text">White callas standing in a tangle of dry roots, with amaranth spilling over the side.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 4. The pond: product carousel -->
+  <section class="seasons" id="seasons" aria-roledescription="carousel" aria-labelledby="seasons-title" data-seasons>
+    <div class="slides" data-slides>
+      <picture data-slide="summer" class="is-on"><source media="(max-aspect-ratio: 4/5)" srcset="img/seasons-m/summer.webp" width="720" height="1100"><img data-test="image" src="img/seasons-d/summer.webp" width="1600" height="1000" loading="lazy" alt="High Noon: orange lilies, burgundy cosmos, a pink anthurium and hanging amber amaranth on a dark rock in still water"></picture>
+      <picture data-slide="autumn"><source media="(max-aspect-ratio: 4/5)" srcset="img/seasons-m/autumn.webp" width="720" height="1100"><img data-test="image" src="img/seasons-d/autumn.webp" width="1600" height="1000" loading="lazy" alt="Slow Burn: rust and gold dahlias with copper leaves and berry branches on the same rock"></picture>
+      <picture data-slide="winter"><source media="(max-aspect-ratio: 4/5)" srcset="img/seasons-m/winter.webp" width="720" height="1100"><img data-test="image" src="img/seasons-d/winter.webp" width="1600" height="1000" loading="lazy" alt="First Frost: white hellebores and callas with pale branches and red berries in cold blue light"></picture>
+      <picture data-slide="spring"><source media="(max-aspect-ratio: 4/5)" srcset="img/seasons-m/spring.webp" width="720" height="1100"><img data-test="image" src="img/seasons-d/spring.webp" width="1600" height="1000" loading="lazy" alt="Thaw: pink tulips, orange poppies and lilac clematis with budding branches and fresh green leaves"></picture>
+    </div>
+    <canvas data-canvas aria-hidden="true"></canvas>
+    <div class="seasons-head">
+      <p class="eyebrow">Seasonal pieces</p>
+      <h2 id="seasons-title" class="display">One Pond,<br>Four<br> Seasons</h2>
+      <p class="note">The same rock and water, <br>replanted for each part <br>of the year.</p>
+      <div class="season-tabs js-only" role="group" aria-label="Choose a season">
+        <button type="button" data-go="0" aria-pressed="true">Summer</button><button type="button" data-go="1" aria-pressed="false">Autumn</button><button type="button" data-go="2" aria-pressed="false">Winter</button><button type="button" data-go="3" aria-pressed="false">Spring</button>
+      </div>
+    </div>
+    <div class="season-side">
+      <article class="season-card" aria-label="Selected arrangement">
+        <p class="eyebrow" data-season-edition>Summer</p>
+        <h3 data-test="name" data-season-name>High Noon</h3>
+        <p data-season-text>Lilies, cosmos and amaranth. Flowers that like the heat.</p>
+        <p class="price">$<span data-test="price" data-season-price>120</span></p>
+        <button class="btn js-only" type="button" data-season-add>Add to bag <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      </article>
+      <div class="pager js-only">
+        <button type="button" data-test="prev" data-prev aria-label="Previous season"><svg class="arrow back" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <span aria-hidden="true"><b data-season-no>01</b> / 04</span>
+        <button type="button" data-test="next" data-next aria-label="Next season"><svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      </div>
+      <p class="sr" role="status" data-test="status" data-season-status></p>
+    </div>
+  </section>
+
+  <!-- 5. The studio -->
+  <section class="studio" id="studio" aria-labelledby="studio-title" data-studio>
+    <div class="studio-head">
+      <p class="eyebrow">The studio</p>
+      <h2 id="studio-title" class="display">Grown,<br>Cut and<br>Composed</h2>
+      <div class="studio-text">
+        <p>We treat an arrangement as a small building. It needs a base, a balance point and room for the air to move through it.</p>
+        <button class="text-link js-only" type="button" data-open="making">How these flowers were made <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      </div>
+    </div>
+    <div class="blobs">
+      <figure class="blob a" data-depth="-.05"><div><img src="img/studio/frit.webp" width="960" height="1240" loading="lazy" alt="Chequered fritillaries nodding over a mound of moss in a pewter bowl"><canvas data-canvas aria-hidden="true"></canvas></div></figure>
+      <figure class="blob b" data-depth=".05"><div><img src="img/studio/room.webp" width="960" height="860" loading="lazy" alt="A sunlit room with vases of flowers on concrete plinths and pressed branches framed on the wall"></div></figure>
+      <figure class="blob c" data-depth=".11"><div><img src="img/studio/macro.webp" width="800" height="1000" loading="lazy" alt="Close view of raindrops on ribbed purple petals"></div></figure>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-row">
+    <p class="footer-logo">FLOWERY</p>
+    <div><h2>Visit</h2><p>12 Sample Street<br>Your Town</p></div>
+    <div><h2>Delivery</h2><p>Your areas and<br>days go here</p></div>
+    <form data-news novalidate>
+      <label for="email">Flower news by email</label>
+      <div class="field"><input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="email-note"><button type="submit" aria-label="Sign up"><svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+      <p id="email-note" role="status" data-news-note></p>
+    </form>
+    <a class="to-top" href="#top">Back to top</a>
+  </div>
+  <p class="small">Flowery is a design concept. The products, prices and address are samples, and nothing can be ordered here.</p>
+  <p class="small credit">Built with <a href="https://github.com/Muz-MK7/muzskills">Muzskills</a></p>
+</footer>
+
+<button class="motion-btn js-only" type="button" data-motion aria-label="Pause motion" title="Pause motion"><svg aria-hidden="true"><use href="#i-pause"/></svg></button>
+<div class="toasts" role="status" data-toasts></div>
+
+<dialog class="drawer" id="bag" aria-labelledby="bag-title">
+  <form method="dialog"><h2 id="bag-title">Your bag</h2><button class="icon-btn" aria-label="Close bag"><svg aria-hidden="true"><use href="#i-close"/></svg></button></form>
+  <ul data-bag-list></ul>
+  <p class="bag-empty" data-bag-empty>Nothing here yet. Pick a season or build a bunch.</p>
+  <p class="bag-total" data-bag-total hidden>Total <strong></strong></p>
+  <p class="small">This is a design concept, so there is no checkout. Nothing will be charged.</p>
+</dialog>
+
+<dialog class="sheet" id="search" aria-labelledby="search-title">
+  <form method="dialog"><h2 id="search-title">Search</h2><button class="icon-btn" aria-label="Close search"><svg aria-hidden="true"><use href="#i-close"/></svg></button></form>
+  <label for="q">Flower, season or piece</label>
+  <input id="q" type="search" autocomplete="off" data-search>
+  <p role="status" class="small" data-search-count></p>
+  <ul data-search-list></ul>
+</dialog>
+
+<dialog class="sheet" id="making" aria-labelledby="making-title">
+  <form method="dialog"><h2 id="making-title">How these flowers were made</h2><button class="icon-btn" aria-label="Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button></form>
+  <p>None of the rooms on this page exist. The ring, the pond, the spiral and every flower in them were modelled in 3D with code, petal by petal, then lit and rendered like a photograph.</p>
+  <p>As you scroll, you move a real camera path through those scenes. The bunch builder uses five photographs that their owners released to the public domain, and one rendered orchid.</p>
+</dialog>
+</body>
+</html>

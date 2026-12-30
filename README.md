@@ -12,7 +12,7 @@ The website for [Muzskills](https://github.com/Muz-MK7/muzskills). Plain HTML, C
 | `styles.css` | Colours and type are at the top |
 | `main.js` | Switches, picture viewer and motion |
 | `img/` | Pictures of the skills' own code, and of the example sites |
-| `examples/hungrybox/`, `examples/brinebox/` | Copies of the finished example sites, hidden from search engines |
+| `examples/hungrybox/`, `examples/brinebox/`, `examples/flowery/` | Copies of the finished example sites, hidden from search engines |
 | `fonts/`, `vendor/` | Fonts (SIL Open Font License) and Lenis (MIT), with their licences |
 
 ## When something changes

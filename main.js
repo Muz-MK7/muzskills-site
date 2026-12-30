@@ -69,7 +69,7 @@ document.querySelectorAll('.run').forEach((run) => run.addEventListener('click',
   const foot = run.parentElement, frame = foot.previousElementSibling;
   if (frame.classList.toggle('live')) {
     const view = document.createElement('iframe');
-    view.src = $('a', foot).getAttribute('href'); view.title = `${view.src.includes('brinebox') ? 'Brinebox' : 'HungryBox'}, a finished example site`;
+    view.src = $('a', foot).getAttribute('href'); view.title = `${['Brinebox', 'Flowery'].find((name) => view.src.includes(name.toLowerCase())) || 'HungryBox'}, a finished example site`;
     $('img', frame).hidden = true; frame.append(view); run.textContent = 'Close it';
     if (lenis) lenis.scrollTo(frame, { offset: -8 }); else frame.scrollIntoView({ block: 'start' });
   } else { $('iframe', frame).remove(); $('img', frame).hidden = false; run.textContent = 'Try it here'; }
