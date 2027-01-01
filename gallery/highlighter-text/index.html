@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Highlighter text: free HTML and CSS | Muzskills</title>
+<meta name="description" content="A marker pen highlights the important words as each line scrolls in. Copy the code, or copy a prompt for your AI agent. Free, with no account.">
+<meta name="theme-color" content="#a3cfbd">
+<meta property="og:title" content="Highlighter text: free HTML and CSS | Muzskills">
+<meta property="og:description" content="A marker pen highlights the important words as each line scrolls in. Copy the code, or copy a prompt for your AI agent. Free, with no account.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://muz-mk7.github.io/muzskills-site/gallery/highlighter-text/">
+<meta property="og:image" content="https://muz-mk7.github.io/muzskills-site/gallery/highlighter-text/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A marker pen highlights the important words as each line scrolls in.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://muz-mk7.github.io/muzskills-site/gallery/highlighter-text/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../fonts/national-park.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../gallery/gallery.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="logo" href="../../"><svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true"><rect x="5" y="1" width="18" height="26" rx="9" fill="#12362b"/><circle cx="14" cy="10" r="6" fill="#ffb81f"/></svg>Muzskills</a>
+    <nav aria-label="Main">
+      <a href="../../gallery/" aria-current="true">Gallery</a>
+      <a href="../../#skills">Skills</a>
+      <a class="wide" href="../../#install">Install</a>
+      <a class="gh" href="https://github.com/Muz-MK7/muzskills">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<section class="piece wrap">
+  <div class="piece-head">
+    <div>
+      <p class="back"><a href="../">All pieces</a></p>
+      <h1>Highlighter text</h1>
+      <p class="lead">A marker pen highlights the important words as each line scrolls in.</p>
+    </div>
+    <div class="piece-copy">
+      <button class="button copy-prompt" type="button" data-prompt="prompt.txt">Copy prompt</button>
+      <button class="button dark copy-code" type="button">Copy code</button>
+      <p>The prompt has the code in it. Paste it into Claude Code, Cursor or any other AI agent.</p>
+    </div>
+  </div>
+
+  <div class="preview">
+    <div class="preview-bar">
+      <div class="sizes" role="group" aria-label="Preview width"><button type="button" aria-pressed="true" data-width="">Desktop</button><button type="button" aria-pressed="false" data-width="390px">Phone</button></div>
+      <p>Scroll inside the preview</p>
+      <button class="restart" type="button">Restart</button>
+      <a href="demo.html">Open full page</a>
+    </div>
+    <div class="preview-area"><iframe src="demo.html" title="Highlighter text, live preview"></iframe></div>
+  </div>
+
+  <div class="piece-body">
+    <div class="code">
+      <h2>The code</h2>
+      <div class="tabs" role="tablist" aria-label="Files"><button type="button" role="tab" id="tab-0" aria-controls="file-0" aria-selected="true">HTML</button><button type="button" role="tab" id="tab-1" aria-controls="file-1" aria-selected="false" tabindex="-1">CSS</button></div>
+      <div class="file" role="tabpanel" id="file-0" aria-labelledby="tab-0"><button class="button lamp copy-file" type="button">Copy HTML</button><pre tabindex="0"><code data-file="HTML">&lt;section class=&quot;marker&quot; aria-labelledby=&quot;marker-title&quot;&gt;
+  &lt;h2 id=&quot;marker-title&quot;&gt;What you get when we fix your roof&lt;/h2&gt;
+  &lt;p&gt;We turn up &lt;mark&gt;on the day we said&lt;/mark&gt;, with the right tiles.&lt;/p&gt;
+  &lt;p&gt;You pay &lt;mark&gt;the price on the quote&lt;/mark&gt;, even if it takes us longer.&lt;/p&gt;
+  &lt;p&gt;We leave the garden &lt;mark&gt;how we found it&lt;/mark&gt;, without a nail in the grass.&lt;/p&gt;
+&lt;/section&gt;</code></pre></div>
+      <div class="file" role="tabpanel" id="file-1" aria-labelledby="tab-1"><button class="button lamp copy-file" type="button">Copy CSS</button><pre tabindex="0"><code data-file="CSS">.marker { --paper: #fbf7ec; --ink: #1b1b1f; display: grid; gap: clamp(48px, 9vh, 96px); box-sizing: border-box; padding: clamp(48px, 9vw, 120px) clamp(20px, 7vw, 112px); background: var(--paper); color: var(--ink); }
+.marker h2 { margin: 0; font-size: clamp(1.25rem, 1rem + .8vw, 1.625rem); line-height: 1.3; }
+.marker p { margin: 0; max-width: 18ch; text-wrap: balance; font-size: clamp(2.5rem, 1.2rem + 5.2vw, 5.75rem); font-weight: 700; line-height: 1.14; letter-spacing: -.02em; }
+.marker mark {
+  --pen: #ffe44d; padding: .02em .16em .06em; margin-inline: -.16em; border-radius: .18em .5em .22em .42em; color: inherit;
+  background: linear-gradient(94deg, color-mix(in srgb, var(--pen) 78%, transparent) 0, var(--pen) 4% 95%, color-mix(in srgb, var(--pen) 70%, transparent)) 0 60% / 100% 88% no-repeat;
+  -webkit-box-decoration-break: slice; box-decoration-break: slice;
+}
+.marker p:nth-of-type(2) mark { --pen: #ffb0cf; }
+.marker p:nth-of-type(3) mark { --pen: #a5ecb4; }
+
+/* The pen moves as each line scrolls up the screen. Elsewhere the words are already marked. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .marker p { view-timeline: --line block; }
+    .marker mark { animation: marker-draw linear both; animation-timeline: --line; animation-range: entry 90% cover 52%; }
+  }
+}
+@keyframes marker-draw { from { background-size: 0 88%; } to { background-size: 100% 88%; } }</code></pre></div>
+      <p class="code-note">“Copy code” gives you all of it in one block, ready to paste into a page. Text uses your site’s own font, so it may look different from the preview.</p>
+    </div>
+    <div class="notes">
+      <h2>Make it yours</h2>
+      <ul><li>Put the mark tag around the words that matter, a few in each line.</li><li><code>--pen</code> sets the colour of each marker.</li><li>Keep each line short, so the marker crosses one or two rows.</li></ul>
+      <h2>Good to know</h2>
+      <ul><li>CSS only, with no JavaScript.</li><li>The words are already highlighted where scroll animations are missing.</li></ul>
+      
+      <h2>Want it drawn for your brand?</h2>
+      <p>Install the free <a href="https://github.com/Muz-MK7/muzskills/blob/main/skills/motion-effects/SKILL.md">motion-effects</a> skill, then tell your agent: <q>Highlight my three promises as people scroll</q></p>
+      <div class="command"><code>npx skills add Muz-MK7/muzskills</code><button class="button copy-text" type="button">Copy install command</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="more" aria-labelledby="more-title">
+  <div class="wrap">
+    <h2 id="more-title">More pieces</h2>
+    <ul class="pieces">
+<li class="entry" data-kind="Pointer">
+  <a class="shot" href="../icon-dock/" tabindex="-1" aria-hidden="true"><img src="../icon-dock/poster.webp" width="960" height="600" alt="" loading="lazy"><video src="../icon-dock/clip.mp4" width="960" height="600" muted playsinline loop preload="none"></video></a>
+  <div class="entry-foot"><div><h3><a href="../icon-dock/">Icon dock</a></h3><p>A row of icons that swell as the mouse passes over them.</p></div><button class="button dark copy-prompt" type="button" data-prompt="../icon-dock/prompt.txt" aria-label="Copy prompt for Icon dock">Copy prompt</button></div>
+</li>
+<li class="entry" data-kind="Footer">
+  <a class="shot" href="../night-road-footer/" tabindex="-1" aria-hidden="true"><img src="../night-road-footer/poster.webp" width="960" height="600" alt="" loading="lazy"><video src="../night-road-footer/clip.mp4" width="960" height="600" muted playsinline loop preload="none"></video></a>
+  <div class="entry-foot"><div><h3><a href="../night-road-footer/">Night road footer</a></h3><p>Car lights streak down a dark road as the footer scrolls in.</p></div><button class="button dark copy-prompt" type="button" data-prompt="../night-road-footer/prompt.txt" aria-label="Copy prompt for Night road footer">Copy prompt</button></div>
+</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <nav aria-label="Footer"><a href="https://github.com/Muz-MK7/muzskills">GitHub</a><a href="../../gallery/">Gallery</a><a href="../../#skills">Skills</a><a href="../../#install">Install</a></nav>
+    <div>
+    <p class="by">Made by <a href="https://www.muzmk7.com/">MuzMK7</a></p>
+    <p>The code is free under the <a href="https://github.com/Muz-MK7/muzskills/blob/main/LICENSE">MIT licence</a>.</p>
+    </div>
+  </div>
+  <div class="wall" aria-hidden="true"></div>
+</footer>
+
+<p class="said" role="status"></p>
+<script src="../../gallery/gallery.js" defer></script>
+<script src="../../scrollbar.js" defer></script>
+</body>
+</html>

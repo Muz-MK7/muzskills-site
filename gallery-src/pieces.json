@@ -1,0 +1,482 @@
+[
+  {
+    "slug": "mega-menu",
+    "name": "Mega menu",
+    "kind": "Header",
+    "font": "newsreader",
+    "scroll": false,
+    "does": "One button opens a wide panel of grouped links, with a photo above each group.",
+    "place": "at the top of every page, replacing the header I have now",
+    "change": [
+      "Each group is one mega-group block with a photo, a heading and a list.",
+      "Use photos of the same shape and with similar backgrounds, so they sit well together.",
+      "For a second panel, copy the whole list item and give the panel a new id."
+    ],
+    "know": [
+      "On phones it opens inside the menu.",
+      "Opens on click, closes with Escape, and shows every link without JavaScript."
+    ],
+    "skill": "header-styles",
+    "say": "Give my site a mega menu with photos"
+  },
+  {
+    "slug": "exploded-burger",
+    "name": "Exploded burger",
+    "kind": "Scroll",
+    "font": "bowlby",
+    "scroll": true,
+    "does": "A burger comes apart into seven labelled layers as you scroll.",
+    "place": "where the page explains what a product is made of",
+    "change": [
+      "Swap each SVG for a layer of your own product, and change its label.",
+      "--c is where a layer sits when the burger is closed. Change it until your closed product looks right.",
+      "--sky and --ink set the two main colours."
+    ],
+    "know": [
+      "CSS only, with no JavaScript.",
+      "Browsers without scroll animations show the layers already apart."
+    ],
+    "skill": "motion-effects",
+    "say": "Show my product coming apart as people scroll"
+  },
+  {
+    "slug": "stacking-cards",
+    "name": "Stacking cards",
+    "kind": "Scroll",
+    "font": "hanken",
+    "scroll": true,
+    "does": "Wide photo cards slide over each other and pile up as you scroll.",
+    "place": "where the page explains three to five steps or features",
+    "change": [
+      "--step sets how much of each covered card stays visible.",
+      "--card and --on set the background and text colour of each card.",
+      "For a fifth card, add one more nth-child line with --i: 4."
+    ],
+    "know": [
+      "CSS only, with no JavaScript.",
+      "Keep links in the last card. A link in a covered card can be hidden from keyboard users."
+    ],
+    "skill": "motion-effects",
+    "say": "Turn my three steps into stacking cards"
+  },
+  {
+    "slug": "torch-hero",
+    "name": "Torch hero",
+    "kind": "Hero",
+    "font": "national",
+    "scroll": false,
+    "does": "A dark wood where the mouse is a torch, and animals are hiding.",
+    "place": "as the first screen of the page",
+    "change": [
+      "Redraw the scene, or use a photo in its place. Keep the side behind the text fairly dark.",
+      "--beam sets the size of the light.",
+      "ease in the script sets how heavily the torch follows the mouse."
+    ],
+    "know": [
+      "A button lights the whole scene, for touch screens and people who do not use a mouse.",
+      "The text is outside the dark layer, so it is always readable."
+    ],
+    "skill": "motion-effects",
+    "say": "Hide my hero picture in the dark and give people a torch"
+  },
+  {
+    "slug": "before-after-slider",
+    "name": "Before and after slider",
+    "kind": "Section",
+    "font": "hanken",
+    "scroll": false,
+    "does": "Drag the handle to compare two photos of the same thing.",
+    "place": "where the page shows the result of the work",
+    "change": [
+      "Swap both photos. They must be the same size and taken from the same spot.",
+      "Describe each photo in its alt text.",
+      "value sets where the handle starts, from 0 to 100."
+    ],
+    "know": [
+      "It is a normal slider, so arrow keys and screen readers work.",
+      "Show a typical result, not the best one you ever had."
+    ],
+    "skill": "landing-page",
+    "say": "Add a before and after slider for my work"
+  },
+  {
+    "slug": "departure-board",
+    "name": "Departure board",
+    "kind": "Text",
+    "font": "hanken",
+    "scroll": false,
+    "does": "A station board that flips through letters to reach each new line.",
+    "place": "where the page shows times, dates, scores or other short facts",
+    "change": [
+      "The first screen comes from the table. The next screens are in pages, at the top of the script.",
+      "data-len sets how many flaps a column has.",
+      "Use capital letters, numbers and simple punctuation."
+    ],
+    "know": [
+      "Screen readers get an ordinary table with the plain words.",
+      "Good for short facts, not for sentences."
+    ],
+    "skill": "motion-effects",
+    "say": "Add a split-flap board for my opening times"
+  },
+  {
+    "slug": "sliding-pill-header",
+    "name": "Sliding pill header",
+    "kind": "Header",
+    "font": "hanken",
+    "scroll": true,
+    "does": "A frosted glass bar with a marker that slides to the link you point at.",
+    "place": "at the top of every page, replacing the header I have now",
+    "change": [
+      "--mark is the colour of the sliding marker.",
+      "Move aria-current to the link for the page you are on.",
+      "If a page starts with in-page links, set scroll-margin-top to about 90px on the sections."
+    ],
+    "know": [
+      "Turns into a menu button on phones.",
+      "Without JavaScript the links stay visible."
+    ],
+    "skill": "header-styles",
+    "say": "Give my site a floating pill navbar"
+  },
+  {
+    "slug": "sausage-dog-questions",
+    "name": "Sausage dog questions",
+    "kind": "Section",
+    "font": "figtree",
+    "scroll": false,
+    "does": "A dachshund that gets longer with every question people open.",
+    "place": "where the page answers common questions",
+    "change": [
+      "Write your own questions and answers in the details blocks.",
+      "For a fifth question, add a fifth letter next to --a, --b, --c and --d.",
+      "--fur is the colour of the dog’s body. The head and tail have their own fill colours."
+    ],
+    "know": [
+      "CSS only, with no JavaScript.",
+      "The questions are normal details blocks, so keyboards and find in page work."
+    ],
+    "skill": "landing-page",
+    "say": "Make my questions section fun to open"
+  },
+  {
+    "slug": "picture-list",
+    "name": "Picture list",
+    "kind": "Pointer",
+    "font": "hanken",
+    "scroll": false,
+    "does": "A list of names where a photo opens beside the mouse and follows it.",
+    "place": "where the page lists projects, places or articles",
+    "change": [
+      "Swap each img for your own photo, all the same shape.",
+      "ease in the script sets how closely the photo follows.",
+      "Keep it to about eight rows."
+    ],
+    "know": [
+      "Touch screens show a small photo in each row instead.",
+      "Keyboard users see the photo when they reach a link."
+    ],
+    "skill": "motion-effects",
+    "say": "Show a photo when people point at my project names"
+  },
+  {
+    "slug": "liquid-metal",
+    "name": "Liquid metal hero",
+    "kind": "Hero",
+    "font": "hanken",
+    "scroll": false,
+    "does": "Slow molten chrome behind a launch message, drawn live in the browser.",
+    "place": "as the first screen of the page",
+    "change": [
+      "speed sets how fast it flows.",
+      "The mix line in the shader sets the darkest and lightest metal.",
+      "Keep the text on its solid panel, or it becomes hard to read."
+    ],
+    "know": [
+      "Comes with a pause button, and starts paused when reduced motion is on.",
+      "Uses WebGL. Use one per page, and test it on an older phone."
+    ],
+    "skill": "motion-effects",
+    "say": "Put liquid metal behind my launch hero"
+  },
+  {
+    "slug": "ticket-pricing",
+    "name": "Ticket pricing",
+    "kind": "Section",
+    "font": "hanken",
+    "scroll": false,
+    "does": "Three prices on tear-off tickets, with a switch between monthly and yearly.",
+    "place": "where the page shows its prices",
+    "change": [
+      "Write both prices for each ticket: by-month and by-year.",
+      "Move is-main to the ticket you want to stand out, and set its colour with --main.",
+      "--tear sets how far up the notches sit."
+    ],
+    "know": [
+      "CSS only, with no JavaScript.",
+      "Show the full price, including tax, and change the VAT line to suit you."
+    ],
+    "skill": "landing-page",
+    "say": "Build a pricing section that looks like tickets"
+  },
+  {
+    "slug": "sideways-street",
+    "name": "Sideways street",
+    "kind": "Scroll",
+    "font": "figtree",
+    "scroll": true,
+    "does": "Scrolling down drives a van along a street of shops.",
+    "place": "where the page shows a set of places, products or projects in a row",
+    "change": [
+      "Each shop is one list item with a drawing, a name and a line of text.",
+      "380vh is the scroll length. Use a bigger number for more shops.",
+      "Keep links out of the row, or a keyboard user could land on one that is off the screen."
+    ],
+    "know": [
+      "CSS only, with no JavaScript.",
+      "Where scroll animations are missing, or reduced motion is on, people swipe the row sideways."
+    ],
+    "skill": "motion-effects",
+    "say": "Turn my projects into a street people scroll along"
+  },
+  {
+    "slug": "full-screen-menu",
+    "name": "Full-screen menu",
+    "kind": "Header",
+    "font": "schibsted",
+    "scroll": false,
+    "does": "One button drops a page of huge links over the screen.",
+    "place": "at the top of every page, replacing the header I have now",
+    "change": [
+      "--menu and --on-menu set the colours of the open menu.",
+      "Four to six short links work best.",
+      "Move aria-current to the link for the page you are on."
+    ],
+    "know": [
+      "Uses the browser’s own dialog, so Escape and keyboard focus already work.",
+      "The menu needs JavaScript, so repeat the links in your footer."
+    ],
+    "skill": "header-styles",
+    "say": "Give my site a full-screen menu"
+  },
+  {
+    "slug": "blue-hour-footer",
+    "name": "Blue hour footer",
+    "kind": "Footer",
+    "font": "national",
+    "scroll": true,
+    "does": "A city at dusk whose windows light up as the footer scrolls in.",
+    "place": "at the end of every page, replacing the footer I have now",
+    "change": [
+      "--art sets how tall the city is.",
+      "Redraw the two skyline paths to match your own town or subject.",
+      "Keep the text at the top, where the sky is dark."
+    ],
+    "know": [
+      "CSS and SVG only, with no JavaScript.",
+      "Use it once per page, because the SVG uses IDs."
+    ],
+    "skill": "footer-styles",
+    "say": "Give my site a blue hour footer"
+  },
+  {
+    "slug": "confetti-button",
+    "name": "Confetti button",
+    "kind": "Button",
+    "font": "figtree",
+    "scroll": false,
+    "does": "A chunky button that throws paper confetti when something good happens.",
+    "place": "on the button that finishes a booking, sign-up or order",
+    "change": [
+      "--face and --side set the button’s colour and its edge.",
+      "data-done is the text shown afterwards.",
+      "Start the confetti only after your real request has worked."
+    ],
+    "know": [
+      "Screen readers hear the new text.",
+      "With reduced motion on, the button changes without confetti."
+    ],
+    "skill": "motion-effects",
+    "say": "Celebrate when someone finishes booking"
+  },
+  {
+    "slug": "holographic-pass",
+    "name": "Holographic pass",
+    "kind": "Pointer",
+    "font": "figtree",
+    "scroll": false,
+    "does": "A membership card that tilts and shines under a mouse or finger.",
+    "place": "beside the text about membership, tickets or the main plan",
+    "change": [
+      "Replace the lighthouse drawing and the three lines of text.",
+      "tilt in the script sets how far the card turns.",
+      "Lower the opacity of ::after for a quieter shine."
+    ],
+    "know": [
+      "With reduced motion on, the card stays still.",
+      "Best for one special card, not a grid of them."
+    ],
+    "skill": "motion-effects",
+    "say": "Make my membership card holographic"
+  },
+  {
+    "slug": "harbour-hero",
+    "name": "Harbour hero",
+    "kind": "Hero",
+    "font": "anton",
+    "scroll": false,
+    "does": "A poster-style first screen where a fishing boat sails in and settles.",
+    "place": "as the first screen of the page",
+    "change": [
+      "Redraw the boat as your own subject, with the same thick outline.",
+      "--scene sets how tall the drawing is.",
+      "--sky, --ink and --button set the colours."
+    ],
+    "know": [
+      "CSS and SVG only, with no JavaScript.",
+      "The boat stops after four seconds, so nothing distracts from the text."
+    ],
+    "skill": "landing-page",
+    "say": "Build a poster hero for my shop"
+  },
+  {
+    "slug": "scroll-text-reveal",
+    "name": "Scroll text reveal",
+    "kind": "Text",
+    "font": "londrina",
+    "scroll": true,
+    "does": "One big sentence that fills with colour, word by word, as you scroll.",
+    "place": "between two sections, for one sentence that matters",
+    "change": [
+      "Keep it to one sentence of about 10 to 20 words.",
+      "--paper and --ink set the colours.",
+      "260vh is the scroll length. A bigger number reveals the words more slowly."
+    ],
+    "know": [
+      "With reduced motion on, or without JavaScript, the whole sentence shows at once.",
+      "Plain text only. Links inside the sentence would be lost."
+    ],
+    "skill": "motion-effects",
+    "say": "Reveal my mission line word by word on scroll"
+  },
+  {
+    "slug": "giant-name-footer",
+    "name": "Giant name footer",
+    "kind": "Footer",
+    "font": "national",
+    "scroll": true,
+    "does": "Your name climbs up letter by letter and fills the bottom of the page.",
+    "place": "at the end of every page, replacing the footer I have now",
+    "change": [
+      "Use one span for each letter, and set --n to how many letters there are.",
+      "148cqw sets the letter size. Lower it if your font is wide.",
+      "--paper, --ink and --name set the colours."
+    ],
+    "know": [
+      "CSS only, with no JavaScript.",
+      "Best for names of 4 to 9 letters."
+    ],
+    "skill": "footer-styles",
+    "say": "Give my site a footer with our name huge"
+  },
+  {
+    "slug": "trail-map",
+    "name": "Trail map",
+    "kind": "Scroll",
+    "font": "national",
+    "scroll": true,
+    "does": "A walking route draws itself past four stops as you scroll.",
+    "place": "where the page explains a route, a process or a history in order",
+    "change": [
+      "Each stop is 320px tall. To add one, make the line 320px longer in the SVG and in offset-path.",
+      "Use the same path in all three places: twice in the HTML and once in the CSS.",
+      "--walked and --path set the line colours."
+    ],
+    "know": [
+      "CSS only, with no JavaScript.",
+      "The whole route is drawn where scroll animations are missing."
+    ],
+    "skill": "smooth-scroll",
+    "say": "Draw a line through my four steps as people scroll"
+  },
+  {
+    "slug": "hold-to-delete",
+    "name": "Hold to delete",
+    "kind": "Button",
+    "font": "figtree",
+    "scroll": false,
+    "does": "A delete button that fills up while you hold it, with an undo.",
+    "place": "on a button that removes something",
+    "change": [
+      "--time sets how long people hold.",
+      "Listen for the hold-delete event, then delete the real thing.",
+      "Change the words in both the HTML and the script."
+    ],
+    "know": [
+      "People who cannot hold a button can press it twice instead.",
+      "Works by mouse, touch and keyboard, and screen readers hear each step."
+    ],
+    "skill": "motion-polish",
+    "say": "Make my delete button hard to press by accident"
+  },
+  {
+    "slug": "highlighter-text",
+    "name": "Highlighter text",
+    "kind": "Text",
+    "font": "schibsted",
+    "scroll": true,
+    "does": "A marker pen highlights the important words as each line scrolls in.",
+    "place": "where the page makes two to four short promises",
+    "change": [
+      "Put the mark tag around the words that matter, a few in each line.",
+      "--pen sets the colour of each marker.",
+      "Keep each line short, so the marker crosses one or two rows."
+    ],
+    "know": [
+      "CSS only, with no JavaScript.",
+      "The words are already highlighted where scroll animations are missing."
+    ],
+    "skill": "motion-effects",
+    "say": "Highlight my three promises as people scroll"
+  },
+  {
+    "slug": "icon-dock",
+    "name": "Icon dock",
+    "kind": "Pointer",
+    "font": "figtree",
+    "scroll": false,
+    "does": "A row of icons that swell as the mouse passes over them.",
+    "place": "where the page links to a small set of tools or apps",
+    "change": [
+      "Each link has its own --tile colour.",
+      "grow and reach in the script set how big and how wide the effect is.",
+      "Four to seven icons fit best on a phone."
+    ],
+    "know": [
+      "Names appear on hover and on keyboard focus.",
+      "On touch screens the icons stay one size."
+    ],
+    "skill": "motion-effects",
+    "say": "Turn my tool links into a dock"
+  },
+  {
+    "slug": "night-road-footer",
+    "name": "Night road footer",
+    "kind": "Footer",
+    "font": "national",
+    "scroll": true,
+    "does": "Car lights streak down a dark road as the footer scrolls in.",
+    "place": "at the end of every page, replacing the footer I have now",
+    "change": [
+      "--art sets how tall the road is.",
+      "The two stroke colours are the headlights and the tail lights.",
+      "--paper is the night colour. Keep it dark so the text stays readable."
+    ],
+    "know": [
+      "CSS and SVG only, with no JavaScript.",
+      "Use it once per page, because the SVG uses an ID."
+    ],
+    "skill": "footer-styles",
+    "say": "Give my site a long exposure footer"
+  }
+]

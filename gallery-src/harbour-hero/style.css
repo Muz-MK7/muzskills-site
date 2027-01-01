@@ -1,0 +1,24 @@
+.harbour {
+  --sky: #86d4f7; --ink: #082f49; --button: #b3200f; --scene: clamp(310px, 34vw, 430px); /* height of the sea */
+  position: relative; isolation: isolate; overflow: clip; box-sizing: border-box; min-height: 100vh;
+  padding: clamp(40px, 7vw, 88px) clamp(20px, 5vw, 72px) calc(var(--scene) * .86); background: var(--sky); color: var(--ink);
+}
+.harbour h1 { margin: 0; max-width: 13ch; font-size: clamp(2.5rem, 1.2rem + 5.4vw, 5.75rem); line-height: .98; letter-spacing: -.02em; text-wrap: balance; }
+.harbour p { margin: 18px 0 0; max-width: 40ch; font-size: 1.25rem; line-height: 1.45; }
+.harbour-button { display: inline-block; margin-top: 26px; padding: 15px 28px; border-radius: 12px; background: var(--button); color: #fff; font-size: 1.125rem; font-weight: 700; text-decoration: none; }
+.harbour-button:hover { background: #8f1709; }
+.harbour-button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.harbour-scene { position: absolute; inset: auto 0 0; z-index: -1; display: block; width: 100%; height: var(--scene); overflow: visible; }
+
+/* The boat sails in once and settles, so nothing keeps moving while people read. */
+@media (prefers-reduced-motion: no-preference) {
+  .harbour-boat { animation: harbour-sail 4s cubic-bezier(.2, .7, .2, 1) backwards, harbour-rock 1.33s ease-in-out 3 alternate; transform-origin: 595px 290px; transform-box: view-box; }
+  .harbour-sun { animation: harbour-rise 2.4s cubic-bezier(.2, .7, .2, 1) backwards; }
+  .harbour-wave { animation: harbour-drift 4.4s cubic-bezier(.2, .6, .3, 1) backwards; }
+  .harbour-near { animation-name: harbour-drift-back; }
+}
+@keyframes harbour-sail { from { translate: -820px 0; } }
+@keyframes harbour-rock { from { rotate: -3deg; } 50% { rotate: 2.5deg; } to { rotate: 0deg; } }
+@keyframes harbour-rise { from { transform: translateY(190px); } }
+@keyframes harbour-drift { from { transform: translateX(-180px); } }
+@keyframes harbour-drift-back { from { transform: translateX(180px); } }

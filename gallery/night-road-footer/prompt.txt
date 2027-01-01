@@ -1,0 +1,91 @@
+Add this piece to my website: Night road footer.
+Car lights streak down a dark road as the footer scrolls in.
+
+Put it at the end of every page, replacing the footer I have now, unless I say otherwise.
+
+- Look at my project first. Use its framework, file layout, fonts and colours.
+- Replace the sample words and links with real ones from my site. Ask me for anything you cannot find, and do not invent facts.
+- Keep the accessibility and reduced motion parts of the code.
+- Check it at 375px and 1440px wide, by keyboard, and with reduced motion on.
+- If the footer-styles skill from Muzskills is installed, follow it too.
+
+What can be changed:
+- --art sets how tall the road is.
+- The two stroke colours are the headlights and the tail lights.
+- --paper is the night colour. Keep it dark so the text stays readable.
+
+HTML:
+```html
+<footer class="road">
+  <div class="road-text">
+    <p class="road-lead">Drive safely. Ring when you get there.</p>
+    <nav aria-label="Footer">
+      <a href="#rooms">Rooms</a>
+      <a href="#breakfast">Breakfast</a>
+      <a href="#parking">Parking</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <p class="road-legal">© Junction 9 Motel <a href="#privacy">Privacy</a> <a href="#terms">Terms</a></p>
+  </div>
+  <div class="road-art" aria-hidden="true">
+    <svg viewBox="0 0 1200 340" preserveAspectRatio="xMidYMax slice" fill="none" stroke-linecap="round">
+      <filter id="road-glow" x="-10%" y="-30%" width="120%" height="160%">
+        <feGaussianBlur stdDeviation="7" result="glow"/>
+        <feMerge><feMergeNode in="glow"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+      <g filter="url(#road-glow)">
+        <g stroke="#ffe9c4">
+          <path pathLength="1" stroke-width="2" d="M-60 250C260 240 600 190 814 82"/>
+          <path pathLength="1" stroke-width="3.5" d="M-60 285C300 265 620 200 815 83"/>
+          <path pathLength="1" stroke-width="1.5" d="M-60 300C320 285 640 205 816 84"/>
+          <path pathLength="1" stroke-width="4" d="M-60 345C340 315 650 215 817 84"/>
+          <path pathLength="1" stroke-width="2" d="M60 370C420 330 670 220 818 84"/>
+        </g>
+        <g stroke="#ff4d3d">
+          <path pathLength="1" stroke-width="4.5" d="M420 370C600 320 740 210 821 84"/>
+          <path pathLength="1" stroke-width="2" d="M500 370C660 310 760 205 822 84"/>
+          <path pathLength="1" stroke-width="3.5" d="M620 370C730 300 790 200 823 84"/>
+          <path pathLength="1" stroke-width="1.5" d="M700 370C780 290 805 190 824 84"/>
+          <path pathLength="1" stroke-width="3" d="M840 370C850 280 835 180 825 84"/>
+        </g>
+      </g>
+    </svg>
+  </div>
+</footer>
+```
+
+CSS:
+```css
+.road {
+  --paper: #0b0d14; --ink: #f1ede6; --art: clamp(190px, 30vw, 400px); /* height of the road */
+  position: relative; overflow: clip; box-sizing: border-box;
+  padding: clamp(40px, 6vw, 80px) clamp(20px, 5vw, 72px) calc(var(--art) + 24px);
+  color: var(--ink);
+  background: radial-gradient(48% calc(var(--art) * .8) at 68% calc(100% - var(--art) * .72),
+    rgb(245 158 107 / .34), rgb(245 158 107 / .12) 45%, transparent) var(--paper);
+}
+.road-text { position: relative; z-index: 1; display: grid; gap: 24px; max-width: 1200px; margin-inline: auto; }
+.road-lead { margin: 0; max-width: 17ch; font-size: clamp(2rem, 1.2rem + 3.2vw, 3.75rem); font-weight: 700; line-height: 1.05; text-wrap: balance; }
+.road nav { display: flex; flex-wrap: wrap; gap: 4px 28px; font-size: 1.125rem; }
+.road a { display: inline-block; padding-block: 10px; color: inherit; text-underline-offset: .25em; }
+.road a:hover { text-decoration-thickness: 3px; }
+.road a:focus-visible { outline: 2px solid; outline-offset: 2px; }
+.road-legal { margin: 0; font-size: .875rem; }
+.road-legal a { margin-left: 16px; }
+.road-art { position: absolute; inset: auto 0 0; height: var(--art); }
+.road-art svg { display: block; width: 100%; height: 100%; }
+
+/* The lights streak along the road as the footer scrolls in. Elsewhere they are already drawn. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .road-art { view-timeline: --road block; }
+    .road-art path { stroke-dasharray: 1 1.2; animation: road-draw linear both; animation-timeline: --road; animation-range: entry 20% entry 95%; }
+    .road-art path:nth-child(even) { animation-range: entry 35% entry 98%; }
+    .road-art g g:last-child path { animation-name: road-leave; }
+  }
+}
+@keyframes road-draw { from { stroke-dashoffset: 1.1; } }
+@keyframes road-leave { from { stroke-dashoffset: 1.1; } }
+```
+
+From https://muz-mk7.github.io/muzskills-site/gallery/night-road-footer/ (MIT licence)

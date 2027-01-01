@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sliding pill header: free HTML, CSS and JavaScript | Muzskills</title>
+<meta name="description" content="A frosted glass bar with a marker that slides to the link you point at. Copy the code, or copy a prompt for your AI agent. Free, with no account.">
+<meta name="theme-color" content="#a3cfbd">
+<meta property="og:title" content="Sliding pill header: free HTML, CSS and JavaScript | Muzskills">
+<meta property="og:description" content="A frosted glass bar with a marker that slides to the link you point at. Copy the code, or copy a prompt for your AI agent. Free, with no account.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://muz-mk7.github.io/muzskills-site/gallery/sliding-pill-header/">
+<meta property="og:image" content="https://muz-mk7.github.io/muzskills-site/gallery/sliding-pill-header/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A frosted glass bar with a marker that slides to the link you point at.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://muz-mk7.github.io/muzskills-site/gallery/sliding-pill-header/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../fonts/national-park.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../gallery/gallery.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="logo" href="../../"><svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true"><rect x="5" y="1" width="18" height="26" rx="9" fill="#12362b"/><circle cx="14" cy="10" r="6" fill="#ffb81f"/></svg>Muzskills</a>
+    <nav aria-label="Main">
+      <a href="../../gallery/" aria-current="true">Gallery</a>
+      <a href="../../#skills">Skills</a>
+      <a class="wide" href="../../#install">Install</a>
+      <a class="gh" href="https://github.com/Muz-MK7/muzskills">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<section class="piece wrap">
+  <div class="piece-head">
+    <div>
+      <p class="back"><a href="../">All pieces</a></p>
+      <h1>Sliding pill header</h1>
+      <p class="lead">A frosted glass bar with a marker that slides to the link you point at.</p>
+    </div>
+    <div class="piece-copy">
+      <button class="button copy-prompt" type="button" data-prompt="prompt.txt">Copy prompt</button>
+      <button class="button dark copy-code" type="button">Copy code</button>
+      <p>The prompt has the code in it. Paste it into Claude Code, Cursor or any other AI agent.</p>
+    </div>
+  </div>
+
+  <div class="preview">
+    <div class="preview-bar">
+      <div class="sizes" role="group" aria-label="Preview width"><button type="button" aria-pressed="true" data-width="">Desktop</button><button type="button" aria-pressed="false" data-width="390px">Phone</button></div>
+      <p>Scroll inside the preview</p>
+      <button class="restart" type="button">Restart</button>
+      <a href="demo.html">Open full page</a>
+    </div>
+    <div class="preview-area"><iframe src="demo.html" title="Sliding pill header, live preview"></iframe></div>
+  </div>
+
+  <div class="piece-body">
+    <div class="code">
+      <h2>The code</h2>
+      <div class="tabs" role="tablist" aria-label="Files"><button type="button" role="tab" id="tab-0" aria-controls="file-0" aria-selected="true">HTML</button><button type="button" role="tab" id="tab-1" aria-controls="file-1" aria-selected="false" tabindex="-1">CSS</button><button type="button" role="tab" id="tab-2" aria-controls="file-2" aria-selected="false" tabindex="-1">JavaScript</button></div>
+      <div class="file" role="tabpanel" id="file-0" aria-labelledby="tab-0"><button class="button lamp copy-file" type="button">Copy HTML</button><pre tabindex="0"><code data-file="HTML">&lt;header class=&quot;pill&quot;&gt;
+  &lt;div class=&quot;pill-bar&quot;&gt;
+    &lt;a class=&quot;pill-logo&quot; href=&quot;#top&quot;&gt;Tarn House&lt;/a&gt;
+    &lt;button class=&quot;pill-toggle&quot; type=&quot;button&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;pill-nav&quot;&gt;Menu&lt;/button&gt;
+    &lt;nav class=&quot;pill-nav&quot; id=&quot;pill-nav&quot; aria-label=&quot;Main&quot;&gt;
+      &lt;ul&gt;
+        &lt;li&gt;&lt;a href=&quot;#rooms&quot; aria-current=&quot;page&quot;&gt;Rooms&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href=&quot;#table&quot;&gt;Table&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href=&quot;#sauna&quot;&gt;Sauna&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href=&quot;#prices&quot;&gt;Prices&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+      &lt;a class=&quot;pill-action&quot; href=&quot;#book&quot;&gt;Book a room&lt;/a&gt;
+    &lt;/nav&gt;
+  &lt;/div&gt;
+&lt;/header&gt;</code></pre></div>
+      <div class="file" role="tabpanel" id="file-1" aria-labelledby="tab-1"><button class="button lamp copy-file" type="button">Copy CSS</button><pre tabindex="0"><code data-file="CSS">.pill {
+  --paper: rgb(255 255 255 / .84); --ink: #14211f; --mark: rgb(20 33 31 / .1); --action: #14211f; --on-action: #fff;
+  position: sticky; top: 12px; z-index: 50; padding: 12px 16px 0; color: var(--ink); pointer-events: none;
+}
+.pill *, .pill *::before { box-sizing: border-box; }
+.pill-bar {
+  position: relative; display: flex; align-items: center; gap: 24px; max-width: 820px; min-height: 60px; margin-inline: auto; padding: 7px 7px 7px 24px; pointer-events: auto;
+  border-radius: 30px; background: var(--paper); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4);
+  box-shadow: 0 0 0 1px rgb(20 33 31 / .08), 0 10px 30px rgb(20 33 31 / .14);
+}
+.pill a { color: inherit; text-decoration: none; }
+.pill-logo { font-size: 1.1875rem; font-weight: 600; letter-spacing: -.02em; }
+.pill-nav { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.pill ul { position: relative; display: flex; margin: 0; padding: 0; list-style: none; }
+.pill li a { position: relative; display: block; padding: 11px 16px; border-radius: 23px; font-weight: 500; }
+.pill [aria-current]::after { content: &quot;&quot;; position: absolute; left: 50%; bottom: 6px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: currentColor; }
+.pill ul::before { /* the marker that slides */
+  content: &quot;&quot;; position: absolute; left: 0; top: 0; width: var(--w, 0); height: 100%; border-radius: 23px; background: var(--mark);
+  transform: translateX(var(--x, 0)); transition: transform 320ms cubic-bezier(.2, .8, .2, 1), width 320ms cubic-bezier(.2, .8, .2, 1);
+}
+.pill-action { padding: 11px 22px; border-radius: 23px; background: var(--action); font-weight: 500; white-space: nowrap; }
+.pill .pill-action { color: var(--on-action); }
+.pill :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.pill-toggle { display: none; }
+
+@media (max-width: 760px) {
+  .pill.has-js .pill-toggle { display: block; min-height: 46px; margin-left: auto; padding: 8px 22px; border: 0; border-radius: 23px; background: var(--action); color: var(--on-action); font: inherit; font-weight: 500; cursor: pointer; }
+  .pill-bar { flex-wrap: wrap; }
+  .pill-nav { flex-wrap: wrap; }
+  .pill.has-js .pill-nav { display: none; position: absolute; inset: calc(100% + 8px) 0 auto; padding: 14px; border-radius: 30px; background: #fff; box-shadow: 0 12px 30px rgb(20 33 31 / .2); }
+  .pill.has-js.is-open .pill-nav { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .pill.has-js ul { display: grid; }
+  .pill.has-js ul::before { display: none; }
+  .pill.has-js [aria-current] { background: var(--mark); }
+  .pill.has-js [aria-current]::after { display: none; }
+  .pill-action { text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) { .pill ul::before { transition: none; } }</code></pre></div>
+      <div class="file" role="tabpanel" id="file-2" aria-labelledby="tab-2"><button class="button lamp copy-file" type="button">Copy JavaScript</button><pre tabindex="0"><code data-file="JavaScript">document.querySelectorAll('.pill').forEach((header) =&gt; {
+  const list = header.querySelector('ul');
+  const toggle = header.querySelector('.pill-toggle');
+  header.classList.add('has-js');
+
+  // Slide the marker under a link.
+  const mark = (link) =&gt; {
+    if (!link) return;
+    list.style.setProperty('--x', `${link.offsetLeft}px`);
+    list.style.setProperty('--w', `${link.offsetWidth}px`);
+  };
+  const rest = () =&gt; mark(list.querySelector('[aria-current]'));
+  list.addEventListener('pointerover', (event) =&gt; mark(event.target.closest('a')));
+  list.addEventListener('focusin', (event) =&gt; mark(event.target.closest('a')));
+  list.addEventListener('pointerleave', rest);
+  list.addEventListener('focusout', rest);
+  new ResizeObserver(rest).observe(list); // also runs once at the start
+
+  // Open and close the phone menu.
+  const set = (open) =&gt; {
+    header.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+  };
+  const isOpen = () =&gt; header.classList.contains('is-open');
+  toggle.addEventListener('click', () =&gt; set(!isOpen()));
+  header.addEventListener('click', (event) =&gt; { if (event.target.closest('a')) set(false); });
+  header.addEventListener('keydown', (event) =&gt; { if (event.key === 'Escape' &amp;&amp; isOpen()) { set(false); toggle.focus(); } });
+  document.addEventListener('pointerdown', (event) =&gt; { if (!header.contains(event.target)) set(false); });
+});</code></pre></div>
+      <p class="code-note">“Copy code” gives you all of it in one block, ready to paste into a page. Text uses your site’s own font, so it may look different from the preview.</p>
+    </div>
+    <div class="notes">
+      <h2>Make it yours</h2>
+      <ul><li><code>--mark</code> is the colour of the sliding marker.</li><li>Move <code>aria-current</code> to the link for the page you are on.</li><li>If a page starts with in-page links, set <code>scroll-margin-top</code> to about 90px on the sections.</li></ul>
+      <h2>Good to know</h2>
+      <ul><li>Turns into a menu button on phones.</li><li>Without JavaScript the links stay visible.</li></ul>
+      <h2>Photos</h2>
+      <p>In the public domain (CC0), so you can use them too: <a href="https://www.rawpixel.com/image/3283293/free-photo-image-new-zealand-rotoiti">Lake Rotoiti, New Zealand</a>, Rawpixel; <a href="https://www.rawpixel.com/image/3294919/free-photo-image-alps-cc0-creative-commons">Mountain in mist</a>, Rawpixel.</p>
+      <h2>Want it drawn for your brand?</h2>
+      <p>Install the free <a href="https://github.com/Muz-MK7/muzskills/blob/main/skills/header-styles/SKILL.md">header-styles</a> skill, then tell your agent: <q>Give my site a floating pill navbar</q></p>
+      <div class="command"><code>npx skills add Muz-MK7/muzskills</code><button class="button copy-text" type="button">Copy install command</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="more" aria-labelledby="more-title">
+  <div class="wrap">
+    <h2 id="more-title">More pieces</h2>
+    <ul class="pieces">
+<li class="entry" data-kind="Section">
+  <a class="shot" href="../sausage-dog-questions/" tabindex="-1" aria-hidden="true"><img src="../sausage-dog-questions/poster.webp" width="960" height="600" alt="" loading="lazy"><video src="../sausage-dog-questions/clip.mp4" width="960" height="600" muted playsinline loop preload="none"></video></a>
+  <div class="entry-foot"><div><h3><a href="../sausage-dog-questions/">Sausage dog questions</a></h3><p>A dachshund that gets longer with every question people open.</p></div><button class="button dark copy-prompt" type="button" data-prompt="../sausage-dog-questions/prompt.txt" aria-label="Copy prompt for Sausage dog questions">Copy prompt</button></div>
+</li>
+<li class="entry" data-kind="Pointer">
+  <a class="shot" href="../picture-list/" tabindex="-1" aria-hidden="true"><img src="../picture-list/poster.webp" width="960" height="600" alt="" loading="lazy"><video src="../picture-list/clip.mp4" width="960" height="600" muted playsinline loop preload="none"></video></a>
+  <div class="entry-foot"><div><h3><a href="../picture-list/">Picture list</a></h3><p>A list of names where a photo opens beside the mouse and follows it.</p></div><button class="button dark copy-prompt" type="button" data-prompt="../picture-list/prompt.txt" aria-label="Copy prompt for Picture list">Copy prompt</button></div>
+</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <nav aria-label="Footer"><a href="https://github.com/Muz-MK7/muzskills">GitHub</a><a href="../../gallery/">Gallery</a><a href="../../#skills">Skills</a><a href="../../#install">Install</a></nav>
+    <div>
+    <p class="by">Made by <a href="https://www.muzmk7.com/">MuzMK7</a></p>
+    <p>The code is free under the <a href="https://github.com/Muz-MK7/muzskills/blob/main/LICENSE">MIT licence</a>.</p>
+    </div>
+  </div>
+  <div class="wall" aria-hidden="true"></div>
+</footer>
+
+<p class="said" role="status"></p>
+<script src="../../gallery/gallery.js" defer></script>
+<script src="../../scrollbar.js" defer></script>
+</body>
+</html>

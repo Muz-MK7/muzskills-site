@@ -1,0 +1,30 @@
+.trail { --land: #cfe3a5; --ink: #1d2b17; --path: #fff; --walked: #c02f14; box-sizing: border-box; padding: clamp(40px, 7vw, 96px) clamp(20px, 6vw, 88px); background: var(--land); color: var(--ink); }
+.trail * { box-sizing: border-box; }
+.trail h2 { margin: 0 0 40px; max-width: 16ch; font-size: clamp(2.25rem, 1.2rem + 4.2vw, 5rem); line-height: 1; text-wrap: balance; }
+.trail-walk { position: relative; max-width: 980px; margin-inline: auto; }
+.trail-line { position: absolute; left: 0; top: 0; overflow: visible; stroke: var(--path); stroke-width: 12; stroke-linecap: round; }
+.trail-done { stroke: var(--walked); stroke-dasharray: 1 1.1; }
+.trail-dot { /* follows the same path as the line */
+  position: absolute; left: 0; top: 0; width: 34px; height: 34px; border: 6px solid #fff; border-radius: 50%; background: var(--walked); box-shadow: 0 4px 12px rgb(29 43 23 / .35);
+  offset-path: path("M55 40C130 150 110 250 55 340S-20 520 40 640 130 830 70 960 0 1120 55 1240"); offset-distance: 100%; offset-rotate: 0deg;
+}
+.trail ol { margin: 0; padding: 0 0 0 clamp(134px, 20vw, 220px); list-style: none; }
+.trail li { display: grid; grid-template-columns: 1fr minmax(0, 260px); align-items: center; gap: 24px; height: 320px; } /* four stops of 320px match the 1280px line */
+.trail h3 { margin: 0; font-size: clamp(1.625rem, 1.2rem + 1.8vw, 2.75rem); line-height: 1.05; }
+.trail p { margin: 10px 0 0; max-width: 26ch; font-size: clamp(1rem, .9rem + .5vw, 1.25rem); line-height: 1.45; }
+.trail li svg { width: 100%; overflow: visible; }
+.trail .o { stroke: var(--ink); stroke-width: 6; stroke-linejoin: round; stroke-linecap: round; }
+@media (max-width: 720px) { .trail li { grid-template-columns: 1fr; align-content: center; gap: 12px; } .trail li svg { width: 120px; order: -1; } }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .trail-walk { view-timeline: --trail block; }
+    .trail-done { animation: trail-draw linear both; animation-timeline: --trail; animation-range: cover 30% cover 74%; }
+    .trail-dot { animation: trail-go linear both; animation-timeline: --trail; animation-range: cover 30% cover 74%; }
+    .trail li { view-timeline: --stop block; }
+    .trail li svg { animation: trail-pop linear both; animation-timeline: --stop; animation-range: cover 22% cover 42%; }
+  }
+}
+@keyframes trail-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes trail-go { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+@keyframes trail-pop { from { opacity: 0; transform: translateY(40px) rotate(-10deg) scale(.7); } }

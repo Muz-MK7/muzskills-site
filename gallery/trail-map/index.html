@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trail map: free HTML and CSS | Muzskills</title>
+<meta name="description" content="A walking route draws itself past four stops as you scroll. Copy the code, or copy a prompt for your AI agent. Free, with no account.">
+<meta name="theme-color" content="#a3cfbd">
+<meta property="og:title" content="Trail map: free HTML and CSS | Muzskills">
+<meta property="og:description" content="A walking route draws itself past four stops as you scroll. Copy the code, or copy a prompt for your AI agent. Free, with no account.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://muz-mk7.github.io/muzskills-site/gallery/trail-map/">
+<meta property="og:image" content="https://muz-mk7.github.io/muzskills-site/gallery/trail-map/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A walking route draws itself past four stops as you scroll.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://muz-mk7.github.io/muzskills-site/gallery/trail-map/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../fonts/national-park.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../gallery/gallery.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="logo" href="../../"><svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true"><rect x="5" y="1" width="18" height="26" rx="9" fill="#12362b"/><circle cx="14" cy="10" r="6" fill="#ffb81f"/></svg>Muzskills</a>
+    <nav aria-label="Main">
+      <a href="../../gallery/" aria-current="true">Gallery</a>
+      <a href="../../#skills">Skills</a>
+      <a class="wide" href="../../#install">Install</a>
+      <a class="gh" href="https://github.com/Muz-MK7/muzskills">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<section class="piece wrap">
+  <div class="piece-head">
+    <div>
+      <p class="back"><a href="../">All pieces</a></p>
+      <h1>Trail map</h1>
+      <p class="lead">A walking route draws itself past four stops as you scroll.</p>
+    </div>
+    <div class="piece-copy">
+      <button class="button copy-prompt" type="button" data-prompt="prompt.txt">Copy prompt</button>
+      <button class="button dark copy-code" type="button">Copy code</button>
+      <p>The prompt has the code in it. Paste it into Claude Code, Cursor or any other AI agent.</p>
+    </div>
+  </div>
+
+  <div class="preview">
+    <div class="preview-bar">
+      <div class="sizes" role="group" aria-label="Preview width"><button type="button" aria-pressed="true" data-width="">Desktop</button><button type="button" aria-pressed="false" data-width="390px">Phone</button></div>
+      <p>Scroll inside the preview</p>
+      <button class="restart" type="button">Restart</button>
+      <a href="demo.html">Open full page</a>
+    </div>
+    <div class="preview-area"><iframe src="demo.html" title="Trail map, live preview"></iframe></div>
+  </div>
+
+  <div class="piece-body">
+    <div class="code">
+      <h2>The code</h2>
+      <div class="tabs" role="tablist" aria-label="Files"><button type="button" role="tab" id="tab-0" aria-controls="file-0" aria-selected="true">HTML</button><button type="button" role="tab" id="tab-1" aria-controls="file-1" aria-selected="false" tabindex="-1">CSS</button></div>
+      <div class="file" role="tabpanel" id="file-0" aria-labelledby="tab-0"><button class="button lamp copy-file" type="button">Copy HTML</button><pre tabindex="0"><code data-file="HTML">&lt;section class=&quot;trail&quot; aria-labelledby=&quot;trail-title&quot;&gt;
+  &lt;h2 id=&quot;trail-title&quot;&gt;Four kilometres to the best chips on the coast&lt;/h2&gt;
+  &lt;div class=&quot;trail-walk&quot;&gt;
+    &lt;svg class=&quot;trail-line&quot; viewBox=&quot;0 0 110 1280&quot; width=&quot;110&quot; height=&quot;1280&quot; fill=&quot;none&quot; aria-hidden=&quot;true&quot;&gt;
+      &lt;path d=&quot;M55 40C130 150 110 250 55 340S-20 520 40 640 130 830 70 960 0 1120 55 1240&quot;/&gt;
+      &lt;path class=&quot;trail-done&quot; pathLength=&quot;1&quot; d=&quot;M55 40C130 150 110 250 55 340S-20 520 40 640 130 830 70 960 0 1120 55 1240&quot;/&gt;
+    &lt;/svg&gt;
+    &lt;span class=&quot;trail-dot&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+    &lt;ol&gt;
+      &lt;li&gt;&lt;div&gt;&lt;h3&gt;Car park&lt;/h3&gt;&lt;p&gt;Free all day. Boots on, phone away.&lt;/p&gt;&lt;/div&gt;&lt;svg viewBox=&quot;0 0 200 150&quot; aria-hidden=&quot;true&quot;&gt;&lt;path class=&quot;o&quot; d=&quot;M30 92l16-38q4-8 12-8h72q8 0 14 8l20 30q12 2 12 12v22H24v-16q0-8 6-10z&quot; fill=&quot;#e5432a&quot;/&gt;&lt;path class=&quot;o&quot; d=&quot;M58 84l10-24h24v24zM104 84V60h24l16 24z&quot; fill=&quot;#d8eef5&quot;/&gt;&lt;circle class=&quot;o&quot; cx=&quot;60&quot; cy=&quot;118&quot; r=&quot;16&quot; fill=&quot;#333&quot;/&gt;&lt;circle class=&quot;o&quot; cx=&quot;142&quot; cy=&quot;118&quot; r=&quot;16&quot; fill=&quot;#333&quot;/&gt;&lt;/svg&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;div&gt;&lt;h3&gt;Old quarry&lt;/h3&gt;&lt;p&gt;1.2 km. Look for the goats on the left wall.&lt;/p&gt;&lt;/div&gt;&lt;svg viewBox=&quot;0 0 200 150&quot; aria-hidden=&quot;true&quot;&gt;&lt;path class=&quot;o&quot; d=&quot;M52 62h74q16 0 20 16v44h-14V96H76v26H62V92q-12-6-10-30z&quot; fill=&quot;#fff&quot;/&gt;&lt;path class=&quot;o&quot; d=&quot;M126 62l10-26h26l14 18-8 12h-16l-6 12z&quot; fill=&quot;#fff&quot;/&gt;&lt;path class=&quot;o&quot; d=&quot;M140 36q-4-20-20-22M152 36q0-18-12-24&quot; fill=&quot;none&quot;/&gt;&lt;circle cx=&quot;154&quot; cy=&quot;48&quot; r=&quot;4&quot;/&gt;&lt;path class=&quot;o&quot; d=&quot;M52 64L40 54&quot; fill=&quot;none&quot;/&gt;&lt;/svg&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;div&gt;&lt;h3&gt;The steps&lt;/h3&gt;&lt;p&gt;2.8 km. There are 212. Everyone stops halfway.&lt;/p&gt;&lt;/div&gt;&lt;svg viewBox=&quot;0 0 200 150&quot; aria-hidden=&quot;true&quot;&gt;&lt;path class=&quot;o&quot; d=&quot;M20 134v-24h36V86h36V62h36V38h36V14h20v120z&quot; fill=&quot;#c9b48c&quot;/&gt;&lt;path class=&quot;o&quot; d=&quot;M12 92l152-94&quot; fill=&quot;none&quot; stroke-dasharray=&quot;2 14&quot;/&gt;&lt;/svg&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;div&gt;&lt;h3&gt;Nell’s hut&lt;/h3&gt;&lt;p&gt;4.1 km. Chips, tea and a wall to sit on.&lt;/p&gt;&lt;/div&gt;&lt;svg viewBox=&quot;0 0 200 150&quot; aria-hidden=&quot;true&quot;&gt;&lt;path class=&quot;o&quot; d=&quot;M62 66h76l-10 76H72z&quot; fill=&quot;#e5432a&quot;/&gt;&lt;path class=&quot;o&quot; d=&quot;M70 66l-8-46 14-3 8 49zM90 66l-2-58h14l2 58zM110 66l6-52 14 2-6 50zM128 66l14-36 13 5-13 31z&quot; fill=&quot;#ffd257&quot;/&gt;&lt;path d=&quot;M78 92h44M80 112h40&quot; stroke=&quot;#fff&quot; stroke-width=&quot;8&quot;/&gt;&lt;/svg&gt;&lt;/li&gt;
+    &lt;/ol&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</code></pre></div>
+      <div class="file" role="tabpanel" id="file-1" aria-labelledby="tab-1"><button class="button lamp copy-file" type="button">Copy CSS</button><pre tabindex="0"><code data-file="CSS">.trail { --land: #cfe3a5; --ink: #1d2b17; --path: #fff; --walked: #c02f14; box-sizing: border-box; padding: clamp(40px, 7vw, 96px) clamp(20px, 6vw, 88px); background: var(--land); color: var(--ink); }
+.trail * { box-sizing: border-box; }
+.trail h2 { margin: 0 0 40px; max-width: 16ch; font-size: clamp(2.25rem, 1.2rem + 4.2vw, 5rem); line-height: 1; text-wrap: balance; }
+.trail-walk { position: relative; max-width: 980px; margin-inline: auto; }
+.trail-line { position: absolute; left: 0; top: 0; overflow: visible; stroke: var(--path); stroke-width: 12; stroke-linecap: round; }
+.trail-done { stroke: var(--walked); stroke-dasharray: 1 1.1; }
+.trail-dot { /* follows the same path as the line */
+  position: absolute; left: 0; top: 0; width: 34px; height: 34px; border: 6px solid #fff; border-radius: 50%; background: var(--walked); box-shadow: 0 4px 12px rgb(29 43 23 / .35);
+  offset-path: path(&quot;M55 40C130 150 110 250 55 340S-20 520 40 640 130 830 70 960 0 1120 55 1240&quot;); offset-distance: 100%; offset-rotate: 0deg;
+}
+.trail ol { margin: 0; padding: 0 0 0 clamp(134px, 20vw, 220px); list-style: none; }
+.trail li { display: grid; grid-template-columns: 1fr minmax(0, 260px); align-items: center; gap: 24px; height: 320px; } /* four stops of 320px match the 1280px line */
+.trail h3 { margin: 0; font-size: clamp(1.625rem, 1.2rem + 1.8vw, 2.75rem); line-height: 1.05; }
+.trail p { margin: 10px 0 0; max-width: 26ch; font-size: clamp(1rem, .9rem + .5vw, 1.25rem); line-height: 1.45; }
+.trail li svg { width: 100%; overflow: visible; }
+.trail .o { stroke: var(--ink); stroke-width: 6; stroke-linejoin: round; stroke-linecap: round; }
+@media (max-width: 720px) { .trail li { grid-template-columns: 1fr; align-content: center; gap: 12px; } .trail li svg { width: 120px; order: -1; } }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .trail-walk { view-timeline: --trail block; }
+    .trail-done { animation: trail-draw linear both; animation-timeline: --trail; animation-range: cover 30% cover 74%; }
+    .trail-dot { animation: trail-go linear both; animation-timeline: --trail; animation-range: cover 30% cover 74%; }
+    .trail li { view-timeline: --stop block; }
+    .trail li svg { animation: trail-pop linear both; animation-timeline: --stop; animation-range: cover 22% cover 42%; }
+  }
+}
+@keyframes trail-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes trail-go { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+@keyframes trail-pop { from { opacity: 0; transform: translateY(40px) rotate(-10deg) scale(.7); } }</code></pre></div>
+      <p class="code-note">“Copy code” gives you all of it in one block, ready to paste into a page. Text uses your site’s own font, so it may look different from the preview.</p>
+    </div>
+    <div class="notes">
+      <h2>Make it yours</h2>
+      <ul><li>Each stop is 320px tall. To add one, make the line 320px longer in the SVG and in offset-path.</li><li>Use the same path in all three places: twice in the HTML and once in the CSS.</li><li><code>--walked</code> and <code>--path</code> set the line colours.</li></ul>
+      <h2>Good to know</h2>
+      <ul><li>CSS only, with no JavaScript.</li><li>The whole route is drawn where scroll animations are missing.</li></ul>
+      
+      <h2>Want it drawn for your brand?</h2>
+      <p>Install the free <a href="https://github.com/Muz-MK7/muzskills/blob/main/skills/smooth-scroll/SKILL.md">smooth-scroll</a> skill, then tell your agent: <q>Draw a line through my four steps as people scroll</q></p>
+      <div class="command"><code>npx skills add Muz-MK7/muzskills</code><button class="button copy-text" type="button">Copy install command</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="more" aria-labelledby="more-title">
+  <div class="wrap">
+    <h2 id="more-title">More pieces</h2>
+    <ul class="pieces">
+<li class="entry" data-kind="Button">
+  <a class="shot" href="../hold-to-delete/" tabindex="-1" aria-hidden="true"><img src="../hold-to-delete/poster.webp" width="960" height="600" alt="" loading="lazy"><video src="../hold-to-delete/clip.mp4" width="960" height="600" muted playsinline loop preload="none"></video></a>
+  <div class="entry-foot"><div><h3><a href="../hold-to-delete/">Hold to delete</a></h3><p>A delete button that fills up while you hold it, with an undo.</p></div><button class="button dark copy-prompt" type="button" data-prompt="../hold-to-delete/prompt.txt" aria-label="Copy prompt for Hold to delete">Copy prompt</button></div>
+</li>
+<li class="entry" data-kind="Text">
+  <a class="shot" href="../highlighter-text/" tabindex="-1" aria-hidden="true"><img src="../highlighter-text/poster.webp" width="960" height="600" alt="" loading="lazy"><video src="../highlighter-text/clip.mp4" width="960" height="600" muted playsinline loop preload="none"></video></a>
+  <div class="entry-foot"><div><h3><a href="../highlighter-text/">Highlighter text</a></h3><p>A marker pen highlights the important words as each line scrolls in.</p></div><button class="button dark copy-prompt" type="button" data-prompt="../highlighter-text/prompt.txt" aria-label="Copy prompt for Highlighter text">Copy prompt</button></div>
+</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <nav aria-label="Footer"><a href="https://github.com/Muz-MK7/muzskills">GitHub</a><a href="../../gallery/">Gallery</a><a href="../../#skills">Skills</a><a href="../../#install">Install</a></nav>
+    <div>
+    <p class="by">Made by <a href="https://www.muzmk7.com/">MuzMK7</a></p>
+    <p>The code is free under the <a href="https://github.com/Muz-MK7/muzskills/blob/main/LICENSE">MIT licence</a>.</p>
+    </div>
+  </div>
+  <div class="wall" aria-hidden="true"></div>
+</footer>
+
+<p class="said" role="status"></p>
+<script src="../../gallery/gallery.js" defer></script>
+<script src="../../scrollbar.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+.hold { --time: 1100ms; --face: #fff; --ink: #2b1020; --fill: #ff6b7d; position: relative; display: inline-flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.hold-button {
+  position: relative; isolation: isolate; display: inline-flex; align-items: center; gap: 14px; min-width: 260px; min-height: 72px; padding: 16px 28px; overflow: clip; border: 0; border-radius: 20px; background: var(--face); color: var(--ink);
+  font: inherit; font-size: 1.375rem; font-weight: 700; cursor: pointer; touch-action: manipulation; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; box-shadow: 0 10px 30px rgb(43 16 32 / .22); transition: transform 200ms, color 200ms;
+}
+.hold svg { flex: none; fill: none; stroke: currentColor; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.hold-lid { transform-origin: 34px 11px; transition: transform 260ms cubic-bezier(.3, 1.6, .5, 1); }
+.hold-fill { position: absolute; inset: 0; z-index: -1; background: var(--fill); transform: scaleX(0); transform-origin: 0 50%; transition: transform 240ms ease-out; }
+.is-holding .hold-fill { transform: none; transition: transform var(--time) linear; }
+.is-holding .hold-button { transform: scale(.97); }
+.is-holding .hold-lid, .is-asking .hold-lid { transform: rotate(24deg); }
+.is-asking .hold-button { background: #ffe1e5; }
+.is-gone .hold-button { background: #2b1020; color: #fff; }
+.is-gone .hold-fill { opacity: 0; }
+.hold-undo { min-height: 72px; padding: 16px 26px; border: 3px solid var(--ink); border-radius: 20px; background: none; color: var(--ink); font: inherit; font-size: 1.25rem; font-weight: 700; cursor: pointer; }
+.hold-undo[hidden] { display: none; }
+.hold :focus-visible { outline: 4px solid var(--ink); outline-offset: 4px; }
+.hold-said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .hold-button, .hold-lid { transition: none; } .is-holding .hold-button { transform: none; } }

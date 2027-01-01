@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Icon dock: free HTML, CSS and JavaScript | Muzskills</title>
+<meta name="description" content="A row of icons that swell as the mouse passes over them. Copy the code, or copy a prompt for your AI agent. Free, with no account.">
+<meta name="theme-color" content="#a3cfbd">
+<meta property="og:title" content="Icon dock: free HTML, CSS and JavaScript | Muzskills">
+<meta property="og:description" content="A row of icons that swell as the mouse passes over them. Copy the code, or copy a prompt for your AI agent. Free, with no account.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://muz-mk7.github.io/muzskills-site/gallery/icon-dock/">
+<meta property="og:image" content="https://muz-mk7.github.io/muzskills-site/gallery/icon-dock/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A row of icons that swell as the mouse passes over them.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://muz-mk7.github.io/muzskills-site/gallery/icon-dock/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../fonts/national-park.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../gallery/gallery.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="logo" href="../../"><svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true"><rect x="5" y="1" width="18" height="26" rx="9" fill="#12362b"/><circle cx="14" cy="10" r="6" fill="#ffb81f"/></svg>Muzskills</a>
+    <nav aria-label="Main">
+      <a href="../../gallery/" aria-current="true">Gallery</a>
+      <a href="../../#skills">Skills</a>
+      <a class="wide" href="../../#install">Install</a>
+      <a class="gh" href="https://github.com/Muz-MK7/muzskills">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<section class="piece wrap">
+  <div class="piece-head">
+    <div>
+      <p class="back"><a href="../">All pieces</a></p>
+      <h1>Icon dock</h1>
+      <p class="lead">A row of icons that swell as the mouse passes over them.</p>
+    </div>
+    <div class="piece-copy">
+      <button class="button copy-prompt" type="button" data-prompt="prompt.txt">Copy prompt</button>
+      <button class="button dark copy-code" type="button">Copy code</button>
+      <p>The prompt has the code in it. Paste it into Claude Code, Cursor or any other AI agent.</p>
+    </div>
+  </div>
+
+  <div class="preview">
+    <div class="preview-bar">
+      <div class="sizes" role="group" aria-label="Preview width"><button type="button" aria-pressed="true" data-width="">Desktop</button><button type="button" aria-pressed="false" data-width="390px">Phone</button></div>
+      
+      <button class="restart" type="button">Restart</button>
+      <a href="demo.html">Open full page</a>
+    </div>
+    <div class="preview-area"><iframe src="demo.html" title="Icon dock, live preview"></iframe></div>
+  </div>
+
+  <div class="piece-body">
+    <div class="code">
+      <h2>The code</h2>
+      <div class="tabs" role="tablist" aria-label="Files"><button type="button" role="tab" id="tab-0" aria-controls="file-0" aria-selected="true">HTML</button><button type="button" role="tab" id="tab-1" aria-controls="file-1" aria-selected="false" tabindex="-1">CSS</button><button type="button" role="tab" id="tab-2" aria-controls="file-2" aria-selected="false" tabindex="-1">JavaScript</button></div>
+      <div class="file" role="tabpanel" id="file-0" aria-labelledby="tab-0"><button class="button lamp copy-file" type="button">Copy HTML</button><pre tabindex="0"><code data-file="HTML">&lt;nav class=&quot;dock&quot; aria-label=&quot;Tools&quot;&gt;
+  &lt;a href=&quot;#notes&quot; style=&quot;--tile:#ffd23f&quot;&gt;&lt;svg viewBox=&quot;0 0 48 48&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M13 9h22v24l-7 7H13z&quot; fill=&quot;#fff&quot;/&gt;&lt;path d=&quot;M28 40v-7h7M18 18h12M18 25h8&quot; fill=&quot;none&quot;/&gt;&lt;/svg&gt;&lt;span&gt;Notes&lt;/span&gt;&lt;/a&gt;
+  &lt;a href=&quot;#mail&quot; style=&quot;--tile:#ff6f59&quot;&gt;&lt;svg viewBox=&quot;0 0 48 48&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M8 14h32v21H8z&quot; fill=&quot;#fff&quot;/&gt;&lt;path d=&quot;M8 15l16 12 16-12&quot; fill=&quot;none&quot;/&gt;&lt;/svg&gt;&lt;span&gt;Mail&lt;/span&gt;&lt;/a&gt;
+  &lt;a href=&quot;#photos&quot; style=&quot;--tile:#5bc8af&quot;&gt;&lt;svg viewBox=&quot;0 0 48 48&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M8 11h32v27H8z&quot; fill=&quot;#fff&quot;/&gt;&lt;path d=&quot;M8 34l10-11 8 8 5-5 9 9&quot; fill=&quot;none&quot;/&gt;&lt;circle cx=&quot;31&quot; cy=&quot;19&quot; r=&quot;3&quot; fill=&quot;#ffd23f&quot;/&gt;&lt;/svg&gt;&lt;span&gt;Photos&lt;/span&gt;&lt;/a&gt;
+  &lt;a href=&quot;#music&quot; style=&quot;--tile:#b79cf7&quot;&gt;&lt;svg viewBox=&quot;0 0 48 48&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M19 34V13l17-4v21&quot; fill=&quot;none&quot;/&gt;&lt;circle cx=&quot;14&quot; cy=&quot;34&quot; r=&quot;5&quot; fill=&quot;#fff&quot;/&gt;&lt;circle cx=&quot;31&quot; cy=&quot;30&quot; r=&quot;5&quot; fill=&quot;#fff&quot;/&gt;&lt;/svg&gt;&lt;span&gt;Music&lt;/span&gt;&lt;/a&gt;
+  &lt;a href=&quot;#maps&quot; style=&quot;--tile:#8ed081&quot;&gt;&lt;svg viewBox=&quot;0 0 48 48&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M24 41S11 28 11 19a13 13 0 0 1 26 0c0 9-13 22-13 22z&quot; fill=&quot;#fff&quot;/&gt;&lt;circle cx=&quot;24&quot; cy=&quot;19&quot; r=&quot;5&quot; fill=&quot;#ff6f59&quot;/&gt;&lt;/svg&gt;&lt;span&gt;Maps&lt;/span&gt;&lt;/a&gt;
+  &lt;a href=&quot;#timer&quot; style=&quot;--tile:#6fb1fc&quot;&gt;&lt;svg viewBox=&quot;0 0 48 48&quot; aria-hidden=&quot;true&quot;&gt;&lt;circle cx=&quot;24&quot; cy=&quot;26&quot; r=&quot;14&quot; fill=&quot;#fff&quot;/&gt;&lt;path d=&quot;M24 26v-8M20 7h8M24 7v5&quot; fill=&quot;none&quot;/&gt;&lt;/svg&gt;&lt;span&gt;Timer&lt;/span&gt;&lt;/a&gt;
+&lt;/nav&gt;</code></pre></div>
+      <div class="file" role="tabpanel" id="file-1" aria-labelledby="tab-1"><button class="button lamp copy-file" type="button">Copy CSS</button><pre tabindex="0"><code data-file="CSS">.dock { --base: clamp(42px, 12vw, 64px); --ink: #1b1b2f; display: inline-flex; align-items: flex-end; gap: clamp(4px, 1.4vw, 10px); box-sizing: border-box; height: calc(var(--base) + 24px); padding: 12px; border-radius: 26px; background: rgb(255 255 255 / .82); box-shadow: 0 18px 40px rgb(27 27 47 / .25); }
+.dock a {
+  --size: var(--base); position: relative; display: grid; place-items: center; width: var(--size); height: var(--size);
+  border-radius: 26%; background: var(--tile); color: var(--ink); text-decoration: none; transition: width 120ms ease-out, height 120ms ease-out;
+}
+.dock svg { width: 72%; height: 72%; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.dock span { position: absolute; bottom: calc(100% + 10px); padding: 5px 12px; border-radius: 9px; background: var(--ink); color: #fff; font-size: .9375rem; font-weight: 600; line-height: 1.4; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 120ms; }
+.dock a:hover span, .dock a:focus-visible span { opacity: 1; }
+.dock a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.dock a:active svg { transform: translateY(2px); }
+@media (prefers-reduced-motion: reduce) { .dock a, .dock span { transition: none; } }</code></pre></div>
+      <div class="file" role="tabpanel" id="file-2" aria-labelledby="tab-2"><button class="button lamp copy-file" type="button">Copy JavaScript</button><pre tabindex="0"><code data-file="JavaScript">// Only for a mouse or trackpad. On a phone the icons stay one size.
+if (matchMedia('(hover: hover) and (pointer: fine)').matches &amp;&amp; !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.querySelectorAll('.dock').forEach((dock) =&gt; {
+    const grow = .75; // the nearest icon gets 75% bigger
+    const reach = 190; // how far the effect spreads, in pixels
+    const icons = [...dock.children];
+    let centres = [];
+    let base = 0;
+    dock.addEventListener('pointerenter', () =&gt; {
+      base = icons[0].offsetWidth;
+      centres = icons.map((icon) =&gt; { const box = icon.getBoundingClientRect(); return box.left + box.width / 2; });
+    });
+    dock.addEventListener('pointermove', (event) =&gt; icons.forEach((icon, i) =&gt; {
+      const near = Math.max(0, 1 - Math.abs(event.clientX - centres[i]) / reach);
+      icon.style.setProperty('--size', `${base * (1 + grow * Math.sin((near * Math.PI) / 2) ** 2)}px`);
+    }));
+    dock.addEventListener('pointerleave', () =&gt; icons.forEach((icon) =&gt; icon.style.removeProperty('--size')));
+  });
+}</code></pre></div>
+      <p class="code-note">“Copy code” gives you all of it in one block, ready to paste into a page. Text uses your site’s own font, so it may look different from the preview.</p>
+    </div>
+    <div class="notes">
+      <h2>Make it yours</h2>
+      <ul><li>Each link has its own <code>--tile</code> colour.</li><li>grow and reach in the script set how big and how wide the effect is.</li><li>Four to seven icons fit best on a phone.</li></ul>
+      <h2>Good to know</h2>
+      <ul><li>Names appear on hover and on keyboard focus.</li><li>On touch screens the icons stay one size.</li></ul>
+      
+      <h2>Want it drawn for your brand?</h2>
+      <p>Install the free <a href="https://github.com/Muz-MK7/muzskills/blob/main/skills/motion-effects/SKILL.md">motion-effects</a> skill, then tell your agent: <q>Turn my tool links into a dock</q></p>
+      <div class="command"><code>npx skills add Muz-MK7/muzskills</code><button class="button copy-text" type="button">Copy install command</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="more" aria-labelledby="more-title">
+  <div class="wrap">
+    <h2 id="more-title">More pieces</h2>
+    <ul class="pieces">
+<li class="entry" data-kind="Footer">
+  <a class="shot" href="../night-road-footer/" tabindex="-1" aria-hidden="true"><img src="../night-road-footer/poster.webp" width="960" height="600" alt="" loading="lazy"><video src="../night-road-footer/clip.mp4" width="960" height="600" muted playsinline loop preload="none"></video></a>
+  <div class="entry-foot"><div><h3><a href="../night-road-footer/">Night road footer</a></h3><p>Car lights streak down a dark road as the footer scrolls in.</p></div><button class="button dark copy-prompt" type="button" data-prompt="../night-road-footer/prompt.txt" aria-label="Copy prompt for Night road footer">Copy prompt</button></div>
+</li>
+<li class="entry" data-kind="Header">
+  <a class="shot" href="../mega-menu/" tabindex="-1" aria-hidden="true"><img src="../mega-menu/poster.webp" width="960" height="600" alt="" loading="lazy"><video src="../mega-menu/clip.mp4" width="960" height="600" muted playsinline loop preload="none"></video></a>
+  <div class="entry-foot"><div><h3><a href="../mega-menu/">Mega menu</a></h3><p>One button opens a wide panel of grouped links, with a photo above each group.</p></div><button class="button dark copy-prompt" type="button" data-prompt="../mega-menu/prompt.txt" aria-label="Copy prompt for Mega menu">Copy prompt</button></div>
+</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <nav aria-label="Footer"><a href="https://github.com/Muz-MK7/muzskills">GitHub</a><a href="../../gallery/">Gallery</a><a href="../../#skills">Skills</a><a href="../../#install">Install</a></nav>
+    <div>
+    <p class="by">Made by <a href="https://www.muzmk7.com/">MuzMK7</a></p>
+    <p>The code is free under the <a href="https://github.com/Muz-MK7/muzskills/blob/main/LICENSE">MIT licence</a>.</p>
+    </div>
+  </div>
+  <div class="wall" aria-hidden="true"></div>
+</footer>
+
+<p class="said" role="status"></p>
+<script src="../../gallery/gallery.js" defer></script>
+<script src="../../scrollbar.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+<style>
+body { background: #f4ead9; color: #33130c; }
+.room { display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: 32px; min-height: calc(100vh - 76px); padding: 0 clamp(20px, 4vw, 56px); }
+.room h1 { align-self: center; margin: 0; font-size: clamp(2.75rem, 7vw, 6.5rem); line-height: .95; letter-spacing: -.03em; }
+.room svg { width: 100%; max-height: 76vh; }
+@media (max-width: 760px) { .room { grid-template-columns: 1fr; } }
+</style>
+{{piece}}
+<section class="room"><h1>Chairs that outlive the table</h1><svg viewBox="0 0 400 460" aria-hidden="true" stroke="#33130c" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"><path d="M118 40q82-34 164 0l-14 190H132z" fill="#e5432a"/><path d="M146 66l8 150M200 56v162M254 66l-8 150" fill="none"/><path d="M96 232h208q18 0 18 22t-18 22H96q-18 0-18-22t18-22z" fill="#f2b134"/><path d="M112 278l-34 178M288 278l34 178M150 278l-8 120M250 278l8 120M94 372h212" fill="none"/></svg></section>

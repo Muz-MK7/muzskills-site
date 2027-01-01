@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stacking cards: free HTML and CSS | Muzskills</title>
+<meta name="description" content="Wide photo cards slide over each other and pile up as you scroll. Copy the code, or copy a prompt for your AI agent. Free, with no account.">
+<meta name="theme-color" content="#a3cfbd">
+<meta property="og:title" content="Stacking cards: free HTML and CSS | Muzskills">
+<meta property="og:description" content="Wide photo cards slide over each other and pile up as you scroll. Copy the code, or copy a prompt for your AI agent. Free, with no account.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://muz-mk7.github.io/muzskills-site/gallery/stacking-cards/">
+<meta property="og:image" content="https://muz-mk7.github.io/muzskills-site/gallery/stacking-cards/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Wide photo cards slide over each other and pile up as you scroll.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://muz-mk7.github.io/muzskills-site/gallery/stacking-cards/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../fonts/national-park.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../gallery/gallery.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="logo" href="../../"><svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true"><rect x="5" y="1" width="18" height="26" rx="9" fill="#12362b"/><circle cx="14" cy="10" r="6" fill="#ffb81f"/></svg>Muzskills</a>
+    <nav aria-label="Main">
+      <a href="../../gallery/" aria-current="true">Gallery</a>
+      <a href="../../#skills">Skills</a>
+      <a class="wide" href="../../#install">Install</a>
+      <a class="gh" href="https://github.com/Muz-MK7/muzskills">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<section class="piece wrap">
+  <div class="piece-head">
+    <div>
+      <p class="back"><a href="../">All pieces</a></p>
+      <h1>Stacking cards</h1>
+      <p class="lead">Wide photo cards slide over each other and pile up as you scroll.</p>
+    </div>
+    <div class="piece-copy">
+      <button class="button copy-prompt" type="button" data-prompt="prompt.txt">Copy prompt</button>
+      <button class="button dark copy-code" type="button">Copy code</button>
+      <p>The prompt has the code in it. Paste it into Claude Code, Cursor or any other AI agent.</p>
+    </div>
+  </div>
+
+  <div class="preview">
+    <div class="preview-bar">
+      <div class="sizes" role="group" aria-label="Preview width"><button type="button" aria-pressed="true" data-width="">Desktop</button><button type="button" aria-pressed="false" data-width="390px">Phone</button></div>
+      <p>Scroll inside the preview</p>
+      <button class="restart" type="button">Restart</button>
+      <a href="demo.html">Open full page</a>
+    </div>
+    <div class="preview-area"><iframe src="demo.html" title="Stacking cards, live preview"></iframe></div>
+  </div>
+
+  <div class="piece-body">
+    <div class="code">
+      <h2>The code</h2>
+      <div class="tabs" role="tablist" aria-label="Files"><button type="button" role="tab" id="tab-0" aria-controls="file-0" aria-selected="true">HTML</button><button type="button" role="tab" id="tab-1" aria-controls="file-1" aria-selected="false" tabindex="-1">CSS</button></div>
+      <div class="file" role="tabpanel" id="file-0" aria-labelledby="tab-0"><button class="button lamp copy-file" type="button">Copy HTML</button><pre tabindex="0"><code data-file="HTML">&lt;section class=&quot;stack&quot; aria-labelledby=&quot;stack-title&quot;&gt;
+  &lt;h2 id=&quot;stack-title&quot;&gt;How the coffee gets to you&lt;/h2&gt;
+  &lt;ol&gt;
+    &lt;li&gt;
+      &lt;div&gt;&lt;h3&gt;Picked ripe&lt;/h3&gt;&lt;p&gt;Only the red cherries come off the tree. The rest wait for the next round.&lt;/p&gt;&lt;/div&gt;
+      &lt;img src=&quot;https://muz-mk7.github.io/muzskills-site/gallery/photos/coffee-cherries.webp&quot; width=&quot;1200&quot; height=&quot;900&quot; alt=&quot;Red coffee cherries on the branch&quot;&gt;
+    &lt;/li&gt;
+    &lt;li&gt;
+      &lt;div&gt;&lt;h3&gt;Dried in the sun&lt;/h3&gt;&lt;p&gt;The beans sit on raised beds for two weeks and are turned by hand.&lt;/p&gt;&lt;/div&gt;
+      &lt;img src=&quot;https://muz-mk7.github.io/muzskills-site/gallery/photos/coffee-drying.webp&quot; width=&quot;1200&quot; height=&quot;900&quot; alt=&quot;Pale coffee beans spread out to dry on raised beds&quot;&gt;
+    &lt;/li&gt;
+    &lt;li&gt;
+      &lt;div&gt;&lt;h3&gt;Roasted on Tuesday&lt;/h3&gt;&lt;p&gt;We roast in small batches, and taste each one before it is packed.&lt;/p&gt;&lt;/div&gt;
+      &lt;img src=&quot;https://muz-mk7.github.io/muzskills-site/gallery/photos/coffee-roasting.webp&quot; width=&quot;1200&quot; height=&quot;900&quot; alt=&quot;Roasted beans turning in the cooling tray&quot;&gt;
+    &lt;/li&gt;
+    &lt;li&gt;
+      &lt;div&gt;&lt;h3&gt;Yours by Friday&lt;/h3&gt;&lt;p&gt;Whole, or ground for the way you make it.&lt;/p&gt;&lt;a href=&quot;#coffees&quot;&gt;Choose a coffee&lt;/a&gt;&lt;/div&gt;
+      &lt;img src=&quot;https://muz-mk7.github.io/muzskills-site/gallery/photos/coffee-cup.webp&quot; width=&quot;1200&quot; height=&quot;900&quot; alt=&quot;Two hands around a cup of milky coffee&quot;&gt;
+    &lt;/li&gt;
+  &lt;/ol&gt;
+&lt;/section&gt;</code></pre></div>
+      <div class="file" role="tabpanel" id="file-1" aria-labelledby="tab-1"><button class="button lamp copy-file" type="button">Copy CSS</button><pre tabindex="0"><code data-file="CSS">.stack { --ink: #1b1613; padding: clamp(40px, 7vw, 88px) clamp(16px, 4vw, 56px); background: #fff; color: var(--ink); }
+.stack * { box-sizing: border-box; }
+.stack h2 { margin: 0 auto 36px; max-width: 1120px; font-size: clamp(2.25rem, 1.2rem + 3.8vw, 4.25rem); font-weight: 500; line-height: 1; letter-spacing: -.035em; text-wrap: balance; }
+.stack ol { display: grid; gap: 24px; max-width: 1120px; margin: 0 auto; padding: 0; list-style: none; }
+.stack li {
+  --step: 16px; /* how much of each card stays visible */
+  display: grid; grid-template-columns: 1fr 1.15fr; min-height: min(480px, 74vh); overflow: clip;
+  border-radius: 10px; background: var(--card); color: var(--on); transform-origin: 50% 0;
+}
+.stack li:nth-child(1) { --i: 0; --card: #20382a; --on: #fff; }
+.stack li:nth-child(2) { --i: 1; --card: #dccfb2; --on: #1b1613; }
+.stack li:nth-child(3) { --i: 2; --card: #33231b; --on: #fff; }
+.stack li:nth-child(4) { --i: 3; --card: #c5d0d1; --on: #1b1613; }
+.stack li &gt; div { display: flex; flex-direction: column; align-items: start; justify-content: end; padding: clamp(24px, 3.4vw, 44px); }
+.stack h3 { margin: 0; font-size: clamp(1.75rem, 1.1rem + 2vw, 2.75rem); font-weight: 500; line-height: 1.05; letter-spacing: -.03em; }
+.stack p { margin: 12px 0 0; max-width: 32ch; font-size: clamp(1.0625rem, 1rem + .25vw, 1.1875rem); line-height: 1.45; }
+.stack a { display: inline-block; margin-top: 22px; padding: 13px 22px; border-radius: 6px; background: var(--on); color: var(--card); font-weight: 500; text-decoration: none; }
+.stack a:focus-visible { outline: 2px solid var(--on); outline-offset: 3px; }
+.stack img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+@media (min-width: 641px) { .stack li { position: relative; } .stack img { position: absolute; inset: 0 0 0 auto; width: 53.5%; } }
+@media (max-width: 640px) { .stack li { grid-template-columns: 1fr; grid-template-rows: auto 1fr; } .stack img { order: -1; height: 230px; } }
+
+/* Short screens get a plain list, because a card taller than the screen could not be read. */
+@media (min-height: 480px) { .stack li { position: sticky; top: calc(24px + var(--i) * var(--step)); } }
+@supports (animation-timeline: scroll()) {
+  @media (min-height: 480px) and (prefers-reduced-motion: no-preference) {
+    .stack ol { view-timeline: --stack block; }
+    .stack li:not(:last-child) { animation: stack-back linear both; animation-timeline: --stack; animation-range: contain calc(var(--i) * 30%) contain 100%; }
+  }
+}
+@keyframes stack-back { to { transform: scale(calc(.91 + var(--i) * .03)); } }</code></pre></div>
+      <p class="code-note">“Copy code” gives you all of it in one block, ready to paste into a page. Text uses your site’s own font, so it may look different from the preview.</p>
+    </div>
+    <div class="notes">
+      <h2>Make it yours</h2>
+      <ul><li><code>--step</code> sets how much of each covered card stays visible.</li><li><code>--card</code> and <code>--on</code> set the background and text colour of each card.</li><li>For a fifth card, add one more <code>nth-child</code> line with <code>--i: 4</code>.</li></ul>
+      <h2>Good to know</h2>
+      <ul><li>CSS only, with no JavaScript.</li><li>Keep links in the last card. A link in a covered card can be hidden from keyboard users.</li><li>The photos are samples. Swap in your own before you publish, because links to ours could stop working.</li></ul>
+      <h2>Photos</h2>
+      <p>In the public domain (CC0), so you can use them too: <a href="https://www.rawpixel.com/image/6073298/photo-image-public-domain-leaf-plant">Coffee cherries</a>, Rawpixel; <a href="https://wordpress.org/photos/photo/34361f03e7/">Drying coffee beans</a>, Jennifer Bourn, WordPress Photo Directory; <a href="https://www.rawpixel.com/image/6042182/photo-image-background-public-domain-coffee">Roasted coffee</a>, Rawpixel; <a href="https://stocksnap.io/photo/coffee-hot-4DW84GDZ41">Cup of coffee</a>, Nathan Dumlao, StockSnap.</p>
+      <h2>Want it drawn for your brand?</h2>
+      <p>Install the free <a href="https://github.com/Muz-MK7/muzskills/blob/main/skills/motion-effects/SKILL.md">motion-effects</a> skill, then tell your agent: <q>Turn my three steps into stacking cards</q></p>
+      <div class="command"><code>npx skills add Muz-MK7/muzskills</code><button class="button copy-text" type="button">Copy install command</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="more" aria-labelledby="more-title">
+  <div class="wrap">
+    <h2 id="more-title">More pieces</h2>
+    <ul class="pieces">
+<li class="entry" data-kind="Hero">
+  <a class="shot" href="../torch-hero/" tabindex="-1" aria-hidden="true"><img src="../torch-hero/poster.webp" width="960" height="600" alt="" loading="lazy"><video src="../torch-hero/clip.mp4" width="960" height="600" muted playsinline loop preload="none"></video></a>
+  <div class="entry-foot"><div><h3><a href="../torch-hero/">Torch hero</a></h3><p>A dark wood where the mouse is a torch, and animals are hiding.</p></div><button class="button dark copy-prompt" type="button" data-prompt="../torch-hero/prompt.txt" aria-label="Copy prompt for Torch hero">Copy prompt</button></div>
+</li>
+<li class="entry" data-kind="Section">
+  <a class="shot" href="../before-after-slider/" tabindex="-1" aria-hidden="true"><img src="../before-after-slider/poster.webp" width="960" height="600" alt="" loading="lazy"><video src="../before-after-slider/clip.mp4" width="960" height="600" muted playsinline loop preload="none"></video></a>
+  <div class="entry-foot"><div><h3><a href="../before-after-slider/">Before and after slider</a></h3><p>Drag the handle to compare two photos of the same thing.</p></div><button class="button dark copy-prompt" type="button" data-prompt="../before-after-slider/prompt.txt" aria-label="Copy prompt for Before and after slider">Copy prompt</button></div>
+</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <nav aria-label="Footer"><a href="https://github.com/Muz-MK7/muzskills">GitHub</a><a href="../../gallery/">Gallery</a><a href="../../#skills">Skills</a><a href="../../#install">Install</a></nav>
+    <div>
+    <p class="by">Made by <a href="https://www.muzmk7.com/">MuzMK7</a></p>
+    <p>The code is free under the <a href="https://github.com/Muz-MK7/muzskills/blob/main/LICENSE">MIT licence</a>.</p>
+    </div>
+  </div>
+  <div class="wall" aria-hidden="true"></div>
+</footer>
+
+<p class="said" role="status"></p>
+<script src="../../gallery/gallery.js" defer></script>
+<script src="../../scrollbar.js" defer></script>
+</body>
+</html>

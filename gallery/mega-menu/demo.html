@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mega menu preview</title>
+<style>
+/* Preview only: the font and the page around the piece. */
+@font-face { font-family: "Newsreader"; src: url("../../fonts/newsreader.woff2") format("woff2"); font-weight: 200 800; }
+@font-face { font-family: "Hanken Grotesk"; src: url("../../fonts/hanken-grotesk.woff2") format("woff2"); font-weight: 100 900; }
+body { margin: 0; font: 400 1rem/1.5 "Hanken Grotesk", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+h1, h2, .reveal p { font-family: "Newsreader"; font-weight: 200 800; }
+</style>
+</head>
+<body>
+<style>
+body { background: #1c0f10; color: #fff; }
+.late { display: grid; align-content: end; box-sizing: border-box; min-height: calc(100vh - 73px); padding: 40px clamp(20px, 4vw, 56px); background: linear-gradient(transparent 45%, rgb(20 8 8 / .7)), url("../photos/museum-sunset.webp") 50% 50% / cover; }
+.late h1 { margin: 0; font-size: clamp(2.75rem, 7vw, 6.5rem); font-weight: 400; line-height: 1; letter-spacing: -.025em; text-wrap: balance; }
+</style>
+<header class="mega">
+  <div class="mega-bar">
+    <a class="mega-logo" href="#top">Northgate Museum</a>
+    <button class="mega-toggle" type="button" aria-expanded="false" aria-controls="mega-nav">Menu</button>
+    <nav class="mega-nav" id="mega-nav" aria-label="Main">
+      <ul>
+        <li>
+          <button class="mega-open" type="button" aria-expanded="false" aria-controls="mega-collection">Collection</button>
+          <div class="mega-panel" id="mega-collection">
+            <div class="mega-group"><img src="../photos/museum-bowl.webp" width="1000" height="750" alt=""><div><h2>Ceramics</h2><ul><li><a href="#celadon">Celadon</a></li><li><a href="#porcelain">Porcelain</a></li><li><a href="#earthenware">Earthenware</a></li></ul></div></div>
+            <div class="mega-group"><img src="../photos/museum-head.webp" width="1000" height="750" alt=""><div><h2>Sculpture</h2><ul><li><a href="#marble">Marble</a></li><li><a href="#bronze">Bronze</a></li><li><a href="#wood">Carved wood</a></li></ul></div></div>
+            <div class="mega-group"><img src="../photos/museum-painting.webp" width="1000" height="750" alt=""><div><h2>Painting</h2><ul><li><a href="#landscapes">Landscapes</a></li><li><a href="#portraits">Portraits</a></li><li><a href="#still-life">Still life</a></li></ul></div></div>
+            <p><a href="#collection">Search the whole collection</a></p>
+          </div>
+        </li>
+        <li><a href="#whats-on">What’s on</a></li>
+        <li><a href="#visit">Plan a visit</a></li>
+      </ul>
+      <a class="mega-action" href="#tickets">Book tickets</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.mega { --paper: #fff; --ink: #171717; --line: rgb(0 0 0 / .14); --action: #171717; --on-action: #fff; position: sticky; top: 0; z-index: 50; border-bottom: 1px solid var(--line); background: var(--paper); color: var(--ink); }
+.mega * { box-sizing: border-box; }
+.mega a { color: inherit; text-decoration: none; }
+.mega ul { margin: 0; padding: 0; list-style: none; }
+.mega-bar { position: relative; display: flex; align-items: center; gap: 32px; min-height: 72px; padding-inline: clamp(20px, 4vw, 56px); }
+.mega-logo { font-size: 1.25rem; font-weight: 600; letter-spacing: -.01em; white-space: nowrap; }
+.mega-nav { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.mega-nav > ul { display: flex; gap: 4px; }
+.mega-nav > ul > li > a, .mega-open { display: block; padding: 11px 14px; border: 0; border-radius: 4px; background: none; color: inherit; font: inherit; font-weight: 500; cursor: pointer; }
+.mega-nav > ul > li > a:hover, .mega-open:hover, .mega-open[aria-expanded="true"] { background: rgb(0 0 0 / .06); }
+.mega-open::after { content: ""; display: inline-block; width: 7px; height: 7px; margin: 0 2px 3px 10px; border: solid; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); transition: transform 200ms; }
+.mega-open[aria-expanded="true"]::after { transform: translateY(3px) rotate(225deg); }
+.mega-action { padding: 12px 22px; border-radius: 4px; background: var(--action); font-weight: 500; white-space: nowrap; }
+.mega .mega-action { color: var(--on-action); }
+.mega :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.mega-toggle { display: none; }
+
+.mega-panel { display: none; position: absolute; inset: 100% 0 auto; grid-template-columns: repeat(3, 1fr); gap: 24px; max-height: calc(100vh - 72px); padding: 28px clamp(20px, 4vw, 56px) 24px; overflow-y: auto; background: var(--paper); border-bottom: 1px solid var(--line); box-shadow: 0 30px 40px -24px rgb(0 0 0 / .3); }
+.mega-open[aria-expanded="true"] + .mega-panel { display: grid; }
+.mega-group img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; background: #ddd; }
+.mega-group h2 { margin: 18px 0 6px; font-size: 1.75rem; font-weight: 400; line-height: 1.1; letter-spacing: -.015em; }
+.mega-group li a { display: inline-block; padding-block: 6px; font-size: 1.0625rem; }
+.mega-panel a:hover { text-decoration: underline; text-underline-offset: .3em; }
+.mega-panel p { grid-column: 1 / -1; margin: 0; padding-top: 12px; border-top: 1px solid var(--line); font-weight: 500; }
+.mega-panel p a { display: inline-block; padding-block: 8px; text-decoration: underline; text-underline-offset: .3em; }
+
+@media (max-width: 760px) {
+  .mega-bar { flex-wrap: wrap; }
+  .mega.has-js .mega-toggle { display: block; min-height: 46px; margin-left: auto; padding: 8px 20px; border: 0; border-radius: 4px; background: var(--action); color: var(--on-action); font: inherit; font-weight: 500; }
+  .mega.has-js .mega-nav { display: none; position: absolute; inset: 100% 0 auto; max-height: calc(100vh - 72px); padding: 12px 20px 24px; overflow-y: auto; background: var(--paper); border-bottom: 1px solid var(--line); }
+  .mega.has-js.is-open .mega-nav { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .mega-nav > ul { display: grid; }
+  .mega-nav > ul > li > a, .mega-open { width: 100%; text-align: left; font-size: 1.125rem; }
+  .mega-panel { position: static; grid-template-columns: 1fr; gap: 20px; max-height: none; padding: 12px 0 20px; border: 0; box-shadow: none; }
+  .mega-group { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 18px; align-items: start; }
+  .mega-group img { aspect-ratio: 3 / 4; }
+  .mega-group h2 { margin: 0 0 4px; font-size: 1.5rem; }
+  .mega-group li a { padding-block: 8px; }
+  .mega-action { text-align: center; }
+}
+@media (scripting: none) { .mega { position: static; } .mega-open { display: none; } .mega-panel { display: grid; position: static; box-shadow: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .mega-open[aria-expanded="true"] + .mega-panel { animation: mega-in 180ms ease-out; }
+  .mega-open[aria-expanded="true"] + .mega-panel img { animation: mega-wipe 620ms cubic-bezier(.2, .8, .2, 1) backwards; }
+  .mega-group:nth-child(2) img { animation-delay: 60ms !important; } .mega-group:nth-child(3) img { animation-delay: 120ms !important; }
+}
+@keyframes mega-in { from { opacity: 0; } }
+@keyframes mega-wipe { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
+</style>
+
+<script>
+document.querySelectorAll('.mega').forEach((header) => {
+  const toggle = header.querySelector('.mega-toggle');
+  const openers = [...header.querySelectorAll('.mega-open')];
+  header.classList.add('has-js');
+  const closePanels = () => openers.forEach((b) => b.setAttribute('aria-expanded', 'false'));
+  const setMenu = (open) => {
+    header.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+  };
+
+  openers.forEach((button) => button.addEventListener('click', () => {
+    const open = button.getAttribute('aria-expanded') !== 'true';
+    closePanels(); // one panel at a time
+    button.setAttribute('aria-expanded', String(open));
+  }));
+  toggle.addEventListener('click', () => setMenu(!header.classList.contains('is-open')));
+  header.addEventListener('click', (event) => { if (event.target.closest('a')) { closePanels(); setMenu(false); } });
+
+  // Escape closes the panel first, then the phone menu.
+  header.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    const opener = openers.find((b) => b.getAttribute('aria-expanded') === 'true');
+    if (opener) { closePanels(); opener.focus(); } else if (header.classList.contains('is-open')) { setMenu(false); toggle.focus(); }
+  });
+  header.addEventListener('focusout', (event) => {
+    const item = event.target.closest('li:has(> .mega-open)');
+    if (item && event.relatedTarget && !item.contains(event.relatedTarget)) closePanels();
+  });
+  document.addEventListener('pointerdown', (event) => { if (!header.contains(event.target)) { closePanels(); setMenu(false); } });
+});
+</script>
+<section class="late"><h1>Open until nine on Fridays</h1></section>
+<script src="../../scrollbar.js"></script>
+</body>
+</html>

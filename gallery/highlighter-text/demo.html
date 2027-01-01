@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Highlighter text preview</title>
+<style>
+/* Preview only: the font and the page around the piece. */
+@font-face { font-family: "Schibsted Grotesk"; src: url("../../examples/brinebox/fonts/schibsted-grotesk.woff2") format("woff2"); font-weight: 400 900; }
+body { margin: 0; font: 400 1rem/1.5 "Schibsted Grotesk", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+</style>
+</head>
+<body>
+<style>body { background: #fbf7ec; } .after { min-height: 44vh; }</style>
+<section class="marker" aria-labelledby="marker-title">
+  <h2 id="marker-title">What you get when we fix your roof</h2>
+  <p>We turn up <mark>on the day we said</mark>, with the right tiles.</p>
+  <p>You pay <mark>the price on the quote</mark>, even if it takes us longer.</p>
+  <p>We leave the garden <mark>how we found it</mark>, without a nail in the grass.</p>
+</section>
+
+<style>
+.marker { --paper: #fbf7ec; --ink: #1b1b1f; display: grid; gap: clamp(48px, 9vh, 96px); box-sizing: border-box; padding: clamp(48px, 9vw, 120px) clamp(20px, 7vw, 112px); background: var(--paper); color: var(--ink); }
+.marker h2 { margin: 0; font-size: clamp(1.25rem, 1rem + .8vw, 1.625rem); line-height: 1.3; }
+.marker p { margin: 0; max-width: 18ch; text-wrap: balance; font-size: clamp(2.5rem, 1.2rem + 5.2vw, 5.75rem); font-weight: 700; line-height: 1.14; letter-spacing: -.02em; }
+.marker mark {
+  --pen: #ffe44d; padding: .02em .16em .06em; margin-inline: -.16em; border-radius: .18em .5em .22em .42em; color: inherit;
+  background: linear-gradient(94deg, color-mix(in srgb, var(--pen) 78%, transparent) 0, var(--pen) 4% 95%, color-mix(in srgb, var(--pen) 70%, transparent)) 0 60% / 100% 88% no-repeat;
+  -webkit-box-decoration-break: slice; box-decoration-break: slice;
+}
+.marker p:nth-of-type(2) mark { --pen: #ffb0cf; }
+.marker p:nth-of-type(3) mark { --pen: #a5ecb4; }
+
+/* The pen moves as each line scrolls up the screen. Elsewhere the words are already marked. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .marker p { view-timeline: --line block; }
+    .marker mark { animation: marker-draw linear both; animation-timeline: --line; animation-range: entry 90% cover 52%; }
+  }
+}
+@keyframes marker-draw { from { background-size: 0 88%; } to { background-size: 100% 88%; } }
+</style>
+<div class="after"></div>
+<script src="../../scrollbar.js"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+.sausage { --paper: #ffe3b3; --ink: #24140c; --fur: #b5652b; --a: 0; --b: 0; --c: 0; --d: 0; box-sizing: border-box; padding: clamp(28px, 5vw, 64px) clamp(20px, 5vw, 72px) clamp(40px, 6vw, 80px); overflow: clip; background: var(--paper); color: var(--ink); }
+.sausage * { box-sizing: border-box; }
+.sausage > * { max-width: 980px; margin-inline: auto; }
+.sausage h2 { margin-block: 0 26px; font-size: clamp(2.25rem, 1.2rem + 4vw, 4.5rem); line-height: 1; letter-spacing: -.02em; text-wrap: balance; }
+.sausage .o { stroke: var(--ink); stroke-width: 6; stroke-linejoin: round; stroke-linecap: round; }
+
+/* Each open answer adds one length to the dog. */
+.sausage:has(details:nth-child(1)[open]) { --a: 1; }
+.sausage:has(details:nth-child(2)[open]) { --b: 1; }
+.sausage:has(details:nth-child(3)[open]) { --c: 1; }
+.sausage:has(details:nth-child(4)[open]) { --d: 1; }
+.sausage-dog { container-type: inline-size; display: flex; height: 150px; zoom: var(--dog, 1); }
+.sausage-dog svg { flex: none; overflow: visible; }
+.sausage-dog svg:first-child { margin-right: -1px; }
+.sausage-body { position: relative; z-index: 1; flex: none; width: calc((var(--a) + var(--b) + var(--c) + var(--d)) * (100cqw - 310px) / 4); height: 84px; margin-top: 31px; border-block: 6px solid var(--ink); background: var(--fur); transition: width 520ms cubic-bezier(.3, 1.5, .5, 1); }
+
+.sausage-list { position: relative; border-top: 6px solid var(--ink); }
+.sausage details { border-bottom: 2px solid var(--ink); }
+.sausage summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 18px; font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem); font-weight: 700; line-height: 1.25; list-style: none; cursor: pointer; }
+.sausage summary::-webkit-details-marker { display: none; }
+.sausage summary::after { content: ""; flex: none; width: 26px; height: 26px; background: linear-gradient(currentColor 0 0) center / 100% 5px no-repeat, linear-gradient(currentColor 0 0) center / 5px 100% no-repeat; transition: transform 260ms; }
+.sausage details[open] summary::after { background-size: 100% 5px, 0 0; transform: rotate(180deg); }
+.sausage summary:focus-visible { outline: 3px solid; outline-offset: 2px; }
+.sausage details p { margin: 0 0 22px; max-width: 52ch; font-size: 1.1875rem; line-height: 1.5; }
+@media (max-width: 600px) { .sausage { --dog: .72; } }
+
+@supports (interpolate-size: allow-keywords) { /* answers slide open where the browser can */
+  .sausage { interpolate-size: allow-keywords; }
+  .sausage details::details-content { height: 0; overflow: clip; transition: height 320ms cubic-bezier(.3, 1, .4, 1), content-visibility 320ms allow-discrete; }
+  .sausage details[open]::details-content { height: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .sausage-body, .sausage summary::after, .sausage details::details-content { transition: none; } }

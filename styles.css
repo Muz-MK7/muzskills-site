@@ -40,13 +40,9 @@ main:focus { outline: none; }
 /* Scrolling */
 html.lenis, html.lenis body { height: auto; }
 @media (prefers-reduced-motion: no-preference) { html:not(.lenis) { scroll-behavior: smooth; } }
-@supports not selector(::-webkit-scrollbar) { html { scrollbar-color: var(--pine) #cfe4da; } }
-@media (hover: hover) and (pointer: fine) and (forced-colors: none) {
-  ::-webkit-scrollbar { width: 14px; height: 14px; }
-  ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: #cfe4da; }
-  ::-webkit-scrollbar-thumb { min-height: 48px; border: 3px solid #cfe4da; border-radius: 99px; background: var(--pine); }
-  ::-webkit-scrollbar-thumb:hover { background: var(--signal); }
-}
+/* scrollbar.js draws the page's own bar. This is for boxes that scroll, and for when scripts are off. */
+html { scrollbar-color: var(--pine) var(--foam); }
+pre { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, currentColor 45%, transparent) transparent; }
 
 /* Buttons */
 .button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 11px 22px; border: 0; border-radius: 12px; background: var(--signal); color: #fff; font: 700 1.0625rem/26px var(--body); white-space: nowrap; cursor: pointer; transition: transform 120ms var(--out), background-color 120ms; }

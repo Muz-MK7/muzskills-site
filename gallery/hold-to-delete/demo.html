@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Hold to delete preview</title>
+<style>
+/* Preview only: the font and the page around the piece. */
+@font-face { font-family: "Figtree"; src: url("../../examples/hungrybox/fonts/figtree.woff2") format("woff2"); font-weight: 300 900; }
+body { margin: 0; font: 400 1rem/1.5 "Figtree", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+</style>
+</head>
+<body>
+<style>
+body { display: grid; place-content: center; gap: 28px; min-height: 100vh; box-sizing: border-box; padding: 20px; background: #c9b6ff; color: #2b1020; }
+.stage-list { display: flex; align-items: center; gap: 20px; margin: 0; font-size: clamp(1.75rem, 5vw, 3.75rem); font-weight: 800; line-height: 1; letter-spacing: -.02em; }
+.stage-list svg { flex: none; width: clamp(84px, 14vw, 160px); }
+body:has(.is-gone) .stage-list { opacity: .25; }
+</style>
+<p class="stage-list"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M8 8h104v104H8z" fill="#ff7a59" stroke="#2b1020" stroke-width="6" stroke-linejoin="round"/><circle cx="60" cy="60" r="34" fill="#2b1020"/><circle cx="60" cy="60" r="11" fill="#ffd23f"/></svg>Songs about my ex</p>
+<div class="hold">
+  <button class="hold-button" type="button">
+    <span class="hold-fill" aria-hidden="true"></span>
+    <svg viewBox="0 0 40 44" width="30" height="33" aria-hidden="true"><g class="hold-lid"><path d="M5 11h30M15 11V5h10v6"/></g><path d="M9 16l2 24h18l2-24M17 22v12M23 22v12"/></svg>
+    <span class="hold-label">Hold to delete</span>
+  </button>
+  <button class="hold-undo" type="button" hidden>Undo</button>
+  <span class="hold-said" role="status"></span>
+</div>
+
+<style>
+.hold { --time: 1100ms; --face: #fff; --ink: #2b1020; --fill: #ff6b7d; position: relative; display: inline-flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.hold-button {
+  position: relative; isolation: isolate; display: inline-flex; align-items: center; gap: 14px; min-width: 260px; min-height: 72px; padding: 16px 28px; overflow: clip; border: 0; border-radius: 20px; background: var(--face); color: var(--ink);
+  font: inherit; font-size: 1.375rem; font-weight: 700; cursor: pointer; touch-action: manipulation; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; box-shadow: 0 10px 30px rgb(43 16 32 / .22); transition: transform 200ms, color 200ms;
+}
+.hold svg { flex: none; fill: none; stroke: currentColor; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.hold-lid { transform-origin: 34px 11px; transition: transform 260ms cubic-bezier(.3, 1.6, .5, 1); }
+.hold-fill { position: absolute; inset: 0; z-index: -1; background: var(--fill); transform: scaleX(0); transform-origin: 0 50%; transition: transform 240ms ease-out; }
+.is-holding .hold-fill { transform: none; transition: transform var(--time) linear; }
+.is-holding .hold-button { transform: scale(.97); }
+.is-holding .hold-lid, .is-asking .hold-lid { transform: rotate(24deg); }
+.is-asking .hold-button { background: #ffe1e5; }
+.is-gone .hold-button { background: #2b1020; color: #fff; }
+.is-gone .hold-fill { opacity: 0; }
+.hold-undo { min-height: 72px; padding: 16px 26px; border: 3px solid var(--ink); border-radius: 20px; background: none; color: var(--ink); font: inherit; font-size: 1.25rem; font-weight: 700; cursor: pointer; }
+.hold-undo[hidden] { display: none; }
+.hold :focus-visible { outline: 4px solid var(--ink); outline-offset: 4px; }
+.hold-said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .hold-button, .hold-lid { transition: none; } .is-holding .hold-button { transform: none; } }
+</style>
+
+<script>
+// Hold the button to delete. People who cannot hold can press it twice instead.
+document.querySelectorAll('.hold').forEach((box) => {
+  const button = box.querySelector('.hold-button');
+  const label = box.querySelector('.hold-label');
+  const undo = box.querySelector('.hold-undo');
+  const said = box.querySelector('.hold-said');
+  const time = parseFloat(getComputedStyle(box).getPropertyValue('--time')) || 1100;
+  let timer = 0;
+  let askTimer = 0;
+  let skipClick = false;
+  const is = (name) => box.classList.contains(name);
+
+  const reset = () => { clearTimeout(askTimer); box.classList.remove('is-asking', 'is-gone'); label.textContent = 'Hold to delete'; undo.hidden = true; };
+  const remove = () => {
+    clearTimeout(timer); clearTimeout(askTimer); timer = 0;
+    box.classList.remove('is-holding', 'is-asking');
+    box.classList.add('is-gone');
+    label.textContent = said.textContent = 'Deleted';
+    undo.hidden = false;
+    box.dispatchEvent(new CustomEvent('hold-delete', { bubbles: true })); // delete the real thing when you hear this
+  };
+  const start = () => {
+    if (is('is-gone') || timer) return;
+    skipClick = false;
+    box.classList.add('is-holding');
+    timer = setTimeout(() => { skipClick = true; remove(); }, time);
+  };
+  const stop = () => { clearTimeout(timer); timer = 0; box.classList.remove('is-holding'); };
+
+  button.addEventListener('pointerdown', (event) => { if (!event.button) start(); });
+  ['pointerup', 'pointerleave', 'pointercancel', 'blur'].forEach((name) => button.addEventListener(name, stop));
+  button.addEventListener('contextmenu', (event) => event.preventDefault());
+  button.addEventListener('keydown', (event) => {
+    if (event.key !== ' ' && event.key !== 'Enter') return;
+    if (event.repeat) { event.preventDefault(); return; }
+    if (event.key === 'Enter') event.preventDefault(); // Enter would click at once, so wait for it to be let go
+    start();
+  });
+  button.addEventListener('keyup', (event) => {
+    if (event.key !== ' ' && event.key !== 'Enter') return;
+    const short = Boolean(timer);
+    stop();
+    if (event.key === 'Enter' && short) button.click();
+  });
+  button.addEventListener('click', () => {
+    if (skipClick) { skipClick = false; return; }
+    if (is('is-gone')) return;
+    if (is('is-asking')) { remove(); return; }
+    box.classList.add('is-asking');
+    label.textContent = said.textContent = 'Press again to delete';
+    askTimer = setTimeout(reset, 5000);
+  });
+  undo.addEventListener('click', () => { reset(); said.textContent = 'Restored'; button.focus(); });
+});
+</script>
+<script src="../../scrollbar.js"></script>
+</body>
+</html>

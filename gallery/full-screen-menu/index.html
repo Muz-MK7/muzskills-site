@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Full-screen menu: free HTML, CSS and JavaScript | Muzskills</title>
+<meta name="description" content="One button drops a page of huge links over the screen. Copy the code, or copy a prompt for your AI agent. Free, with no account.">
+<meta name="theme-color" content="#a3cfbd">
+<meta property="og:title" content="Full-screen menu: free HTML, CSS and JavaScript | Muzskills">
+<meta property="og:description" content="One button drops a page of huge links over the screen. Copy the code, or copy a prompt for your AI agent. Free, with no account.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://muz-mk7.github.io/muzskills-site/gallery/full-screen-menu/">
+<meta property="og:image" content="https://muz-mk7.github.io/muzskills-site/gallery/full-screen-menu/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="One button drops a page of huge links over the screen.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://muz-mk7.github.io/muzskills-site/gallery/full-screen-menu/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../fonts/national-park.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../gallery/gallery.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="logo" href="../../"><svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true"><rect x="5" y="1" width="18" height="26" rx="9" fill="#12362b"/><circle cx="14" cy="10" r="6" fill="#ffb81f"/></svg>Muzskills</a>
+    <nav aria-label="Main">
+      <a href="../../gallery/" aria-current="true">Gallery</a>
+      <a href="../../#skills">Skills</a>
+      <a class="wide" href="../../#install">Install</a>
+      <a class="gh" href="https://github.com/Muz-MK7/muzskills">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<section class="piece wrap">
+  <div class="piece-head">
+    <div>
+      <p class="back"><a href="../">All pieces</a></p>
+      <h1>Full-screen menu</h1>
+      <p class="lead">One button drops a page of huge links over the screen.</p>
+    </div>
+    <div class="piece-copy">
+      <button class="button copy-prompt" type="button" data-prompt="prompt.txt">Copy prompt</button>
+      <button class="button dark copy-code" type="button">Copy code</button>
+      <p>The prompt has the code in it. Paste it into Claude Code, Cursor or any other AI agent.</p>
+    </div>
+  </div>
+
+  <div class="preview">
+    <div class="preview-bar">
+      <div class="sizes" role="group" aria-label="Preview width"><button type="button" aria-pressed="true" data-width="">Desktop</button><button type="button" aria-pressed="false" data-width="390px">Phone</button></div>
+      
+      <button class="restart" type="button">Restart</button>
+      <a href="demo.html">Open full page</a>
+    </div>
+    <div class="preview-area"><iframe src="demo.html" title="Full-screen menu, live preview"></iframe></div>
+  </div>
+
+  <div class="piece-body">
+    <div class="code">
+      <h2>The code</h2>
+      <div class="tabs" role="tablist" aria-label="Files"><button type="button" role="tab" id="tab-0" aria-controls="file-0" aria-selected="true">HTML</button><button type="button" role="tab" id="tab-1" aria-controls="file-1" aria-selected="false" tabindex="-1">CSS</button><button type="button" role="tab" id="tab-2" aria-controls="file-2" aria-selected="false" tabindex="-1">JavaScript</button></div>
+      <div class="file" role="tabpanel" id="file-0" aria-labelledby="tab-0"><button class="button lamp copy-file" type="button">Copy HTML</button><pre tabindex="0"><code data-file="HTML">&lt;header class=&quot;full&quot;&gt;
+  &lt;div class=&quot;full-bar&quot;&gt;
+    &lt;a class=&quot;full-logo&quot; href=&quot;#top&quot;&gt;Studio Marrow&lt;/a&gt;
+    &lt;button class=&quot;full-open&quot; type=&quot;button&quot; aria-haspopup=&quot;dialog&quot;&gt;Menu&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;dialog class=&quot;full-menu&quot; aria-label=&quot;Menu&quot;&gt;
+    &lt;div class=&quot;full-bar&quot;&gt;
+      &lt;span class=&quot;full-logo&quot; aria-hidden=&quot;true&quot;&gt;Studio Marrow&lt;/span&gt;
+      &lt;button class=&quot;full-close&quot; type=&quot;button&quot;&gt;Close&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;nav aria-label=&quot;Main&quot;&gt;
+      &lt;ul&gt;
+        &lt;li&gt;&lt;a href=&quot;#chairs&quot; aria-current=&quot;page&quot;&gt;Chairs&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href=&quot;#tables&quot;&gt;Tables&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href=&quot;#lamps&quot;&gt;Lamps&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href=&quot;#workshop&quot;&gt;Workshop&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/nav&gt;
+  &lt;/dialog&gt;
+&lt;/header&gt;</code></pre></div>
+      <div class="file" role="tabpanel" id="file-1" aria-labelledby="tab-1"><button class="button lamp copy-file" type="button">Copy CSS</button><pre tabindex="0"><code data-file="CSS">.full { --paper: #f4ead9; --ink: #33130c; --menu: #e5432a; --on-menu: #2a0a04; background: var(--paper); color: var(--ink); }
+.full *, .full { box-sizing: border-box; }
+.full a { color: inherit; text-decoration: none; }
+.full-bar { display: flex; align-items: center; justify-content: space-between; min-height: 76px; padding-inline: clamp(20px, 4vw, 56px); }
+.full-logo { font-size: 1.375rem; font-weight: 800; }
+.full button { min-height: 46px; padding: 8px 22px; border: 2px solid; border-radius: 23px; background: none; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
+.full :focus-visible { outline: 3px solid; outline-offset: 3px; }
+.full-menu { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow-y: auto; background: var(--menu); color: var(--on-menu); }
+.full-menu ul { margin: 0; padding: 1vh clamp(20px, 4vw, 56px) 40px; list-style: none; }
+.full-menu li { overflow: clip; overflow-clip-margin: 6px; }
+.full-menu li a { display: block; width: fit-content; font-size: clamp(3rem, min(15vw, 19vh), 11rem); font-weight: 800; line-height: 1.02; letter-spacing: -.03em; transition: opacity 160ms, transform 320ms cubic-bezier(.22, 1, .36, 1); }
+.full-menu [aria-current] { text-decoration: underline; text-decoration-thickness: .05em; text-underline-offset: .08em; }
+@media (hover: hover) {
+  .full-menu ul:has(a:hover) a:not(:hover) { opacity: .45; }
+  .full-menu li a:hover { transform: translateX(.18em); }
+}
+html:has(.full-menu[open]) { overflow: hidden; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .full-menu[open] { animation: full-drop 520ms cubic-bezier(.7, 0, .2, 1); }
+  .full-menu[open] li a { animation: full-rise 620ms 180ms cubic-bezier(.22, 1, .36, 1) backwards; }
+  .full-menu[open] li:nth-child(2) a { animation-delay: 230ms; }
+  .full-menu[open] li:nth-child(3) a { animation-delay: 280ms; }
+  .full-menu[open] li:nth-child(4) a { animation-delay: 330ms; }
+}
+@media (prefers-reduced-motion: reduce) { .full-menu li a { transition: none; } }
+@keyframes full-drop { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+@keyframes full-rise { from { transform: translateY(105%); } }</code></pre></div>
+      <div class="file" role="tabpanel" id="file-2" aria-labelledby="tab-2"><button class="button lamp copy-file" type="button">Copy JavaScript</button><pre tabindex="0"><code data-file="JavaScript">// The browser's own &lt;dialog&gt; traps focus, closes on Escape and returns focus to the button.
+document.querySelectorAll('.full').forEach((header) =&gt; {
+  const menu = header.querySelector('.full-menu');
+  header.querySelector('.full-open').addEventListener('click', () =&gt; menu.showModal());
+  header.querySelector('.full-close').addEventListener('click', () =&gt; menu.close());
+  menu.addEventListener('click', (event) =&gt; { if (event.target.closest('a')) menu.close(); });
+});</code></pre></div>
+      <p class="code-note">“Copy code” gives you all of it in one block, ready to paste into a page. Text uses your site’s own font, so it may look different from the preview.</p>
+    </div>
+    <div class="notes">
+      <h2>Make it yours</h2>
+      <ul><li><code>--menu</code> and <code>--on</code>-menu set the colours of the open menu.</li><li>Four to six short links work best.</li><li>Move <code>aria-current</code> to the link for the page you are on.</li></ul>
+      <h2>Good to know</h2>
+      <ul><li>Uses the browser’s own dialog, so Escape and keyboard focus already work.</li><li>The menu needs JavaScript, so repeat the links in your footer.</li></ul>
+      
+      <h2>Want it drawn for your brand?</h2>
+      <p>Install the free <a href="https://github.com/Muz-MK7/muzskills/blob/main/skills/header-styles/SKILL.md">header-styles</a> skill, then tell your agent: <q>Give my site a full-screen menu</q></p>
+      <div class="command"><code>npx skills add Muz-MK7/muzskills</code><button class="button copy-text" type="button">Copy install command</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="more" aria-labelledby="more-title">
+  <div class="wrap">
+    <h2 id="more-title">More pieces</h2>
+    <ul class="pieces">
+<li class="entry" data-kind="Footer">
+  <a class="shot" href="../blue-hour-footer/" tabindex="-1" aria-hidden="true"><img src="../blue-hour-footer/poster.webp" width="960" height="600" alt="" loading="lazy"><video src="../blue-hour-footer/clip.mp4" width="960" height="600" muted playsinline loop preload="none"></video></a>
+  <div class="entry-foot"><div><h3><a href="../blue-hour-footer/">Blue hour footer</a></h3><p>A city at dusk whose windows light up as the footer scrolls in.</p></div><button class="button dark copy-prompt" type="button" data-prompt="../blue-hour-footer/prompt.txt" aria-label="Copy prompt for Blue hour footer">Copy prompt</button></div>
+</li>
+<li class="entry" data-kind="Button">
+  <a class="shot" href="../confetti-button/" tabindex="-1" aria-hidden="true"><img src="../confetti-button/poster.webp" width="960" height="600" alt="" loading="lazy"><video src="../confetti-button/clip.mp4" width="960" height="600" muted playsinline loop preload="none"></video></a>
+  <div class="entry-foot"><div><h3><a href="../confetti-button/">Confetti button</a></h3><p>A chunky button that throws paper confetti when something good happens.</p></div><button class="button dark copy-prompt" type="button" data-prompt="../confetti-button/prompt.txt" aria-label="Copy prompt for Confetti button">Copy prompt</button></div>
+</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <nav aria-label="Footer"><a href="https://github.com/Muz-MK7/muzskills">GitHub</a><a href="../../gallery/">Gallery</a><a href="../../#skills">Skills</a><a href="../../#install">Install</a></nav>
+    <div>
+    <p class="by">Made by <a href="https://www.muzmk7.com/">MuzMK7</a></p>
+    <p>The code is free under the <a href="https://github.com/Muz-MK7/muzskills/blob/main/LICENSE">MIT licence</a>.</p>
+    </div>
+  </div>
+  <div class="wall" aria-hidden="true"></div>
+</footer>
+
+<p class="said" role="status"></p>
+<script src="../../gallery/gallery.js" defer></script>
+<script src="../../scrollbar.js" defer></script>
+</body>
+</html>

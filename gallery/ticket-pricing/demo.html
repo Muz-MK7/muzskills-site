@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ticket pricing preview</title>
+<style>
+/* Preview only: the font and the page around the piece. */
+@font-face { font-family: "Hanken Grotesk"; src: url("../../fonts/hanken-grotesk.woff2") format("woff2"); font-weight: 100 900; }
+body { margin: 0; font: 400 1rem/1.5 "Hanken Grotesk", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+</style>
+</head>
+<body>
+<style>body { background: #d5dce4; } .tickets { display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; min-height: 100vh; } .tickets > * { width: 100%; }</style>
+<section class="tickets" aria-labelledby="tickets-title">
+  <div class="tickets-top">
+    <h2 id="tickets-title">Join the cinema</h2>
+    <fieldset>
+      <legend>How would you like to pay?</legend>
+      <label><input type="radio" name="tickets-pay" value="month" checked><span>Monthly</span></label>
+      <label><input type="radio" name="tickets-pay" value="year"><span>Yearly, two months free</span></label>
+    </fieldset>
+  </div>
+  <ul class="tickets-row">
+    <li class="ticket">
+      <h3>Matinee</h3>
+      <ul><li>Two films a month</li><li>Any screening before 5pm</li><li>Free tea or coffee</li></ul>
+      <p class="tickets-price"><span class="by-month"><b>£9</b> a month</span><span class="by-year"><b>£90</b> a year</span></p>
+      <a href="#matinee">Choose Matinee</a>
+    </li>
+    <li class="ticket is-main">
+      <h3>Regular</h3>
+      <ul><li>Four films a month</li><li>Any screening, any day</li><li>Book seats a week early</li></ul>
+      <p class="tickets-price"><span class="by-month"><b>£16</b> a month</span><span class="by-year"><b>£160</b> a year</span></p>
+      <a href="#regular">Choose Regular</a>
+    </li>
+    <li class="ticket">
+      <h3>Every night</h3>
+      <ul><li>As many films as you like</li><li>Bring a guest on Mondays</li><li>Book seats two weeks early</li></ul>
+      <p class="tickets-price"><span class="by-month"><b>£27</b> a month</span><span class="by-year"><b>£270</b> a year</span></p>
+      <a href="#every-night">Choose Every night</a>
+    </li>
+  </ul>
+  <p class="tickets-note">Prices include VAT. Cancel any time before the next payment.</p>
+</section>
+
+<style>
+.tickets { --ground: #d5dce4; --ink: #101a2e; --main: #15264a; --line: rgb(16 26 46 / .3); box-sizing: border-box; padding: clamp(32px, 6vw, 80px) clamp(16px, 4vw, 56px); background: var(--ground); color: var(--ink); }
+.tickets * { box-sizing: border-box; }
+.tickets ul { margin: 0; padding: 0; list-style: none; }
+.tickets-top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px 48px; max-width: 1120px; margin: 0 auto 36px; }
+.tickets h2 { margin: 0; font-size: clamp(2.25rem, 1.4rem + 3.2vw, 4rem); font-weight: 500; line-height: 1; letter-spacing: -.035em; text-wrap: balance; }
+.tickets fieldset { display: grid; grid-template-columns: auto auto; justify-content: start; min-width: 0; margin: 0; padding: 0; border: 0; }
+.tickets legend { margin-bottom: 10px; padding: 0; }
+.tickets label { position: relative; cursor: pointer; }
+.tickets input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.tickets label span { display: block; padding: 11px clamp(12px, 4vw, 18px); border: 1px solid var(--ink); font-weight: 500; white-space: nowrap; transition: background 160ms, color 160ms; }
+.tickets label:first-of-type span { border-right: 0; border-radius: 6px 0 0 6px; }
+.tickets label:last-of-type span { border-radius: 0 6px 6px 0; }
+.tickets input:checked + span { background: var(--ink); color: #fff; }
+.tickets input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+.tickets-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 16px; max-width: 1120px; margin: 0 auto; filter: drop-shadow(0 1px 1px rgb(16 26 46 / .14)) drop-shadow(0 16px 24px rgb(16 26 46 / .1)); }
+.tickets .tickets-row { margin-inline: auto; }
+.ticket {
+  --tear: 176px; /* how far up the ticket tears */
+  --print: var(--ink); --cut: var(--line); --button: var(--ink); --on-button: #fff;
+  display: flex; flex-direction: column; min-height: 420px; padding: 28px 28px 26px; border-radius: 10px; background: #fff; color: var(--print);
+  -webkit-mask: radial-gradient(circle 11px at 0 calc(100% - var(--tear)), transparent 96%, #000) left / 51% 100% no-repeat, radial-gradient(circle 11px at 100% calc(100% - var(--tear)), transparent 96%, #000) right / 51% 100% no-repeat;
+  mask: radial-gradient(circle 11px at 0 calc(100% - var(--tear)), transparent 96%, #000) left / 51% 100% no-repeat, radial-gradient(circle 11px at 100% calc(100% - var(--tear)), transparent 96%, #000) right / 51% 100% no-repeat;
+}
+.ticket.is-main { --print: #fff; --cut: rgb(255 255 255 / .45); --button: #fff; --on-button: var(--ink); background: var(--main); }
+.ticket h3 { margin: 0 0 18px; font-size: 1.75rem; font-weight: 500; line-height: 1.1; letter-spacing: -.02em; }
+.ticket li { padding-block: 6px; font-size: 1.0625rem; line-height: 1.4; }
+.tickets-price { position: relative; display: grid; height: var(--tear); margin: auto -28px -26px; padding: 26px 28px 0; overflow: clip; border-top: 2px dashed var(--cut); font-size: 1.0625rem; line-height: 1; }
+.tickets-price span { grid-area: 1 / 1; white-space: nowrap; transition: transform 380ms cubic-bezier(.2, .8, .2, 1), opacity 200ms, visibility 0s; }
+.tickets-price b { margin-right: 4px; font-size: 3.25rem; font-weight: 500; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+.ticket a { position: relative; margin-top: -50px; padding: 13px 20px; border-radius: 6px; background: var(--button); color: var(--on-button); font-weight: 500; line-height: 24px; text-align: center; text-decoration: none; }
+.ticket a:focus-visible { outline: 2px solid var(--print); outline-offset: 3px; }
+.tickets-note { max-width: 1120px; margin: 24px auto 0; }
+
+/* Shows the right price for the choice above. The other one is hidden from everyone, including screen readers. */
+.tickets-price .by-year { visibility: hidden; opacity: 0; transform: translateY(60px); }
+.tickets:has([value="year"]:checked) .by-year { visibility: visible; opacity: 1; transform: none; }
+.tickets:has([value="year"]:checked) .by-month { visibility: hidden; opacity: 0; transform: translateY(-60px); }
+@media (prefers-reduced-motion: no-preference) { .ticket:nth-child(2) span { transition-delay: 40ms; } .ticket:nth-child(3) span { transition-delay: 80ms; } }
+@media (prefers-reduced-motion: reduce) { .tickets-price span, .tickets label span { transition: none; } }
+</style>
+<script src="../../scrollbar.js"></script>
+</body>
+</html>

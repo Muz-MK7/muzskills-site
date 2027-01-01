@@ -1,0 +1,22 @@
+.holo { --x: 50%; --y: 50%; --rx: 0deg; --ry: 0deg; width: min(320px, 100%); perspective: 900px; touch-action: pan-y; }
+.holo-card {
+  position: relative; box-sizing: border-box; aspect-ratio: 5 / 7; padding: 22px; border-radius: 22px; overflow: clip;
+  color: #fff; background: linear-gradient(165deg, #3a2a8c, #14224f 60%, #0a1733);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .25), 0 30px 60px -20px rgb(10 16 40 / .6);
+  transform: rotateX(var(--rx)) rotateY(var(--ry)); transition: transform 500ms cubic-bezier(.2, .8, .2, 1);
+}
+.holo.is-active .holo-card { transition-duration: 80ms; }
+.holo svg { display: block; width: 100%; margin-bottom: 20px; border-radius: 12px; background: linear-gradient(#5b4bc4, #f08a8f); }
+.holo h3, .holo p { position: relative; z-index: 1; margin: 0; }
+.holo h3 { font-size: 1.75rem; line-height: 1.1; }
+.holo p { margin-top: 6px; font-size: 1.0625rem; }
+.holo .holo-small { margin-top: 18px; font-size: .9375rem; }
+.holo-card::after { /* the rainbow shine */
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .32; mix-blend-mode: color-dodge; transition: opacity 300ms;
+  background:
+    radial-gradient(circle at var(--x) var(--y), rgb(255 255 255 / .6), transparent 48%),
+    repeating-linear-gradient(115deg, #ff6b9a 0, #ffd166 45px, #6ee7b7 90px, #60a5fa 135px, #c084fc 180px, #ff6b9a 225px);
+  background-size: 100% 100%, 220% 220%; background-position: 0 0, var(--x) var(--y);
+  -webkit-mask: linear-gradient(#000 52%, rgb(0 0 0 / .25) 66%); mask: linear-gradient(#000 52%, rgb(0 0 0 / .25) 66%); /* calmer behind the text */
+}
+.holo.is-active .holo-card::after { opacity: .5; }

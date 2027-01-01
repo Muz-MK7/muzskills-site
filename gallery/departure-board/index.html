@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Departure board: free HTML, CSS and JavaScript | Muzskills</title>
+<meta name="description" content="A station board that flips through letters to reach each new line. Copy the code, or copy a prompt for your AI agent. Free, with no account.">
+<meta name="theme-color" content="#a3cfbd">
+<meta property="og:title" content="Departure board: free HTML, CSS and JavaScript | Muzskills">
+<meta property="og:description" content="A station board that flips through letters to reach each new line. Copy the code, or copy a prompt for your AI agent. Free, with no account.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://muz-mk7.github.io/muzskills-site/gallery/departure-board/">
+<meta property="og:image" content="https://muz-mk7.github.io/muzskills-site/gallery/departure-board/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A station board that flips through letters to reach each new line.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://muz-mk7.github.io/muzskills-site/gallery/departure-board/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../fonts/national-park.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../gallery/gallery.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="logo" href="../../"><svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true"><rect x="5" y="1" width="18" height="26" rx="9" fill="#12362b"/><circle cx="14" cy="10" r="6" fill="#ffb81f"/></svg>Muzskills</a>
+    <nav aria-label="Main">
+      <a href="../../gallery/" aria-current="true">Gallery</a>
+      <a href="../../#skills">Skills</a>
+      <a class="wide" href="../../#install">Install</a>
+      <a class="gh" href="https://github.com/Muz-MK7/muzskills">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<section class="piece wrap">
+  <div class="piece-head">
+    <div>
+      <p class="back"><a href="../">All pieces</a></p>
+      <h1>Departure board</h1>
+      <p class="lead">A station board that flips through letters to reach each new line.</p>
+    </div>
+    <div class="piece-copy">
+      <button class="button copy-prompt" type="button" data-prompt="prompt.txt">Copy prompt</button>
+      <button class="button dark copy-code" type="button">Copy code</button>
+      <p>The prompt has the code in it. Paste it into Claude Code, Cursor or any other AI agent.</p>
+    </div>
+  </div>
+
+  <div class="preview">
+    <div class="preview-bar">
+      <div class="sizes" role="group" aria-label="Preview width"><button type="button" aria-pressed="true" data-width="">Desktop</button><button type="button" aria-pressed="false" data-width="390px">Phone</button></div>
+      
+      <button class="restart" type="button">Restart</button>
+      <a href="demo.html">Open full page</a>
+    </div>
+    <div class="preview-area"><iframe src="demo.html" title="Departure board, live preview"></iframe></div>
+  </div>
+
+  <div class="piece-body">
+    <div class="code">
+      <h2>The code</h2>
+      <div class="tabs" role="tablist" aria-label="Files"><button type="button" role="tab" id="tab-0" aria-controls="file-0" aria-selected="true">HTML</button><button type="button" role="tab" id="tab-1" aria-controls="file-1" aria-selected="false" tabindex="-1">CSS</button><button type="button" role="tab" id="tab-2" aria-controls="file-2" aria-selected="false" tabindex="-1">JavaScript</button></div>
+      <div class="file" role="tabpanel" id="file-0" aria-labelledby="tab-0"><button class="button lamp copy-file" type="button">Copy HTML</button><pre tabindex="0"><code data-file="HTML">&lt;section class=&quot;board&quot; aria-labelledby=&quot;board-title&quot;&gt;
+  &lt;h2 id=&quot;board-title&quot;&gt;Night trains&lt;/h2&gt;
+  &lt;table&gt;
+    &lt;thead&gt;&lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;Time&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;To&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Track&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+    &lt;!-- data-len is how many flaps the column has --&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;&lt;td data-len=&quot;5&quot;&gt;21:45&lt;/td&gt;&lt;td data-len=&quot;9&quot;&gt;OSLO&lt;/td&gt;&lt;td data-len=&quot;2&quot;&gt;4&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td data-len=&quot;5&quot;&gt;22:10&lt;/td&gt;&lt;td data-len=&quot;9&quot;&gt;LISBON&lt;/td&gt;&lt;td data-len=&quot;2&quot;&gt;11&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td data-len=&quot;5&quot;&gt;22:38&lt;/td&gt;&lt;td data-len=&quot;9&quot;&gt;VIENNA&lt;/td&gt;&lt;td data-len=&quot;2&quot;&gt;7&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td data-len=&quot;5&quot;&gt;23:05&lt;/td&gt;&lt;td data-len=&quot;9&quot;&gt;MARSEILLE&lt;/td&gt;&lt;td data-len=&quot;2&quot;&gt;2&lt;/td&gt;&lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+  &lt;button type=&quot;button&quot; hidden&gt;Next trains&lt;/button&gt;
+&lt;/section&gt;</code></pre></div>
+      <div class="file" role="tabpanel" id="file-1" aria-labelledby="tab-1"><button class="button lamp copy-file" type="button">Copy CSS</button><pre tabindex="0"><code data-file="CSS">.board { --frame: #20242b; --flap: #0c0e12; --ink: #ffd23f; box-sizing: border-box; container-type: inline-size; width: 100%; max-width: 1040px; padding: clamp(14px, 3vw, 36px); border-radius: 20px; background: var(--frame); color: #fff; }
+.board * { box-sizing: border-box; }
+.board h2 { margin: 0 0 18px; font-size: clamp(1.25rem, 4cqw, 2.25rem); line-height: 1.1; }
+.board table { --cell: calc((100cqw - 2 * 2.6cqw) / 16.6); border-collapse: collapse; width: 100%; }
+.board th { padding: 0 0 8px; text-align: left; font-size: clamp(.8125rem, 2cqw, 1rem); font-weight: 600; color: #c9ced8; }
+.board td { padding: 0 0 clamp(4px, 1cqw, 10px); font: 700 calc(var(--cell) * .92)/1 ui-monospace, &quot;Cascadia Mono&quot;, Consolas, Menlo, monospace; color: var(--ink); white-space: nowrap; }
+.board button { min-height: 48px; margin-top: 14px; padding: 10px 24px; border: 0; border-radius: 12px; background: var(--ink); color: #14161a; font: inherit; font-weight: 700; cursor: pointer; }
+.board button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.board-flap { position: relative; display: inline-block; width: calc(var(--cell) * .92); height: calc(var(--cell) * 1.36); margin-right: calc(var(--cell) * .08); border-radius: 12%/8%; background: var(--flap); perspective: 240px; vertical-align: top; }
+.board-flap i { position: absolute; inset: 0; display: grid; place-items: center; font-style: normal; background: inherit; border-radius: inherit; backface-visibility: hidden; }
+.board-flap i:nth-child(odd) { clip-path: inset(0 0 calc(50% + .5px) 0); } /* top halves */
+.board-flap i:nth-child(even) { clip-path: inset(calc(50% + .5px) 0 0 0); } /* bottom halves */
+.board-spoken { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }</code></pre></div>
+      <div class="file" role="tabpanel" id="file-2" aria-labelledby="tab-2"><button class="button lamp copy-file" type="button">Copy JavaScript</button><pre tabindex="0"><code data-file="JavaScript">document.querySelectorAll('.board').forEach((board) =&gt; {
+  const pages = [
+    [['21:45', 'OSLO', '4'], ['22:10', 'LISBON', '11'], ['22:38', 'VIENNA', '7'], ['23:05', 'MARSEILLE', '2']],
+    [['23:20', 'PRAGUE', '9'], ['23:47', 'EDINBURGH', '1'], ['00:12', 'TURIN', '6'], ['00:40', 'HAMBURG', '12']],
+    [['01:05', 'MILAN', '3'], ['01:30', 'KRAKOW', '8'], ['02:15', 'BRUSSELS', '10'], ['04:50', 'SEVILLE', '5']],
+  ];
+  const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+  // Turn one flap over to a new letter.
+  async function turn(flap, letter) {
+    const [topNext, lowNow, topNow, lowNext] = flap.children;
+    topNext.textContent = lowNext.textContent = letter;
+    topNow.textContent = lowNow.textContent = flap.dataset.letter;
+    flap.dataset.letter = letter;
+    if (!calm.matches) {
+      lowNext.style.visibility = 'hidden';
+      await topNow.animate([{ transform: 'rotateX(0)' }, { transform: 'rotateX(-90deg)' }], { duration: 55, easing: 'ease-in', fill: 'forwards' }).finished;
+      lowNext.style.visibility = '';
+      await lowNext.animate([{ transform: 'rotateX(90deg)' }, { transform: 'rotateX(0)' }], { duration: 55, easing: 'ease-out' }).finished;
+    }
+    topNow.textContent = lowNow.textContent = letter;
+    topNow.getAnimations().forEach((animation) =&gt; animation.cancel());
+  }
+
+  // Replace a cell's text with flaps. Screen readers get the plain text instead.
+  const cells = [...board.querySelectorAll('td')].map((cell) =&gt; {
+    const spoken = Object.assign(document.createElement('span'), { className: 'board-spoken', textContent: cell.textContent });
+    const flaps = document.createElement('span');
+    flaps.setAttribute('aria-hidden', 'true');
+    for (let i = 0; i &lt; Number(cell.dataset.len); i++) {
+      const flap = document.createElement('span');
+      flap.className = 'board-flap';
+      flap.dataset.letter = ' ';
+      flap.innerHTML = '&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;';
+      flaps.append(flap);
+    }
+    const text = cell.textContent;
+    cell.replaceChildren(spoken, flaps);
+    return { spoken, flaps: [...flaps.children], text };
+  });
+
+  async function show(cell, text, wait) {
+    cell.spoken.textContent = text;
+    if (!calm.matches) await new Promise((done) =&gt; setTimeout(done, wait));
+    await Promise.all(cell.flaps.map(async (flap, i) =&gt; {
+      const letter = text[i] || ' ';
+      if (flap.dataset.letter === letter) return;
+      const extra = calm.matches ? 0 : 3 + (i % 5);
+      for (let n = 0; n &lt; extra; n++) await turn(flap, letters[Math.floor(Math.random() * letters.length)]);
+      await turn(flap, letter);
+    }));
+  }
+  const showAll = (texts) =&gt; Promise.all(cells.map((cell, i) =&gt; show(cell, texts[i], Math.floor(i / 3) * 140)));
+
+  let page = 0;
+  let busy = showAll(cells.map((cell) =&gt; cell.text));
+  const button = board.querySelector('button');
+  button.hidden = false;
+  button.addEventListener('click', () =&gt; {
+    page = (page + 1) % pages.length;
+    const texts = pages[page].flat();
+    busy = busy.then(() =&gt; showAll(texts));
+  });
+});</code></pre></div>
+      <p class="code-note">“Copy code” gives you all of it in one block, ready to paste into a page. Text uses your site’s own font, so it may look different from the preview.</p>
+    </div>
+    <div class="notes">
+      <h2>Make it yours</h2>
+      <ul><li>The first screen comes from the table. The next screens are in pages, at the top of the script.</li><li><code>data-len</code> sets how many flaps a column has.</li><li>Use capital letters, numbers and simple punctuation.</li></ul>
+      <h2>Good to know</h2>
+      <ul><li>Screen readers get an ordinary table with the plain words.</li><li>Good for short facts, not for sentences.</li></ul>
+      
+      <h2>Want it drawn for your brand?</h2>
+      <p>Install the free <a href="https://github.com/Muz-MK7/muzskills/blob/main/skills/motion-effects/SKILL.md">motion-effects</a> skill, then tell your agent: <q>Add a split-flap board for my opening times</q></p>
+      <div class="command"><code>npx skills add Muz-MK7/muzskills</code><button class="button copy-text" type="button">Copy install command</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="more" aria-labelledby="more-title">
+  <div class="wrap">
+    <h2 id="more-title">More pieces</h2>
+    <ul class="pieces">
+<li class="entry" data-kind="Header">
+  <a class="shot" href="../sliding-pill-header/" tabindex="-1" aria-hidden="true"><img src="../sliding-pill-header/poster.webp" width="960" height="600" alt="" loading="lazy"><video src="../sliding-pill-header/clip.mp4" width="960" height="600" muted playsinline loop preload="none"></video></a>
+  <div class="entry-foot"><div><h3><a href="../sliding-pill-header/">Sliding pill header</a></h3><p>A frosted glass bar with a marker that slides to the link you point at.</p></div><button class="button dark copy-prompt" type="button" data-prompt="../sliding-pill-header/prompt.txt" aria-label="Copy prompt for Sliding pill header">Copy prompt</button></div>
+</li>
+<li class="entry" data-kind="Section">
+  <a class="shot" href="../sausage-dog-questions/" tabindex="-1" aria-hidden="true"><img src="../sausage-dog-questions/poster.webp" width="960" height="600" alt="" loading="lazy"><video src="../sausage-dog-questions/clip.mp4" width="960" height="600" muted playsinline loop preload="none"></video></a>
+  <div class="entry-foot"><div><h3><a href="../sausage-dog-questions/">Sausage dog questions</a></h3><p>A dachshund that gets longer with every question people open.</p></div><button class="button dark copy-prompt" type="button" data-prompt="../sausage-dog-questions/prompt.txt" aria-label="Copy prompt for Sausage dog questions">Copy prompt</button></div>
+</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <nav aria-label="Footer"><a href="https://github.com/Muz-MK7/muzskills">GitHub</a><a href="../../gallery/">Gallery</a><a href="../../#skills">Skills</a><a href="../../#install">Install</a></nav>
+    <div>
+    <p class="by">Made by <a href="https://www.muzmk7.com/">MuzMK7</a></p>
+    <p>The code is free under the <a href="https://github.com/Muz-MK7/muzskills/blob/main/LICENSE">MIT licence</a>.</p>
+    </div>
+  </div>
+  <div class="wall" aria-hidden="true"></div>
+</footer>
+
+<p class="said" role="status"></p>
+<script src="../../gallery/gallery.js" defer></script>
+<script src="../../scrollbar.js" defer></script>
+</body>
+</html>

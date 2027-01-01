@@ -1,0 +1,69 @@
+Add this piece to my website: Before and after slider.
+Drag the handle to compare two photos of the same thing.
+
+Put it where the page shows the result of the work, unless I say otherwise.
+
+- Look at my project first. Use its framework, file layout, fonts and colours.
+- Replace the sample words and links with real ones from my site. Ask me for anything you cannot find, and do not invent facts.
+- The photos are samples. Use mine, or save copies in my project. Do not link to the ones on the Muzskills site.
+- Keep the accessibility and reduced motion parts of the code.
+- Check it at 375px and 1440px wide, by keyboard, and with reduced motion on.
+- If the landing-page skill from Muzskills is installed, follow it too.
+
+What can be changed:
+- Swap both photos. They must be the same size and taken from the same spot.
+- Describe each photo in its alt text.
+- value sets where the handle starts, from 0 to 100.
+
+HTML:
+```html
+<section class="compare" aria-labelledby="compare-title">
+  <h2 id="compare-title">One shot, before and after the grade</h2>
+  <div class="compare-box">
+    <!-- Two pictures of the same thing, at the same size. -->
+    <img src="https://muz-mk7.github.io/muzskills-site/gallery/photos/valley-flat.webp" width="1600" height="900" alt="Before: the valley is grey and flat, and the light on the hills hardly shows">
+    <img class="compare-after" src="https://muz-mk7.github.io/muzskills-site/gallery/photos/valley.webp" width="1600" height="900" alt="After: the same valley with warm light on the hills and deep shadows">
+    <input type="range" min="0" max="100" value="50" aria-label="Slide between before and after">
+    <span class="compare-tag" aria-hidden="true">Before</span><span class="compare-tag" aria-hidden="true">After</span>
+  </div>
+  <p>We colour films, adverts and music videos. <a href="#test">Send us a test shot</a></p>
+</section>
+```
+
+CSS:
+```css
+.compare { --paper: #1b1d1f; --ink: #f3f4f4; --wide: 1120px; box-sizing: border-box; padding: clamp(28px, 4vw, 56px) clamp(16px, 5vw, 72px); background: var(--paper); color: var(--ink); }
+.compare * { box-sizing: border-box; }
+.compare h2 { margin: 0 auto clamp(18px, 2.4vw, 28px); max-width: var(--wide); font-size: clamp(1.75rem, 1.2rem + 2.2vw, 3rem); font-weight: 500; line-height: 1.05; letter-spacing: -.035em; text-wrap: balance; }
+.compare-box { --at: 50%; position: relative; max-width: var(--wide); margin-inline: auto; border-radius: 4px; overflow: clip; }
+.compare-box > img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.compare-box > .compare-after { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--at)); }
+.compare-box::after { content: ""; position: absolute; inset-block: 0; left: var(--at); width: 2px; margin-left: -1px; background: #fff; pointer-events: none; }
+.compare input { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; -webkit-appearance: none; appearance: none; background: none; cursor: ew-resize; touch-action: pan-y; }
+.compare input::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 48px; height: 48px; border: 0; border-radius: 50%; box-shadow: 0 2px 10px rgb(0 0 0 / .35);
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%231b1d1f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 18l-6 6 6 6M29 18l6 6-6 6'/%3E%3C/svg%3E") center / 48px;
+}
+.compare input::-moz-range-thumb { width: 48px; height: 48px; border: 0; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 2px #1b1d1f; }
+.compare input:focus-visible { outline: 3px solid #fff; outline-offset: -7px; }
+.compare-tag { position: absolute; bottom: 14px; left: 14px; padding: 5px 11px; border-radius: 3px; background: rgb(20 22 24 / .82); color: #fff; font-size: .9375rem; font-weight: 500; }
+.compare-tag + .compare-tag { left: auto; right: 14px; }
+.compare p { margin: 18px auto 0; max-width: var(--wide); font-size: 1.0625rem; line-height: 1.5; }
+.compare a { color: inherit; font-weight: 500; text-underline-offset: .25em; }
+```
+
+JavaScript, to run after the HTML:
+```js
+// A normal slider, so dragging, arrow keys and screen readers all work.
+document.querySelectorAll('.compare-box').forEach((box) => {
+  const input = box.querySelector('input');
+  const move = () => {
+    box.style.setProperty('--at', `calc(24px + (100% - 48px) * ${input.value / 100})`); // 24px is half the handle
+    input.setAttribute('aria-valuetext', `${input.value}% before, ${100 - input.value}% after`);
+  };
+  input.addEventListener('input', move);
+  move();
+});
+```
+
+From https://muz-mk7.github.io/muzskills-site/gallery/before-after-slider/ (MIT licence)

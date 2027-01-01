@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sausage dog questions preview</title>
+<style>
+/* Preview only: the font and the page around the piece. */
+@font-face { font-family: "Figtree"; src: url("../../examples/hungrybox/fonts/figtree.woff2") format("woff2"); font-weight: 300 900; }
+body { margin: 0; font: 400 1rem/1.5 "Figtree", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+</style>
+</head>
+<body>
+<style>body { background: #ffe3b3; }</style>
+<section class="sausage" aria-labelledby="sausage-title">
+  <h2 id="sausage-title">Questions about borrowing a dog</h2>
+  <div class="sausage-dog" aria-hidden="true">
+    <svg viewBox="0 0 110 150" width="110" height="150"><path class="o" d="M40 52Q6 40 10 6q16 20 42 26" fill="#b5652b"/><path class="o" d="M113 34H66q-36 0-36 40 0 24 10 34v30h24v-26h49" fill="#b5652b"/><path d="M104 37h12v72h-12z" fill="#b5652b"/></svg>
+    <span class="sausage-body"></span>
+    <svg viewBox="0 0 190 150" width="190" height="150"><path class="o" d="M-3 34h38q20-2 26-20 10-12 34-10 26 0 36 16l38 10q16 4 14 18-4 16-24 16h-48q-8 30-26 42v32H61v-26H-3" fill="#b5652b"/><path d="M-6 37H8v72H-6z" fill="#b5652b"/><path class="o" d="M84 10q-28 4-28 40 0 24 14 24 18 0 24-40z" fill="#7d3f16"/><circle cx="122" cy="26" r="6" fill="#24140c"/><path class="o" d="M168 30q16 0 16 10-2 8-14 6z" fill="#24140c"/><path d="M62 82q10 14 32 6" stroke="#e5432a" stroke-width="9" fill="none" stroke-linecap="round"/></svg>
+  </div>
+  <div class="sausage-list">
+    <details><summary>Do I need a garden?</summary><p>No. You need two walks a day and somewhere soft to sit.</p></details>
+    <details><summary>What does it cost?</summary><p>Nothing. The owner sends food, a lead and a list of favourite things.</p></details>
+    <details><summary>Can I borrow one for a weekend?</summary><p>Yes, after one short walk together. Most people start with a Saturday morning.</p></details>
+    <details><summary>What if the dog gets ill?</summary><p>Ring us at any hour. We call the vet and pay the bill.</p></details>
+  </div>
+</section>
+
+<style>
+.sausage { --paper: #ffe3b3; --ink: #24140c; --fur: #b5652b; --a: 0; --b: 0; --c: 0; --d: 0; box-sizing: border-box; padding: clamp(28px, 5vw, 64px) clamp(20px, 5vw, 72px) clamp(40px, 6vw, 80px); overflow: clip; background: var(--paper); color: var(--ink); }
+.sausage * { box-sizing: border-box; }
+.sausage > * { max-width: 980px; margin-inline: auto; }
+.sausage h2 { margin-block: 0 26px; font-size: clamp(2.25rem, 1.2rem + 4vw, 4.5rem); line-height: 1; letter-spacing: -.02em; text-wrap: balance; }
+.sausage .o { stroke: var(--ink); stroke-width: 6; stroke-linejoin: round; stroke-linecap: round; }
+
+/* Each open answer adds one length to the dog. */
+.sausage:has(details:nth-child(1)[open]) { --a: 1; }
+.sausage:has(details:nth-child(2)[open]) { --b: 1; }
+.sausage:has(details:nth-child(3)[open]) { --c: 1; }
+.sausage:has(details:nth-child(4)[open]) { --d: 1; }
+.sausage-dog { container-type: inline-size; display: flex; height: 150px; zoom: var(--dog, 1); }
+.sausage-dog svg { flex: none; overflow: visible; }
+.sausage-dog svg:first-child { margin-right: -1px; }
+.sausage-body { position: relative; z-index: 1; flex: none; width: calc((var(--a) + var(--b) + var(--c) + var(--d)) * (100cqw - 310px) / 4); height: 84px; margin-top: 31px; border-block: 6px solid var(--ink); background: var(--fur); transition: width 520ms cubic-bezier(.3, 1.5, .5, 1); }
+
+.sausage-list { position: relative; border-top: 6px solid var(--ink); }
+.sausage details { border-bottom: 2px solid var(--ink); }
+.sausage summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 18px; font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem); font-weight: 700; line-height: 1.25; list-style: none; cursor: pointer; }
+.sausage summary::-webkit-details-marker { display: none; }
+.sausage summary::after { content: ""; flex: none; width: 26px; height: 26px; background: linear-gradient(currentColor 0 0) center / 100% 5px no-repeat, linear-gradient(currentColor 0 0) center / 5px 100% no-repeat; transition: transform 260ms; }
+.sausage details[open] summary::after { background-size: 100% 5px, 0 0; transform: rotate(180deg); }
+.sausage summary:focus-visible { outline: 3px solid; outline-offset: 2px; }
+.sausage details p { margin: 0 0 22px; max-width: 52ch; font-size: 1.1875rem; line-height: 1.5; }
+@media (max-width: 600px) { .sausage { --dog: .72; } }
+
+@supports (interpolate-size: allow-keywords) { /* answers slide open where the browser can */
+  .sausage { interpolate-size: allow-keywords; }
+  .sausage details::details-content { height: 0; overflow: clip; transition: height 320ms cubic-bezier(.3, 1, .4, 1), content-visibility 320ms allow-discrete; }
+  .sausage details[open]::details-content { height: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .sausage-body, .sausage summary::after, .sausage details::details-content { transition: none; } }
+</style>
+<script src="../../scrollbar.js"></script>
+</body>
+</html>

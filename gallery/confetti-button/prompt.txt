@@ -1,0 +1,85 @@
+Add this piece to my website: Confetti button.
+A chunky button that throws paper confetti when something good happens.
+
+Put it on the button that finishes a booking, sign-up or order, unless I say otherwise.
+
+- Look at my project first. Use its framework, file layout, fonts and colours.
+- Replace the sample words and links with real ones from my site. Ask me for anything you cannot find, and do not invent facts.
+- Keep the accessibility and reduced motion parts of the code.
+- Check it at 375px and 1440px wide, by keyboard, and with reduced motion on.
+- If the motion-effects skill from Muzskills is installed, follow it too.
+
+What can be changed:
+- --face and --side set the button’s colour and its edge.
+- data-done is the text shown afterwards.
+- Start the confetti only after your real request has worked.
+
+HTML:
+```html
+<div class="party">
+  <button type="button" data-done="Seat saved"><span>Save my seat</span></button>
+  <span class="party-said" role="status"></span>
+</div>
+```
+
+CSS:
+```css
+.party { --face: #e02d55; --side: #96143a; --done: #1f9d61; --done-side: #0f6139; position: relative; display: inline-block; }
+.party button {
+  position: relative; z-index: 1; display: block; min-width: 9.6em; padding: .72em 1.3em; border: 0; border-radius: .7em; background: var(--face); color: #fff; font: inherit; font-size: clamp(1.25rem, 1rem + 1.4vw, 2rem); font-weight: 800; line-height: 1.2; cursor: pointer;
+  text-shadow: 0 1px 2px rgb(0 0 0 / .35); box-shadow: 0 .3em 0 var(--side), 0 .55em 1em rgb(0 0 0 / .25); transition: transform 90ms, box-shadow 90ms, background-color 160ms; -webkit-tap-highlight-color: transparent;
+}
+.party button:hover { transform: translateY(-.04em); box-shadow: 0 .34em 0 var(--side), 0 .65em 1.1em rgb(0 0 0 / .25); }
+.party button:active { transform: translateY(.24em); box-shadow: 0 .06em 0 var(--side), 0 .15em .3em rgb(0 0 0 / .25); }
+.party button:focus-visible { outline: 4px solid #1b1b2f; outline-offset: 6px; }
+.party.is-done button { --side: var(--done-side); background: var(--done); }
+.party-bit { position: absolute; left: 50%; top: 40%; pointer-events: none; }
+.party-said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .party button { transition: none; } }
+```
+
+JavaScript, to run after the HTML:
+```js
+document.querySelectorAll('.party').forEach((party) => {
+  const button = party.querySelector('button');
+  const label = button.querySelector('span');
+  const said = party.querySelector('.party-said');
+  const first = label.textContent;
+  const colours = ['#ffd23f', '#3fa7ff', '#ff4f6d', '#35c98a', '#9b6bff', '#ffffff'];
+  const shapes = ['50%', '2px', '2px']; // round, square, square
+
+  function throwConfetti(count = 46) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const reach = button.offsetWidth;
+    for (let i = 0; i < count; i++) {
+      const bit = document.createElement('i');
+      bit.className = 'party-bit';
+      bit.setAttribute('aria-hidden', 'true');
+      const size = 8 + Math.random() * 10;
+      bit.style.cssText = `width:${size}px;height:${size * (i % 3 ? .55 : 1)}px;border-radius:${shapes[i % 3]};background:${colours[i % colours.length]}`;
+      party.append(bit);
+      const angle = Math.PI * (1.08 + Math.random() * .84); // upwards, in a fan
+      const power = reach * (.5 + Math.random() * .75);
+      const x = Math.cos(angle) * power;
+      const y = Math.sin(angle) * power;
+      const spin = (Math.random() - .5) * 1400;
+      bit.animate([
+        { transform: 'translate(-50%, 0) scale(.3)', easing: 'cubic-bezier(.1, .8, .3, 1)' },
+        { transform: `translate(${x}px, ${y}px) rotate(${spin * .5}deg) rotateX(${spin}deg)`, offset: .38, easing: 'cubic-bezier(.5, 0, .9, .6)' },
+        { transform: `translate(${x * 1.35}px, ${y + reach * 1.3}px) rotate(${spin}deg) rotateX(${spin * 3}deg)`, opacity: 1, offset: .9 },
+        { transform: `translate(${x * 1.38}px, ${y + reach * 1.5}px) rotate(${spin}deg)`, opacity: 0 },
+      ], { duration: 1500 + Math.random() * 900 }).finished.then(() => bit.remove());
+    }
+  }
+
+  // Put your real request here, and only celebrate once it has worked.
+  button.addEventListener('click', () => {
+    const done = party.classList.toggle('is-done');
+    label.textContent = done ? button.dataset.done : first;
+    said.textContent = done ? button.dataset.done : 'Cancelled';
+    if (done) throwConfetti();
+  });
+});
+```
+
+From https://muz-mk7.github.io/muzskills-site/gallery/confetti-button/ (MIT licence)

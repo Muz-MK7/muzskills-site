@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Icon dock preview</title>
+<style>
+/* Preview only: the font and the page around the piece. */
+@font-face { font-family: "Figtree"; src: url("../../examples/hungrybox/fonts/figtree.woff2") format("woff2"); font-weight: 300 900; }
+body { margin: 0; font: 400 1rem/1.5 "Figtree", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+</style>
+</head>
+<body>
+<style>
+body { position: relative; display: grid; place-items: end center; min-height: 100vh; padding: 20px 8px clamp(40px, 16vh, 130px); box-sizing: border-box; overflow: hidden; background: #f7b7c5; }
+.hills { position: absolute; inset: 0; width: 100%; height: 100%; }
+.dock { z-index: 1; }
+</style>
+<svg class="hills" viewBox="0 0 1200 750" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="820" cy="250" r="110" fill="#fff1b8"/><path d="M0 470q200-170 420-40t420-60 360 40v340H0z" fill="#e5759a"/><path d="M0 560q260-120 560-10t640-50v250H0z" fill="#a84b8a"/><path d="M0 650q320-90 640-10t560-30v140H0z" fill="#5b2a6e"/></svg>
+<nav class="dock" aria-label="Tools">
+  <a href="#notes" style="--tile:#ffd23f"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 9h22v24l-7 7H13z" fill="#fff"/><path d="M28 40v-7h7M18 18h12M18 25h8" fill="none"/></svg><span>Notes</span></a>
+  <a href="#mail" style="--tile:#ff6f59"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 14h32v21H8z" fill="#fff"/><path d="M8 15l16 12 16-12" fill="none"/></svg><span>Mail</span></a>
+  <a href="#photos" style="--tile:#5bc8af"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 11h32v27H8z" fill="#fff"/><path d="M8 34l10-11 8 8 5-5 9 9" fill="none"/><circle cx="31" cy="19" r="3" fill="#ffd23f"/></svg><span>Photos</span></a>
+  <a href="#music" style="--tile:#b79cf7"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M19 34V13l17-4v21" fill="none"/><circle cx="14" cy="34" r="5" fill="#fff"/><circle cx="31" cy="30" r="5" fill="#fff"/></svg><span>Music</span></a>
+  <a href="#maps" style="--tile:#8ed081"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 41S11 28 11 19a13 13 0 0 1 26 0c0 9-13 22-13 22z" fill="#fff"/><circle cx="24" cy="19" r="5" fill="#ff6f59"/></svg><span>Maps</span></a>
+  <a href="#timer" style="--tile:#6fb1fc"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="26" r="14" fill="#fff"/><path d="M24 26v-8M20 7h8M24 7v5" fill="none"/></svg><span>Timer</span></a>
+</nav>
+
+<style>
+.dock { --base: clamp(42px, 12vw, 64px); --ink: #1b1b2f; display: inline-flex; align-items: flex-end; gap: clamp(4px, 1.4vw, 10px); box-sizing: border-box; height: calc(var(--base) + 24px); padding: 12px; border-radius: 26px; background: rgb(255 255 255 / .82); box-shadow: 0 18px 40px rgb(27 27 47 / .25); }
+.dock a {
+  --size: var(--base); position: relative; display: grid; place-items: center; width: var(--size); height: var(--size);
+  border-radius: 26%; background: var(--tile); color: var(--ink); text-decoration: none; transition: width 120ms ease-out, height 120ms ease-out;
+}
+.dock svg { width: 72%; height: 72%; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.dock span { position: absolute; bottom: calc(100% + 10px); padding: 5px 12px; border-radius: 9px; background: var(--ink); color: #fff; font-size: .9375rem; font-weight: 600; line-height: 1.4; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 120ms; }
+.dock a:hover span, .dock a:focus-visible span { opacity: 1; }
+.dock a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.dock a:active svg { transform: translateY(2px); }
+@media (prefers-reduced-motion: reduce) { .dock a, .dock span { transition: none; } }
+</style>
+
+<script>
+// Only for a mouse or trackpad. On a phone the icons stay one size.
+if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.querySelectorAll('.dock').forEach((dock) => {
+    const grow = .75; // the nearest icon gets 75% bigger
+    const reach = 190; // how far the effect spreads, in pixels
+    const icons = [...dock.children];
+    let centres = [];
+    let base = 0;
+    dock.addEventListener('pointerenter', () => {
+      base = icons[0].offsetWidth;
+      centres = icons.map((icon) => { const box = icon.getBoundingClientRect(); return box.left + box.width / 2; });
+    });
+    dock.addEventListener('pointermove', (event) => icons.forEach((icon, i) => {
+      const near = Math.max(0, 1 - Math.abs(event.clientX - centres[i]) / reach);
+      icon.style.setProperty('--size', `${base * (1 + grow * Math.sin((near * Math.PI) / 2) ** 2)}px`);
+    }));
+    dock.addEventListener('pointerleave', () => icons.forEach((icon) => icon.style.removeProperty('--size')));
+  });
+}
+</script>
+<script src="../../scrollbar.js"></script>
+</body>
+</html>

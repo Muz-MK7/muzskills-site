@@ -1,0 +1,21 @@
+.torch {
+  --night: #060b16; --beam: clamp(150px, 20vw, 250px); /* size of the light */
+  position: relative; isolation: isolate; overflow: clip; box-sizing: border-box; display: grid; align-items: center; min-height: 100vh;
+  padding: 40px clamp(20px, 5vw, 72px); background: var(--night); color: #fff; touch-action: pan-y;
+}
+.torch-scene, .torch-dark { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; }
+.torch-dark {
+  background: var(--night); opacity: .94; transition: opacity 700ms;
+  -webkit-mask: radial-gradient(circle at var(--x, 67%) var(--y, 74%), transparent calc(var(--beam) * .55), #000 var(--beam));
+  mask: radial-gradient(circle at var(--x, 67%) var(--y, 74%), transparent calc(var(--beam) * .55), #000 var(--beam));
+}
+.torch.is-lit .torch-dark { opacity: 0; }
+.torch-text { max-width: 560px; }
+.torch h1 { margin: 0; font-size: clamp(2.5rem, 1.3rem + 4.6vw, 5rem); line-height: 1; letter-spacing: -.01em; text-wrap: balance; }
+.torch p { margin: 20px 0 28px; max-width: 34ch; font-size: 1.25rem; line-height: 1.45; }
+.torch a, .torch button { display: inline-block; box-sizing: border-box; margin: 0 8px 10px 0; padding: 14px 26px; border: 2px solid #ffd85c; border-radius: 12px; background: #ffd85c; color: #151002; font: inherit; font-size: 1.0625rem; font-weight: 700; line-height: 1.4; text-decoration: none; cursor: pointer; }
+.torch button { background: #060b16; color: #fff; }
+.torch button[hidden] { display: none; }
+.torch :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+@media (max-width: 760px) { .torch { align-items: start; } .torch-scene { left: calc(50% - 107vh); width: 160vh; } .torch-dark { --x: 50%; --y: 80%; } }
+@media (prefers-reduced-motion: reduce) { .torch-dark { transition: none; } }

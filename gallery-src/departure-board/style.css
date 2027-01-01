@@ -1,0 +1,13 @@
+.board { --frame: #20242b; --flap: #0c0e12; --ink: #ffd23f; box-sizing: border-box; container-type: inline-size; width: 100%; max-width: 1040px; padding: clamp(14px, 3vw, 36px); border-radius: 20px; background: var(--frame); color: #fff; }
+.board * { box-sizing: border-box; }
+.board h2 { margin: 0 0 18px; font-size: clamp(1.25rem, 4cqw, 2.25rem); line-height: 1.1; }
+.board table { --cell: calc((100cqw - 2 * 2.6cqw) / 16.6); border-collapse: collapse; width: 100%; }
+.board th { padding: 0 0 8px; text-align: left; font-size: clamp(.8125rem, 2cqw, 1rem); font-weight: 600; color: #c9ced8; }
+.board td { padding: 0 0 clamp(4px, 1cqw, 10px); font: 700 calc(var(--cell) * .92)/1 ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace; color: var(--ink); white-space: nowrap; }
+.board button { min-height: 48px; margin-top: 14px; padding: 10px 24px; border: 0; border-radius: 12px; background: var(--ink); color: #14161a; font: inherit; font-weight: 700; cursor: pointer; }
+.board button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.board-flap { position: relative; display: inline-block; width: calc(var(--cell) * .92); height: calc(var(--cell) * 1.36); margin-right: calc(var(--cell) * .08); border-radius: 12%/8%; background: var(--flap); perspective: 240px; vertical-align: top; }
+.board-flap i { position: absolute; inset: 0; display: grid; place-items: center; font-style: normal; background: inherit; border-radius: inherit; backface-visibility: hidden; }
+.board-flap i:nth-child(odd) { clip-path: inset(0 0 calc(50% + .5px) 0); } /* top halves */
+.board-flap i:nth-child(even) { clip-path: inset(calc(50% + .5px) 0 0 0); } /* bottom halves */
+.board-spoken { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

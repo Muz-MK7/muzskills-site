@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Harbour hero preview</title>
+<style>
+/* Preview only: the font and the page around the piece. */
+@font-face { font-family: "Anton"; src: url("../../fonts/anton.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "Figtree"; src: url("../../examples/hungrybox/fonts/figtree.woff2") format("woff2"); font-weight: 300 900; }
+body { margin: 0; font: 400 1rem/1.5 "Figtree", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+h1, h2, .reveal p { font-family: "Anton"; font-weight: 400; }
+</style>
+</head>
+<body>
+<section class="harbour">
+  <h1>Fresh fish, off the boat at six</h1>
+  <p>Caught last night, sold on the quay until it runs out.</p>
+  <a class="harbour-button" href="#today">See today’s catch</a>
+  <svg class="harbour-scene" viewBox="0 0 1200 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <circle class="harbour-sun" cx="860" cy="170" r="120" fill="#ffdf6b"/>
+    <path class="harbour-wave" d="M-200 270q50-26 100 0t100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0v90H-200z" fill="#0e7490"/>
+    <g class="harbour-boat" stroke="#082f49" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M560 96v130M566 104l120 96H566z" fill="#fff"/><path d="M430 226h330l-52 82H486z" fill="#e0321f"/><path d="M500 226v-46h52v46" fill="#fff"/><path d="M560 96l34-12-34-12z" fill="#ffdf6b"/><path d="M468 256h272" stroke="#fff"/>
+    </g>
+    <path class="harbour-wave harbour-near" d="M-200 312q50-26 100 0t100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0v60H-200z" fill="#155e75"/>
+  </svg>
+</section>
+
+<style>
+.harbour {
+  --sky: #86d4f7; --ink: #082f49; --button: #b3200f; --scene: clamp(310px, 34vw, 430px); /* height of the sea */
+  position: relative; isolation: isolate; overflow: clip; box-sizing: border-box; min-height: 100vh;
+  padding: clamp(40px, 7vw, 88px) clamp(20px, 5vw, 72px) calc(var(--scene) * .86); background: var(--sky); color: var(--ink);
+}
+.harbour h1 { margin: 0; max-width: 13ch; font-size: clamp(2.5rem, 1.2rem + 5.4vw, 5.75rem); line-height: .98; letter-spacing: -.02em; text-wrap: balance; }
+.harbour p { margin: 18px 0 0; max-width: 40ch; font-size: 1.25rem; line-height: 1.45; }
+.harbour-button { display: inline-block; margin-top: 26px; padding: 15px 28px; border-radius: 12px; background: var(--button); color: #fff; font-size: 1.125rem; font-weight: 700; text-decoration: none; }
+.harbour-button:hover { background: #8f1709; }
+.harbour-button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.harbour-scene { position: absolute; inset: auto 0 0; z-index: -1; display: block; width: 100%; height: var(--scene); overflow: visible; }
+
+/* The boat sails in once and settles, so nothing keeps moving while people read. */
+@media (prefers-reduced-motion: no-preference) {
+  .harbour-boat { animation: harbour-sail 4s cubic-bezier(.2, .7, .2, 1) backwards, harbour-rock 1.33s ease-in-out 3 alternate; transform-origin: 595px 290px; transform-box: view-box; }
+  .harbour-sun { animation: harbour-rise 2.4s cubic-bezier(.2, .7, .2, 1) backwards; }
+  .harbour-wave { animation: harbour-drift 4.4s cubic-bezier(.2, .6, .3, 1) backwards; }
+  .harbour-near { animation-name: harbour-drift-back; }
+}
+@keyframes harbour-sail { from { translate: -820px 0; } }
+@keyframes harbour-rock { from { rotate: -3deg; } 50% { rotate: 2.5deg; } to { rotate: 0deg; } }
+@keyframes harbour-rise { from { transform: translateY(190px); } }
+@keyframes harbour-drift { from { transform: translateX(-180px); } }
+@keyframes harbour-drift-back { from { transform: translateX(180px); } }
+</style>
+<script src="../../scrollbar.js"></script>
+</body>
+</html>

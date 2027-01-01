@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Giant name footer preview</title>
+<style>
+/* Preview only: the font and the page around the piece. */
+@font-face { font-family: "National Park"; src: url("../../fonts/national-park.woff2") format("woff2"); font-weight: 200 800; }
+body { margin: 0; font: 400 1rem/1.5 "National Park", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+</style>
+</head>
+<body>
+<style>.stage { display: grid; align-content: center; gap: 16px; min-height: 80vh; padding: 40px clamp(20px, 5vw, 72px); background: #d8f0c2; color: #2c0c3d; } .stage h2, .stage p { margin: 0; } .stage h2 { font-size: clamp(2rem, 6vw, 4.5rem); line-height: 1; } .stage p { font-size: 1.25rem; }</style>
+<section class="stage"><h2>Mangoes are back</h2><p>Scroll down to the footer.</p></section>
+<footer class="giant">
+  <div class="giant-text">
+    <p class="giant-lead">Ripe fruit, by bike, before lunch.</p>
+    <nav aria-label="Footer">
+      <a href="#boxes">Fruit boxes</a>
+      <a href="#offices">For offices</a>
+      <a href="#season">In season</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <p class="giant-legal">© Papaya <a href="#privacy">Privacy</a> <a href="#terms">Terms</a></p>
+  </div>
+  <!-- One span for each letter of your name. --n is how many letters there are. -->
+  <div class="giant-name" style="--n:6" aria-hidden="true"><span>P</span><span>A</span><span>P</span><span>A</span><span>Y</span><span>A</span></div>
+</footer>
+
+<style>
+.giant { --paper: #ff8b3d; --ink: #2c0c3d; --name: #2c0c3d; position: relative; overflow: clip; container-type: inline-size; background: var(--paper); color: var(--ink); }
+.giant-text { display: grid; grid-template-columns: 1fr auto; gap: 24px 48px; padding: clamp(36px, 5vw, 72px) clamp(20px, 4vw, 56px) clamp(24px, 4vw, 56px); }
+.giant-lead { margin: 0; max-width: 13ch; font-size: clamp(2rem, 1.2rem + 2.8vw, 3.5rem); font-weight: 700; line-height: 1.02; text-wrap: balance; }
+.giant nav { display: grid; justify-items: start; font-size: 1.125rem; }
+.giant a { display: inline-block; padding-block: 8px; color: inherit; text-underline-offset: .25em; }
+.giant a:hover { text-decoration-thickness: 3px; }
+.giant a:focus-visible { outline: 3px solid; outline-offset: 2px; }
+.giant-legal { grid-column: 1 / -1; margin: 0; font-size: .9375rem; }
+.giant-legal a { margin-left: 16px; }
+.giant-name { --size: calc(148cqw / var(--n)); display: flex; justify-content: space-between; padding-inline: 2.5cqw; overflow: clip; color: var(--name); font-size: var(--size); font-weight: 800; line-height: .74; user-select: none; }
+.giant-name span { display: block; padding-top: .06em; margin-bottom: -.03em; }
+@media (max-width: 640px) { .giant-text { grid-template-columns: 1fr; } }
+
+/* The letters climb up one after another as the footer scrolls in. Elsewhere they are already there. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .giant { view-timeline: --giant block; }
+    .giant-name span { --i: 0; animation: giant-up cubic-bezier(.2, .9, .3, 1.15) both; animation-timeline: --giant; animation-range: entry calc(38% + var(--i) * 5%) entry calc(68% + var(--i) * 5%); }
+    .giant-name span:nth-child(2) { --i: 1; } .giant-name span:nth-child(3) { --i: 2; } .giant-name span:nth-child(4) { --i: 3; }
+    .giant-name span:nth-child(5) { --i: 4; } .giant-name span:nth-child(6) { --i: 5; } .giant-name span:nth-child(n+7) { --i: 6; }
+  }
+}
+@keyframes giant-up { from { transform: translateY(112%) rotate(9deg); } }
+</style>
+<script src="../../scrollbar.js"></script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+Add this piece to my website: Departure board.
+A station board that flips through letters to reach each new line.
+
+Put it where the page shows times, dates, scores or other short facts, unless I say otherwise.
+
+- Look at my project first. Use its framework, file layout, fonts and colours.
+- Replace the sample words and links with real ones from my site. Ask me for anything you cannot find, and do not invent facts.
+- Keep the accessibility and reduced motion parts of the code.
+- Check it at 375px and 1440px wide, by keyboard, and with reduced motion on.
+- If the motion-effects skill from Muzskills is installed, follow it too.
+
+What can be changed:
+- The first screen comes from the table. The next screens are in pages, at the top of the script.
+- data-len sets how many flaps a column has.
+- Use capital letters, numbers and simple punctuation.
+
+HTML:
+```html
+<section class="board" aria-labelledby="board-title">
+  <h2 id="board-title">Night trains</h2>
+  <table>
+    <thead><tr><th scope="col">Time</th><th scope="col">To</th><th scope="col">Track</th></tr></thead>
+    <!-- data-len is how many flaps the column has -->
+    <tbody>
+      <tr><td data-len="5">21:45</td><td data-len="9">OSLO</td><td data-len="2">4</td></tr>
+      <tr><td data-len="5">22:10</td><td data-len="9">LISBON</td><td data-len="2">11</td></tr>
+      <tr><td data-len="5">22:38</td><td data-len="9">VIENNA</td><td data-len="2">7</td></tr>
+      <tr><td data-len="5">23:05</td><td data-len="9">MARSEILLE</td><td data-len="2">2</td></tr>
+    </tbody>
+  </table>
+  <button type="button" hidden>Next trains</button>
+</section>
+```
+
+CSS:
+```css
+.board { --frame: #20242b; --flap: #0c0e12; --ink: #ffd23f; box-sizing: border-box; container-type: inline-size; width: 100%; max-width: 1040px; padding: clamp(14px, 3vw, 36px); border-radius: 20px; background: var(--frame); color: #fff; }
+.board * { box-sizing: border-box; }
+.board h2 { margin: 0 0 18px; font-size: clamp(1.25rem, 4cqw, 2.25rem); line-height: 1.1; }
+.board table { --cell: calc((100cqw - 2 * 2.6cqw) / 16.6); border-collapse: collapse; width: 100%; }
+.board th { padding: 0 0 8px; text-align: left; font-size: clamp(.8125rem, 2cqw, 1rem); font-weight: 600; color: #c9ced8; }
+.board td { padding: 0 0 clamp(4px, 1cqw, 10px); font: 700 calc(var(--cell) * .92)/1 ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace; color: var(--ink); white-space: nowrap; }
+.board button { min-height: 48px; margin-top: 14px; padding: 10px 24px; border: 0; border-radius: 12px; background: var(--ink); color: #14161a; font: inherit; font-weight: 700; cursor: pointer; }
+.board button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.board-flap { position: relative; display: inline-block; width: calc(var(--cell) * .92); height: calc(var(--cell) * 1.36); margin-right: calc(var(--cell) * .08); border-radius: 12%/8%; background: var(--flap); perspective: 240px; vertical-align: top; }
+.board-flap i { position: absolute; inset: 0; display: grid; place-items: center; font-style: normal; background: inherit; border-radius: inherit; backface-visibility: hidden; }
+.board-flap i:nth-child(odd) { clip-path: inset(0 0 calc(50% + .5px) 0); } /* top halves */
+.board-flap i:nth-child(even) { clip-path: inset(calc(50% + .5px) 0 0 0); } /* bottom halves */
+.board-spoken { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+```
+
+JavaScript, to run after the HTML:
+```js
+document.querySelectorAll('.board').forEach((board) => {
+  const pages = [
+    [['21:45', 'OSLO', '4'], ['22:10', 'LISBON', '11'], ['22:38', 'VIENNA', '7'], ['23:05', 'MARSEILLE', '2']],
+    [['23:20', 'PRAGUE', '9'], ['23:47', 'EDINBURGH', '1'], ['00:12', 'TURIN', '6'], ['00:40', 'HAMBURG', '12']],
+    [['01:05', 'MILAN', '3'], ['01:30', 'KRAKOW', '8'], ['02:15', 'BRUSSELS', '10'], ['04:50', 'SEVILLE', '5']],
+  ];
+  const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+  // Turn one flap over to a new letter.
+  async function turn(flap, letter) {
+    const [topNext, lowNow, topNow, lowNext] = flap.children;
+    topNext.textContent = lowNext.textContent = letter;
+    topNow.textContent = lowNow.textContent = flap.dataset.letter;
+    flap.dataset.letter = letter;
+    if (!calm.matches) {
+      lowNext.style.visibility = 'hidden';
+      await topNow.animate([{ transform: 'rotateX(0)' }, { transform: 'rotateX(-90deg)' }], { duration: 55, easing: 'ease-in', fill: 'forwards' }).finished;
+      lowNext.style.visibility = '';
+      await lowNext.animate([{ transform: 'rotateX(90deg)' }, { transform: 'rotateX(0)' }], { duration: 55, easing: 'ease-out' }).finished;
+    }
+    topNow.textContent = lowNow.textContent = letter;
+    topNow.getAnimations().forEach((animation) => animation.cancel());
+  }
+
+  // Replace a cell's text with flaps. Screen readers get the plain text instead.
+  const cells = [...board.querySelectorAll('td')].map((cell) => {
+    const spoken = Object.assign(document.createElement('span'), { className: 'board-spoken', textContent: cell.textContent });
+    const flaps = document.createElement('span');
+    flaps.setAttribute('aria-hidden', 'true');
+    for (let i = 0; i < Number(cell.dataset.len); i++) {
+      const flap = document.createElement('span');
+      flap.className = 'board-flap';
+      flap.dataset.letter = ' ';
+      flap.innerHTML = '<i></i><i></i><i></i><i></i>';
+      flaps.append(flap);
+    }
+    const text = cell.textContent;
+    cell.replaceChildren(spoken, flaps);
+    return { spoken, flaps: [...flaps.children], text };
+  });
+
+  async function show(cell, text, wait) {
+    cell.spoken.textContent = text;
+    if (!calm.matches) await new Promise((done) => setTimeout(done, wait));
+    await Promise.all(cell.flaps.map(async (flap, i) => {
+      const letter = text[i] || ' ';
+      if (flap.dataset.letter === letter) return;
+      const extra = calm.matches ? 0 : 3 + (i % 5);
+      for (let n = 0; n < extra; n++) await turn(flap, letters[Math.floor(Math.random() * letters.length)]);
+      await turn(flap, letter);
+    }));
+  }
+  const showAll = (texts) => Promise.all(cells.map((cell, i) => show(cell, texts[i], Math.floor(i / 3) * 140)));
+
+  let page = 0;
+  let busy = showAll(cells.map((cell) => cell.text));
+  const button = board.querySelector('button');
+  button.hidden = false;
+  button.addEventListener('click', () => {
+    page = (page + 1) % pages.length;
+    const texts = pages[page].flat();
+    busy = busy.then(() => showAll(texts));
+  });
+});
+```
+
+From https://muz-mk7.github.io/muzskills-site/gallery/departure-board/ (MIT licence)

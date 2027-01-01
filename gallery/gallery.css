@@ -1,0 +1,76 @@
+/* The gallery. Colours, type and buttons come from ../styles.css. */
+.hide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.gallery.wrap { padding-block: clamp(36px, 5vw, 72px) clamp(72px, 9vw, 120px); }
+.gallery-head { display: grid; grid-template-columns: 7fr 5fr; gap: 12px clamp(32px, 6vw, 96px); align-items: end; }
+.gallery-head h1 { max-width: 13ch; font-size: clamp(2.5rem, 1.3rem + 5vw, 5.5rem); line-height: .96; }
+.gallery-head .lead { margin-block: 0 6px; }
+@media (max-width: 860px) { .gallery-head { grid-template-columns: 1fr; gap: 20px; } }
+
+.filters { display: none; flex-wrap: wrap; gap: 8px; margin-top: clamp(28px, 4vw, 48px); }
+.js .filters { display: flex; }
+.filters button, .sizes button, .restart, .preview-bar a { min-height: 44px; padding: 9px 18px; border: 0; border-radius: 12px; background: rgb(244 245 236 / .6); color: var(--ink); font: 600 1rem/26px var(--body); text-decoration: none; cursor: pointer; }
+.filters [aria-pressed="true"], .sizes [aria-pressed="true"] { background: var(--pine); color: #fff; }
+@media (hover: hover) { .filters [aria-pressed="false"]:hover, .restart:hover, .sizes [aria-pressed="false"]:hover, .preview-bar a:hover { background: #fff; } }
+
+.pieces { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(36px, 4vw, 56px) clamp(16px, 2vw, 28px); margin-top: 28px; }
+.shot { position: relative; display: block; overflow: clip; border-radius: 22px; background: var(--pine); aspect-ratio: 8 / 5; }
+.shot img, .shot video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.shot video { opacity: 0; }
+.shot.is-playing video { opacity: 1; }
+.entry-foot { display: flex; align-items: start; justify-content: space-between; gap: 12px 24px; margin-top: 16px; }
+.entry h3 { font-size: clamp(1.5rem, 1.2rem + .9vw, 2rem); line-height: 1.1; letter-spacing: -.01em; }
+.entry h3 a { text-decoration: none; }
+.entry h3 a:hover { text-decoration: underline; }
+.entry p { margin-top: 6px; max-width: 42ch; color: #29443a; }
+.entry .button { flex: none; }
+@media (max-width: 1000px) { .entry-foot { flex-direction: column; } }
+@media (max-width: 680px) { .pieces { grid-template-columns: 1fr; } }
+
+/* One piece */
+.piece.wrap { padding-block: clamp(20px, 2.5vw, 36px) clamp(64px, 8vw, 112px); }
+.piece-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px 48px; }
+.back a { display: inline-block; padding-block: 10px; font-weight: 600; }
+.piece .lead { margin-block: 12px 0; }
+.piece-copy { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: min(100%, 400px); }
+.piece-copy p { grid-column: 1 / -1; font-size: .9375rem; line-height: 1.45; color: #29443a; }
+.preview { margin-top: 28px; padding: 12px; border-radius: 26px; background: var(--plate); box-shadow: 0 24px 50px -24px rgb(18 54 43 / .55); }
+.preview-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
+.preview-bar p { margin-left: 10px; font-size: .9375rem; color: var(--soft); }
+.sizes { display: flex; gap: 4px; padding: 0; }
+.sizes button, .restart, .preview-bar a { background: #e3e8dd; }
+.restart { margin-left: auto; }
+html:not(.js) :is(.sizes, .restart, .tabs, .copy-prompt, .copy-code, .copy-file, .copy-text) { display: none; }
+.preview-area { overflow: clip; border-radius: 16px; background: #cbd6cc; }
+.preview iframe { display: block; width: 100%; height: clamp(500px, 74vh, 780px); margin-inline: auto; border: 0; background: #fff; }
+@media (max-width: 620px) { .sizes { display: none; } .preview-bar p { order: 3; width: 100%; margin: 0 6px; } .restart { margin-left: 0; } }
+
+.piece-body { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px clamp(32px, 5vw, 80px); align-items: start; margin-top: clamp(48px, 6vw, 80px); }
+.piece-body h2 { font-size: 1.75rem; line-height: 1.15; }
+@media (max-width: 900px) { .piece-body { grid-template-columns: 1fr; } }
+.tabs { display: flex; gap: 4px; margin-top: 18px; }
+.tabs button { min-height: 46px; padding: 10px 20px; border: 0; border-radius: 12px 12px 0 0; background: rgb(18 54 43 / .12); color: var(--ink); font: 600 1rem/26px var(--body); cursor: pointer; }
+.tabs [aria-selected="true"] { background: var(--pine); color: #fff; }
+.file { position: relative; border-radius: 0 16px 16px 16px; background: var(--pine); color: #e6f1ea; --focus: var(--lamp); }
+.file + .file { margin-top: 16px; }
+.file[hidden] + .file { margin-top: 0; }
+.file pre { max-height: 560px; padding: 72px 22px 22px; overflow: auto; border-radius: inherit; font: .875rem/1.6 var(--mono); tab-size: 2; }
+.file code { font: inherit; overflow-wrap: normal; white-space: pre; }
+.copy-file { position: absolute; right: 24px; top: 12px; z-index: 1; min-height: 44px; padding-block: 9px; font-size: 1rem; }
+.code-note { margin-top: 14px; font-size: .9375rem; color: #29443a; }
+.notes ul { display: grid; gap: 10px; margin: 14px 0 36px; padding-left: 1.1em; list-style: disc; }
+.notes li::marker { color: var(--signal); }
+.notes > p { margin: 14px 0 16px; }
+.notes > p + h2 { margin-top: 36px; }
+.notes q { font-weight: 700; }
+
+.more { background: var(--plate); }
+.more .shot { box-shadow: 0 0 0 1px var(--hair); }
+.brand { background: var(--pine); color: #fff; --focus: var(--lamp); }
+.brand .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 64px; align-items: center; }
+.brand p { margin-bottom: 24px; font-size: 1.1875rem; }
+.brand .command { --focus: var(--ink); }
+@media (max-width: 860px) { .brand .wrap { grid-template-columns: 1fr; } }
+
+.said { position: fixed; left: 50%; bottom: 24px; z-index: 40; width: max-content; max-width: calc(100vw - 32px); padding: 12px 22px; border-radius: 14px; background: var(--ink); color: #fff; font-weight: 600; opacity: 0; transform: translate(-50%, 12px); pointer-events: none; transition: opacity 160ms, transform 220ms var(--out); }
+.said.is-on { opacity: 1; transform: translate(-50%, 0); }
+@media (prefers-reduced-motion: reduce) { .said { transition: none; } }

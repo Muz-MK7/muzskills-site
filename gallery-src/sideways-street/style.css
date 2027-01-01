@@ -1,0 +1,28 @@
+.street { --sky: #bfe3ff; --ink: #241a1a; --road: #4a4550; --shop: clamp(210px, 54vh, 440px); background: var(--sky); color: var(--ink); }
+.street * { box-sizing: border-box; }
+.street .o { stroke: var(--ink); stroke-width: 6; stroke-linejoin: round; }
+.street-pin { position: relative; display: grid; grid-template: auto 1fr / minmax(0, 1fr); min-height: 100vh; padding-bottom: 92px; overflow: clip; background: linear-gradient(transparent calc(100% - 92px), var(--ink) 0 calc(100% - 86px), var(--road) 0); }
+.street h2 { margin: 0; padding: clamp(20px, 4vh, 44px) clamp(20px, 5vw, 72px) 12px; font-size: clamp(1.875rem, 1rem + 3.4vw, 4rem); line-height: 1; text-wrap: balance; }
+.street-view { align-self: end; overflow-x: auto; }
+.street-row { display: flex; align-items: end; gap: 28px; width: max-content; margin: 0; padding: 0 clamp(20px, 5vw, 72px); list-style: none; }
+.street-row li { position: relative; display: grid; width: calc(var(--shop) * .913); }
+.street-row li > svg { display: block; width: 100%; order: 3; }
+.street h3 { margin: 0; font-size: clamp(1.5rem, 1.2rem + 1vw, 2.25rem); line-height: 1.1; }
+.street-row p { margin: 2px 0 12px; font-size: 1rem; }
+.street-van { position: absolute; left: clamp(20px, 12vw, 200px); bottom: 14px; width: clamp(130px, 17vw, 210px); overflow: visible; pointer-events: none; }
+.street-wheel { transform-box: fill-box; transform-origin: 50% 50%; }
+
+/* Scrolling down drives along the street. Elsewhere, people swipe the row sideways. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (min-height: 480px) {
+    .street { height: 380vh; view-timeline: --street block; }
+    .street-pin { position: sticky; top: 0; height: 100vh; }
+    .street-view { overflow: visible; }
+    .street-row { animation: street-drive linear both; animation-timeline: --street; animation-range: contain; }
+    .street-wheel { animation: street-spin linear both; animation-timeline: --street; animation-range: contain; }
+    .street-van { animation: street-van linear both; animation-timeline: --street; animation-range: contain; }
+  }
+}
+@keyframes street-drive { to { transform: translateX(calc(100vw - 100%)); } }
+@keyframes street-spin { to { transform: rotate(1800deg); } }
+@keyframes street-van { to { transform: translateX(46vw); } }

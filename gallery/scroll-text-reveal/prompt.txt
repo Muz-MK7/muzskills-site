@@ -1,0 +1,61 @@
+Add this piece to my website: Scroll text reveal.
+One big sentence that fills with colour, word by word, as you scroll.
+
+Put it between two sections, for one sentence that matters, unless I say otherwise.
+
+- Look at my project first. Use its framework, file layout, fonts and colours.
+- Replace the sample words and links with real ones from my site. Ask me for anything you cannot find, and do not invent facts.
+- Keep the accessibility and reduced motion parts of the code.
+- Check it at 375px and 1440px wide, by keyboard, and with reduced motion on.
+- If the motion-effects skill from Muzskills is installed, follow it too.
+
+What can be changed:
+- Keep it to one sentence of about 10 to 20 words.
+- --paper and --ink set the colours.
+- 260vh is the scroll length. A bigger number reveals the words more slowly.
+
+HTML:
+```html
+<section class="reveal">
+  <p>We bake at four so the bread is still warm when you walk past on your way to work.</p>
+</section>
+```
+
+CSS:
+```css
+.reveal { --paper: #5b0f1d; --ink: #ffc9d6; background: var(--paper); color: var(--ink); }
+.reveal p { box-sizing: border-box; margin: 0 auto; padding: 48px clamp(20px, 6vw, 88px); max-width: 1320px; font-size: clamp(2.25rem, 1rem + 6.2vw, 6.5rem); line-height: 1.02; letter-spacing: 0; text-wrap: balance; }
+.reveal.is-ready { height: 260vh; }
+.reveal.is-ready p { position: sticky; top: 0; display: grid; align-content: center; min-height: 100vh; }
+.reveal span span { opacity: .22; transition: opacity 260ms; }
+.reveal span .is-read { opacity: 1; }
+```
+
+JavaScript, to run after the HTML:
+```js
+// Works on plain text. Links or bold text inside the paragraph would be lost.
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.querySelectorAll('.reveal').forEach((section) => {
+    const line = document.createElement('span');
+    const words = section.querySelector('p').textContent.trim().split(/\s+/).map((word) => Object.assign(document.createElement('span'), { textContent: word }));
+    line.append(...words.flatMap((word, i) => (i ? [' ', word] : [word])));
+    section.querySelector('p').replaceChildren(line);
+    section.classList.add('is-ready');
+
+    let queued = false;
+    const update = () => {
+      queued = false;
+      const box = section.getBoundingClientRect();
+      const progress = -box.top / (box.height - innerHeight); // 0 when it sticks, 1 when it lets go
+      const read = (progress * 1.25 + .06) * words.length; // finishes early, so the whole line can be read
+      words.forEach((word, i) => word.classList.toggle('is-read', i < read));
+    };
+    const request = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+    addEventListener('scroll', request, { passive: true });
+    addEventListener('resize', request);
+    update();
+  });
+}
+```
+
+From https://muz-mk7.github.io/muzskills-site/gallery/scroll-text-reveal/ (MIT licence)

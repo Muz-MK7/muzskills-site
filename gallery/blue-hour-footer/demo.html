@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Blue hour footer preview</title>
+<style>
+/* Preview only: the font and the page around the piece. */
+@font-face { font-family: "National Park"; src: url("../../fonts/national-park.woff2") format("woff2"); font-weight: 200 800; }
+body { margin: 0; font: 400 1rem/1.5 "National Park", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+</style>
+</head>
+<body>
+<style>.stage { display: grid; align-content: center; gap: 16px; min-height: 80vh; padding: 40px clamp(20px, 5vw, 72px); background: #f3e9dc; color: #1b2a60; } .stage h2, .stage p { margin: 0; } .stage h2 { font-size: clamp(2rem, 6vw, 4.5rem); line-height: 1; } .stage p { font-size: 1.25rem; }</style>
+<section class="stage"><h2>Nine stops, one river</h2><p>Scroll down to the footer.</p></section>
+<footer class="dusk">
+  <div class="dusk-text">
+    <p class="dusk-lead">The last tram leaves at ten past twelve.</p>
+    <nav aria-label="Footer">
+      <a href="#times">Times</a>
+      <a href="#tickets">Tickets</a>
+      <a href="#map">Map</a>
+      <a href="#lost">Lost property</a>
+    </nav>
+    <p class="dusk-legal">© Lantern Line <a href="#privacy">Privacy</a> <a href="#terms">Terms</a></p>
+  </div>
+  <div class="dusk-art" aria-hidden="true">
+    <svg viewBox="0 0 1200 340" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <pattern id="dusk-a" width="44" height="52" patternUnits="userSpaceOnUse"><path d="M4 5h5v8H4zM36 43h5v7h-5z" fill="#ffd38a"/></pattern>
+        <pattern id="dusk-b" width="44" height="52" patternUnits="userSpaceOnUse"><path d="M26 5h5v8h-5zM4 31h5v8H4z" fill="#ffc46b"/></pattern>
+        <pattern id="dusk-c" width="44" height="52" patternUnits="userSpaceOnUse"><path d="M14 17h5v7h-5zM26 31h5v8h-5z" fill="#ffe2b0"/></pattern>
+        <path id="dusk-near" d="M-10 360V250H70V205H150V262H205V170H232L246 146L260 170H285V240H372V190H455V270H560V225H640V160H730V250H800V205H880V275H965V185H1050V235H1120V210H1210V360Z"/>
+      </defs>
+      <path d="M-10 360V215H60V180H130V225H190V150H300V205H350V165H430V220H520V140H560V120H590V140H615V210H700V175H780V130H850V200H930V160H1010V215H1080V170H1160V195H1210V360Z" fill="#3d4f86" opacity=".75"/>
+      <use href="#dusk-near" fill="#131a38"/>
+      <use class="dusk-lit" href="#dusk-near" fill="url(#dusk-a)"/>
+      <use class="dusk-lit" href="#dusk-near" fill="url(#dusk-b)"/>
+      <use class="dusk-lit" href="#dusk-near" fill="url(#dusk-c)"/>
+      <use href="#dusk-near" fill="none" stroke="#131a38" stroke-width="16"/>
+    </svg>
+  </div>
+</footer>
+
+<style>
+.dusk {
+  --ink: #f3f1ff; --art: clamp(190px, 30vw, 400px); /* height of the city */
+  position: relative; overflow: clip; box-sizing: border-box;
+  padding: clamp(40px, 6vw, 80px) clamp(20px, 5vw, 72px) calc(var(--art) + 24px);
+  color: var(--ink);
+  background: linear-gradient(#0f1a40, #1b2a60 calc(100% - var(--art) * 1.1), #3b4a8c calc(100% - var(--art) * .85),
+    #8d6f9e calc(100% - var(--art) * .62), #e79a78 calc(100% - var(--art) * .4));
+}
+.dusk-text { position: relative; z-index: 1; display: grid; gap: 24px; max-width: 1200px; margin-inline: auto; }
+.dusk-lead { margin: 0; max-width: 16ch; font-size: clamp(2rem, 1.2rem + 3.2vw, 3.75rem); font-weight: 700; line-height: 1.05; text-wrap: balance; }
+.dusk nav { display: flex; flex-wrap: wrap; gap: 4px 28px; font-size: 1.125rem; }
+.dusk a { display: inline-block; padding-block: 10px; color: inherit; text-underline-offset: .25em; }
+.dusk a:hover { text-decoration-thickness: 3px; }
+.dusk a:focus-visible { outline: 2px solid; outline-offset: 2px; }
+.dusk-legal { margin: 0; font-size: .875rem; }
+.dusk-legal a { margin-left: 16px; }
+.dusk-art { position: absolute; inset: auto 0 0; height: var(--art); }
+.dusk-art svg { display: block; width: 100%; height: 100%; }
+
+/* The windows come on as the footer scrolls in. Elsewhere they are already lit. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .dusk-art { view-timeline: --dusk block; }
+    .dusk-lit { animation: dusk-on linear both; animation-timeline: --dusk; animation-range: entry 25% entry 45%; }
+    .dusk-lit:nth-of-type(3) { animation-range: entry 50% entry 70%; }
+    .dusk-lit:nth-of-type(4) { animation-range: entry 75% entry 95%; }
+  }
+}
+@keyframes dusk-on { from { opacity: 0; } }
+</style>
+<script src="../../scrollbar.js"></script>
+</body>
+</html>

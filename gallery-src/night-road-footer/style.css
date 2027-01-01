@@ -1,0 +1,30 @@
+.road {
+  --paper: #0b0d14; --ink: #f1ede6; --art: clamp(190px, 30vw, 400px); /* height of the road */
+  position: relative; overflow: clip; box-sizing: border-box;
+  padding: clamp(40px, 6vw, 80px) clamp(20px, 5vw, 72px) calc(var(--art) + 24px);
+  color: var(--ink);
+  background: radial-gradient(48% calc(var(--art) * .8) at 68% calc(100% - var(--art) * .72),
+    rgb(245 158 107 / .34), rgb(245 158 107 / .12) 45%, transparent) var(--paper);
+}
+.road-text { position: relative; z-index: 1; display: grid; gap: 24px; max-width: 1200px; margin-inline: auto; }
+.road-lead { margin: 0; max-width: 17ch; font-size: clamp(2rem, 1.2rem + 3.2vw, 3.75rem); font-weight: 700; line-height: 1.05; text-wrap: balance; }
+.road nav { display: flex; flex-wrap: wrap; gap: 4px 28px; font-size: 1.125rem; }
+.road a { display: inline-block; padding-block: 10px; color: inherit; text-underline-offset: .25em; }
+.road a:hover { text-decoration-thickness: 3px; }
+.road a:focus-visible { outline: 2px solid; outline-offset: 2px; }
+.road-legal { margin: 0; font-size: .875rem; }
+.road-legal a { margin-left: 16px; }
+.road-art { position: absolute; inset: auto 0 0; height: var(--art); }
+.road-art svg { display: block; width: 100%; height: 100%; }
+
+/* The lights streak along the road as the footer scrolls in. Elsewhere they are already drawn. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .road-art { view-timeline: --road block; }
+    .road-art path { stroke-dasharray: 1 1.2; animation: road-draw linear both; animation-timeline: --road; animation-range: entry 20% entry 95%; }
+    .road-art path:nth-child(even) { animation-range: entry 35% entry 98%; }
+    .road-art g g:last-child path { animation-name: road-leave; }
+  }
+}
+@keyframes road-draw { from { stroke-dashoffset: 1.1; } }
+@keyframes road-leave { from { stroke-dashoffset: 1.1; } }

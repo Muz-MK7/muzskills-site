@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Trail map preview</title>
+<style>
+/* Preview only: the font and the page around the piece. */
+@font-face { font-family: "National Park"; src: url("../../fonts/national-park.woff2") format("woff2"); font-weight: 200 800; }
+body { margin: 0; font: 400 1rem/1.5 "National Park", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+</style>
+</head>
+<body>
+<section class="trail" aria-labelledby="trail-title">
+  <h2 id="trail-title">Four kilometres to the best chips on the coast</h2>
+  <div class="trail-walk">
+    <svg class="trail-line" viewBox="0 0 110 1280" width="110" height="1280" fill="none" aria-hidden="true">
+      <path d="M55 40C130 150 110 250 55 340S-20 520 40 640 130 830 70 960 0 1120 55 1240"/>
+      <path class="trail-done" pathLength="1" d="M55 40C130 150 110 250 55 340S-20 520 40 640 130 830 70 960 0 1120 55 1240"/>
+    </svg>
+    <span class="trail-dot" aria-hidden="true"></span>
+    <ol>
+      <li><div><h3>Car park</h3><p>Free all day. Boots on, phone away.</p></div><svg viewBox="0 0 200 150" aria-hidden="true"><path class="o" d="M30 92l16-38q4-8 12-8h72q8 0 14 8l20 30q12 2 12 12v22H24v-16q0-8 6-10z" fill="#e5432a"/><path class="o" d="M58 84l10-24h24v24zM104 84V60h24l16 24z" fill="#d8eef5"/><circle class="o" cx="60" cy="118" r="16" fill="#333"/><circle class="o" cx="142" cy="118" r="16" fill="#333"/></svg></li>
+      <li><div><h3>Old quarry</h3><p>1.2 km. Look for the goats on the left wall.</p></div><svg viewBox="0 0 200 150" aria-hidden="true"><path class="o" d="M52 62h74q16 0 20 16v44h-14V96H76v26H62V92q-12-6-10-30z" fill="#fff"/><path class="o" d="M126 62l10-26h26l14 18-8 12h-16l-6 12z" fill="#fff"/><path class="o" d="M140 36q-4-20-20-22M152 36q0-18-12-24" fill="none"/><circle cx="154" cy="48" r="4"/><path class="o" d="M52 64L40 54" fill="none"/></svg></li>
+      <li><div><h3>The steps</h3><p>2.8 km. There are 212. Everyone stops halfway.</p></div><svg viewBox="0 0 200 150" aria-hidden="true"><path class="o" d="M20 134v-24h36V86h36V62h36V38h36V14h20v120z" fill="#c9b48c"/><path class="o" d="M12 92l152-94" fill="none" stroke-dasharray="2 14"/></svg></li>
+      <li><div><h3>Nell’s hut</h3><p>4.1 km. Chips, tea and a wall to sit on.</p></div><svg viewBox="0 0 200 150" aria-hidden="true"><path class="o" d="M62 66h76l-10 76H72z" fill="#e5432a"/><path class="o" d="M70 66l-8-46 14-3 8 49zM90 66l-2-58h14l2 58zM110 66l6-52 14 2-6 50zM128 66l14-36 13 5-13 31z" fill="#ffd257"/><path d="M78 92h44M80 112h40" stroke="#fff" stroke-width="8"/></svg></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.trail { --land: #cfe3a5; --ink: #1d2b17; --path: #fff; --walked: #c02f14; box-sizing: border-box; padding: clamp(40px, 7vw, 96px) clamp(20px, 6vw, 88px); background: var(--land); color: var(--ink); }
+.trail * { box-sizing: border-box; }
+.trail h2 { margin: 0 0 40px; max-width: 16ch; font-size: clamp(2.25rem, 1.2rem + 4.2vw, 5rem); line-height: 1; text-wrap: balance; }
+.trail-walk { position: relative; max-width: 980px; margin-inline: auto; }
+.trail-line { position: absolute; left: 0; top: 0; overflow: visible; stroke: var(--path); stroke-width: 12; stroke-linecap: round; }
+.trail-done { stroke: var(--walked); stroke-dasharray: 1 1.1; }
+.trail-dot { /* follows the same path as the line */
+  position: absolute; left: 0; top: 0; width: 34px; height: 34px; border: 6px solid #fff; border-radius: 50%; background: var(--walked); box-shadow: 0 4px 12px rgb(29 43 23 / .35);
+  offset-path: path("M55 40C130 150 110 250 55 340S-20 520 40 640 130 830 70 960 0 1120 55 1240"); offset-distance: 100%; offset-rotate: 0deg;
+}
+.trail ol { margin: 0; padding: 0 0 0 clamp(134px, 20vw, 220px); list-style: none; }
+.trail li { display: grid; grid-template-columns: 1fr minmax(0, 260px); align-items: center; gap: 24px; height: 320px; } /* four stops of 320px match the 1280px line */
+.trail h3 { margin: 0; font-size: clamp(1.625rem, 1.2rem + 1.8vw, 2.75rem); line-height: 1.05; }
+.trail p { margin: 10px 0 0; max-width: 26ch; font-size: clamp(1rem, .9rem + .5vw, 1.25rem); line-height: 1.45; }
+.trail li svg { width: 100%; overflow: visible; }
+.trail .o { stroke: var(--ink); stroke-width: 6; stroke-linejoin: round; stroke-linecap: round; }
+@media (max-width: 720px) { .trail li { grid-template-columns: 1fr; align-content: center; gap: 12px; } .trail li svg { width: 120px; order: -1; } }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .trail-walk { view-timeline: --trail block; }
+    .trail-done { animation: trail-draw linear both; animation-timeline: --trail; animation-range: cover 30% cover 74%; }
+    .trail-dot { animation: trail-go linear both; animation-timeline: --trail; animation-range: cover 30% cover 74%; }
+    .trail li { view-timeline: --stop block; }
+    .trail li svg { animation: trail-pop linear both; animation-timeline: --stop; animation-range: cover 22% cover 42%; }
+  }
+}
+@keyframes trail-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes trail-go { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+@keyframes trail-pop { from { opacity: 0; transform: translateY(40px) rotate(-10deg) scale(.7); } }
+</style>
+<script src="../../scrollbar.js"></script>
+</body>
+</html>

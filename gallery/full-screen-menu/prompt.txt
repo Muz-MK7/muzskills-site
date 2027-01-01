@@ -1,0 +1,84 @@
+Add this piece to my website: Full-screen menu.
+One button drops a page of huge links over the screen.
+
+Put it at the top of every page, replacing the header I have now, unless I say otherwise.
+
+- Look at my project first. Use its framework, file layout, fonts and colours.
+- Replace the sample words and links with real ones from my site. Ask me for anything you cannot find, and do not invent facts.
+- Keep the accessibility and reduced motion parts of the code.
+- Check it at 375px and 1440px wide, by keyboard, and with reduced motion on.
+- If the header-styles skill from Muzskills is installed, follow it too.
+
+What can be changed:
+- --menu and --on-menu set the colours of the open menu.
+- Four to six short links work best.
+- Move aria-current to the link for the page you are on.
+
+HTML:
+```html
+<header class="full">
+  <div class="full-bar">
+    <a class="full-logo" href="#top">Studio Marrow</a>
+    <button class="full-open" type="button" aria-haspopup="dialog">Menu</button>
+  </div>
+  <dialog class="full-menu" aria-label="Menu">
+    <div class="full-bar">
+      <span class="full-logo" aria-hidden="true">Studio Marrow</span>
+      <button class="full-close" type="button">Close</button>
+    </div>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#chairs" aria-current="page">Chairs</a></li>
+        <li><a href="#tables">Tables</a></li>
+        <li><a href="#lamps">Lamps</a></li>
+        <li><a href="#workshop">Workshop</a></li>
+      </ul>
+    </nav>
+  </dialog>
+</header>
+```
+
+CSS:
+```css
+.full { --paper: #f4ead9; --ink: #33130c; --menu: #e5432a; --on-menu: #2a0a04; background: var(--paper); color: var(--ink); }
+.full *, .full { box-sizing: border-box; }
+.full a { color: inherit; text-decoration: none; }
+.full-bar { display: flex; align-items: center; justify-content: space-between; min-height: 76px; padding-inline: clamp(20px, 4vw, 56px); }
+.full-logo { font-size: 1.375rem; font-weight: 800; }
+.full button { min-height: 46px; padding: 8px 22px; border: 2px solid; border-radius: 23px; background: none; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
+.full :focus-visible { outline: 3px solid; outline-offset: 3px; }
+.full-menu { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow-y: auto; background: var(--menu); color: var(--on-menu); }
+.full-menu ul { margin: 0; padding: 1vh clamp(20px, 4vw, 56px) 40px; list-style: none; }
+.full-menu li { overflow: clip; overflow-clip-margin: 6px; }
+.full-menu li a { display: block; width: fit-content; font-size: clamp(3rem, min(15vw, 19vh), 11rem); font-weight: 800; line-height: 1.02; letter-spacing: -.03em; transition: opacity 160ms, transform 320ms cubic-bezier(.22, 1, .36, 1); }
+.full-menu [aria-current] { text-decoration: underline; text-decoration-thickness: .05em; text-underline-offset: .08em; }
+@media (hover: hover) {
+  .full-menu ul:has(a:hover) a:not(:hover) { opacity: .45; }
+  .full-menu li a:hover { transform: translateX(.18em); }
+}
+html:has(.full-menu[open]) { overflow: hidden; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .full-menu[open] { animation: full-drop 520ms cubic-bezier(.7, 0, .2, 1); }
+  .full-menu[open] li a { animation: full-rise 620ms 180ms cubic-bezier(.22, 1, .36, 1) backwards; }
+  .full-menu[open] li:nth-child(2) a { animation-delay: 230ms; }
+  .full-menu[open] li:nth-child(3) a { animation-delay: 280ms; }
+  .full-menu[open] li:nth-child(4) a { animation-delay: 330ms; }
+}
+@media (prefers-reduced-motion: reduce) { .full-menu li a { transition: none; } }
+@keyframes full-drop { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+@keyframes full-rise { from { transform: translateY(105%); } }
+```
+
+JavaScript, to run after the HTML:
+```js
+// The browser's own <dialog> traps focus, closes on Escape and returns focus to the button.
+document.querySelectorAll('.full').forEach((header) => {
+  const menu = header.querySelector('.full-menu');
+  header.querySelector('.full-open').addEventListener('click', () => menu.showModal());
+  header.querySelector('.full-close').addEventListener('click', () => menu.close());
+  menu.addEventListener('click', (event) => { if (event.target.closest('a')) menu.close(); });
+});
+```
+
+From https://muz-mk7.github.io/muzskills-site/gallery/full-screen-menu/ (MIT licence)

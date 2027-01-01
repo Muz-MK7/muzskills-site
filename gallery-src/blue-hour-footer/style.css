@@ -1,0 +1,29 @@
+.dusk {
+  --ink: #f3f1ff; --art: clamp(190px, 30vw, 400px); /* height of the city */
+  position: relative; overflow: clip; box-sizing: border-box;
+  padding: clamp(40px, 6vw, 80px) clamp(20px, 5vw, 72px) calc(var(--art) + 24px);
+  color: var(--ink);
+  background: linear-gradient(#0f1a40, #1b2a60 calc(100% - var(--art) * 1.1), #3b4a8c calc(100% - var(--art) * .85),
+    #8d6f9e calc(100% - var(--art) * .62), #e79a78 calc(100% - var(--art) * .4));
+}
+.dusk-text { position: relative; z-index: 1; display: grid; gap: 24px; max-width: 1200px; margin-inline: auto; }
+.dusk-lead { margin: 0; max-width: 16ch; font-size: clamp(2rem, 1.2rem + 3.2vw, 3.75rem); font-weight: 700; line-height: 1.05; text-wrap: balance; }
+.dusk nav { display: flex; flex-wrap: wrap; gap: 4px 28px; font-size: 1.125rem; }
+.dusk a { display: inline-block; padding-block: 10px; color: inherit; text-underline-offset: .25em; }
+.dusk a:hover { text-decoration-thickness: 3px; }
+.dusk a:focus-visible { outline: 2px solid; outline-offset: 2px; }
+.dusk-legal { margin: 0; font-size: .875rem; }
+.dusk-legal a { margin-left: 16px; }
+.dusk-art { position: absolute; inset: auto 0 0; height: var(--art); }
+.dusk-art svg { display: block; width: 100%; height: 100%; }
+
+/* The windows come on as the footer scrolls in. Elsewhere they are already lit. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .dusk-art { view-timeline: --dusk block; }
+    .dusk-lit { animation: dusk-on linear both; animation-timeline: --dusk; animation-range: entry 25% entry 45%; }
+    .dusk-lit:nth-of-type(3) { animation-range: entry 50% entry 70%; }
+    .dusk-lit:nth-of-type(4) { animation-range: entry 75% entry 95%; }
+  }
+}
+@keyframes dusk-on { from { opacity: 0; } }

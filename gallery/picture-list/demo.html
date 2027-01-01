@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Picture list preview</title>
+<style>
+/* Preview only: the font and the page around the piece. */
+@font-face { font-family: "Hanken Grotesk"; src: url("../../fonts/hanken-grotesk.woff2") format("woff2"); font-weight: 100 900; }
+body { margin: 0; font: 400 1rem/1.5 "Hanken Grotesk", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+</style>
+</head>
+<body>
+<style>body { background: #dadfdc; } .peek { display: grid; align-content: center; min-height: 100vh; }</style>
+<section class="peek" aria-labelledby="peek-title">
+  <h2 id="peek-title">Selected buildings</h2>
+  <ul>
+    <li><a href="#harbour-street"><b>Harbour Street</b><span>Housing, 2026</span><i class="peek-pic"><img src="../photos/building-frames.webp" width="900" height="675" alt=""></i></a></li>
+    <li><a href="#long-roof"><b>Long Roof House</b><span>Home, 2025</span><i class="peek-pic"><img src="../photos/building-eaves.webp" width="900" height="675" alt=""></i></a></li>
+    <li><a href="#quiet-room"><b>The Quiet Room</b><span>Chapel, 2024</span><i class="peek-pic"><img src="../photos/building-concrete.webp" width="900" height="675" alt=""></i></a></li>
+    <li><a href="#copper-yard"><b>Copper Yard</b><span>Offices, 2023</span><i class="peek-pic"><img src="../photos/building-copper.webp" width="900" height="675" alt=""></i></a></li>
+    <li><a href="#brick-house"><b>Two Boxes</b><span>Home, 2021</span><i class="peek-pic"><img src="../photos/building-brick.webp" width="900" height="675" alt=""></i></a></li>
+  </ul>
+</section>
+
+<style>
+.peek { --paper: #dadfdc; --ink: #161a18; --line: rgb(22 26 24 / .25); box-sizing: border-box; padding: clamp(32px, 6vw, 80px) clamp(20px, 5vw, 72px); background: var(--paper); color: var(--ink); }
+.peek * { box-sizing: border-box; }
+.peek h2 { margin: 0 0 24px; font-size: 1.125rem; font-weight: 500; }
+.peek ul { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--line); }
+.peek a { display: flex; align-items: center; gap: 20px; padding-block: clamp(14px, 2.2vh, 22px); border-top: 1px solid var(--line); color: inherit; text-decoration: none; transition: opacity 200ms; }
+.peek b { font-size: clamp(1.625rem, .8rem + 4.2vw, 4.25rem); font-weight: 400; line-height: 1.05; letter-spacing: -.04em; }
+.peek span { margin-left: auto; white-space: nowrap; }
+.peek a:focus-visible { outline: 2px solid; outline-offset: -2px; }
+.peek img { display: block; width: 100%; height: auto; }
+.peek-pic { order: -1; flex: none; width: clamp(72px, 20vw, 96px); } /* touch screens show a small picture in the row */
+@media (max-width: 500px) { .peek span { font-size: .875rem; } .peek a { gap: 14px; } }
+
+@media (hover: hover) and (pointer: fine) {
+  .peek ul:has(a:hover) a:not(:hover) { opacity: .4; }
+  .peek.has-js .peek-pic { position: fixed; left: 0; top: 0; z-index: 10; width: 400px; pointer-events: none; transform: translate(var(--px, 0), var(--py, 0)) rotate(var(--turn, 0deg)); }
+  .peek.has-js img { clip-path: inset(0 0 100%); scale: 1.12; transition: clip-path 420ms cubic-bezier(.2, .8, .2, 1), scale 620ms cubic-bezier(.2, .8, .2, 1); }
+  .peek.has-js .is-on { z-index: 11; }
+  .peek.has-js .is-on img { clip-path: inset(0); scale: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .peek a, .peek.has-js img { transition: none; } }
+</style>
+
+<script>
+document.querySelectorAll('.peek').forEach((section) => {
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  section.classList.add('has-js');
+  let on = null; // the picture on show
+  let id = 0;
+  const now = { x: 0, y: 0 };
+  const aim = { x: 0, y: 0 };
+  const step = () => {
+    const ease = calm ? 1 : .16;
+    const move = (aim.x - now.x) * ease;
+    now.x += move;
+    now.y += (aim.y - now.y) * ease;
+    if (on) {
+      on.style.setProperty('--px', `${now.x}px`);
+      on.style.setProperty('--py', `${now.y}px`);
+      on.style.setProperty('--turn', `${calm ? 0 : Math.max(-5, Math.min(5, move * .3))}deg`); // leans into the movement
+    }
+    id = on && Math.abs(aim.x - now.x) + Math.abs(aim.y - now.y) > .3 ? requestAnimationFrame(step) : 0;
+  };
+  const show = (link, x, y) => {
+    const picture = link.querySelector('.peek-pic');
+    aim.x = Math.min(innerWidth - 420, Math.max(10, x + 30)); // stays inside the window
+    aim.y = Math.min(innerHeight - 320, Math.max(10, y - 150));
+    if (!on) Object.assign(now, aim);
+    if (on !== picture) { on?.classList.remove('is-on'); on = picture; on.classList.add('is-on'); }
+    if (!id) id = requestAnimationFrame(step);
+  };
+  const hide = () => { on?.classList.remove('is-on'); on = null; };
+  section.addEventListener('pointermove', (event) => {
+    const link = event.target.closest('a');
+    if (link) show(link, event.clientX, event.clientY); else hide();
+  });
+  section.addEventListener('pointerleave', hide);
+  section.addEventListener('focusin', (event) => {
+    if (!event.target.matches('a:focus-visible')) return;
+    const box = event.target.getBoundingClientRect();
+    show(event.target, box.left + box.width * .55, box.top + box.height / 2);
+  });
+  section.addEventListener('focusout', hide);
+});
+</script>
+<script src="../../scrollbar.js"></script>
+</body>
+</html>
